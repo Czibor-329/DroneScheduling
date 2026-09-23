@@ -22,7 +22,7 @@ N_g(G)=\max_t\sum_{p\in G,g(p)=g}\mathbf1\{t\in I_p\}.
 两组推荐方案的第1组为S001、S002、S003、S004、S005、S006、S007、S009、S015；第2组为S008、S010、S011、S012、S013、S014。
 
 三组推荐方案的第1组为S001、S003、S005、S007、S015；第2组为S002、S004、S006、S009；第3组为S008、S010、S011、S012、S013、S014。
-\begin{table}[H]\centering\small\caption{各组独立执行的最低配置，机体计架、能源资源计组}\label{tab:q4}\input{table_q4.tex}\end{table}
+\begin{table}[H]\centering\small\caption{各组独立执行的最低配置，机体计架、能源资源计组}\label{tab:q4}\input{tables/table_q4.tex}\end{table}
 两组共需运输机$(4,2,2)$、电池$(6,4,4)$、中继机4架、组件5组，CV为0.3027。运输资源无需增援，中继机缺2架。相对不分组最低配置，多占用2架中继机和2组中继组件；额外组件由现有6组库存覆盖。
 
 三组共需运输机$(5,2,3)$、电池$(7,4,4)$、中继机5架、组件6组，CV降至0.0675。相对库存缺1架A型、1架C型运输机、1组A型电池及3架中继机。相对不分组最低配置多占用9件资源，其中3组额外中继组件不形成库存缺口。
@@ -30,6 +30,6 @@ N_g(G)=\max_t\sum_{p\in G,g(p)=g}\mathbf1\{t\in I_p\}.
 \begin{figure}[htbp]\centering\includegraphics[width=.98\textwidth]{partitions.pdf}\caption{两组与三组推荐分区，同色服务区构成一个独立任务组，底图为附件DEM}\label{fig:partition}\end{figure}
 两组方案增援规模较小，三组更均衡，但均不能在现有中继机库存下同时独立执行。缺口来自跨组共享被禁止，而不是原联合方案不可行。若允许重排第三问时段或改变中继关联，资源需求可能降低，但不属于本问冻结条件。
 
-\begin{table}[H]\centering\small\caption{均衡阈值变化下的最小缺口及资源规模}\label{tab:balance}\input{table_balance.tex}\end{table}
+\begin{table}[H]\centering\small\caption{均衡阈值变化下的最小缺口及资源规模}\label{tab:balance}\input{tables/table_balance.tex}\end{table}
 阈值扫描说明推荐结论依赖何种均衡要求，而非把0.35当作题目给定参数。其他资源与均衡端点完整保存在\texttt{q4.json}中，提交模板采用上述推荐分区。
 \FloatBarrier

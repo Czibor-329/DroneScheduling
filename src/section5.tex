@@ -106,18 +106,18 @@ $\ell_b$是向上取整送达偏移后的逾期代理，$C_{\max}^{\rm sched}$�
 \begin{figure}[H]\centering\includegraphics[width=.96\textwidth]{q2_resource_timeline.pdf}\caption{问题二机体任务与共享电池排程（截至最晚返航）；下方三行依次为A、B、C型电池，实色表示执行任务、灰色斜线表示充电、水平点线表示库存上限}\label{fig:q2-resources}\end{figure}
 
 为区分瞬时峰值和持续占用，定义机体忙碌率为同型机体总占用时长$\sum_{p:g(p)=g}T_p$除以库存$U_g$与观察窗口$C_{\max}$的乘积。电池执行占比以同型电池库存$B_gC_{\max}$为分母；充电占比只累计返航至$C_{\max}$之间的充电时长。表\ref{tab:q2-resources}另列电池占用恰好达到库存上限的累计时间，故峰值相同的机型也能比较持续紧张程度。
-\begin{table}[H]\centering\small\caption{问题二资源使用情况，观察窗口为$[0,114.864]$ min}\label{tab:q2-resources}\input{table_q2_resources.tex}\end{table}
+\begin{table}[H]\centering\small\caption{问题二资源使用情况，观察窗口为$[0,114.864]$ min}\label{tab:q2-resources}\input{tables/table_q2_resources.tex}\end{table}
 B、C型机体忙碌率分别为86.4\%、87.8\%，高于A型的62.5\%；三型电池的执行与充电占比之和分别为68.2\%、76.0\%、79.6\%。B、C型电池达到库存上限的时间分别为54.8、57.3 min，表明它们在当前排程中占用更紧。另按每架次起飞载重与机型额定载荷之比计算，A、B、C型的平均装载率分别为82.4\%、81.0\%、79.6\%。装载率度量货舱使用，机体忙碌率度量时间使用；占用率高也不能单独证明该资源限制完工，仍须改变库存重新求解。
 
 \newpage
 
 保持主方案各目的点的箱组及机型，将3条多点架次拆为单点往返，再在相同库存与时限下排程，以检验这些多点合装的作用。表\ref{tab:compare}显示，拆分后需要26架次、70.470 kWh，最晚返航为123.093 min；主方案减少3架次，节省6.275 kWh（8.91\%），完工提前493.735 s（6.69\%），加权送达时刻提前3.42\%。这是固定箱组与机型的案例对照，不能推断所有单点运输方案均较差；两边求解的热启动与搜索难度也不同。
-\begin{table}[H]\centering\small\caption{问题二与单点拆分对照，逾期单位为优先系数加权秒数}\label{tab:compare}\input{table_compare.tex}\end{table}
+\begin{table}[H]\centering\small\caption{问题二与单点拆分对照，逾期单位为优先系数加权秒数}\label{tab:compare}\input{tables/table_compare.tex}\end{table}
 
 固定主方案的23条路线，单独以最晚返航最早为目标重排，所得最短完工为102.624 min，并在整数秒排程模型中证明最优；但其加权平均送达延至53.223 min，加权逾期达到112529.162优先系数加权秒数。主方案则以更晚的114.864 min完工换取44.608 min的加权送达和零逾期，说明完工时间不能脱离交付质量单独判断。
 
 在上述仅最小化完工的固定路线实验中，再分别增加一架同型机体或一组同型电池，结果见表\ref{tab:q2-sensitivity}。单独增加任一型电池均未改变已证最优的102.624 min，故电池虽然出现满载时段，却不是这一实验中缩短最短完工的有效增量。增加一架B型机体找到102.203 min的可行排程，提示B型机体更可能限制进一步压缩完工；该情景尚未证明最优，不能把25.251 s的差值解释为精确边际收益。
-\begin{table}[H]\centering\small\caption{固定23条路线、仅最小化完工的资源增量实验；各情景均满足硬时限，FEASIBLE仅表示找到可行解}\label{tab:q2-sensitivity}\input{table_q2_sensitivity.tex}\end{table}
+\begin{table}[H]\centering\small\caption{固定23条路线、仅最小化完工的资源增量实验；各情景均满足硬时限，FEASIBLE仅表示找到可行解}\label{tab:q2-sensitivity}\input{tables/table_q2_sensitivity.tex}\end{table}
 
 机型总工作量仍给出乐观下界
 \[

@@ -21,7 +21,7 @@ $D$以km计，$b=1$为地形遮挡。自由空间项采用题设对应ITU-R P.52
 \subsection{中继候选与联合调度}
 在任务区域以约0.006度网格生成初始点，再在附近选择局部高地，以地面加300 m悬停。剔除回传及能源不可行点后保留207个候选。贪心覆盖不能直连的路线区间，再迭代删除不能通过完整区间检查的覆盖关系，选出3个位置。这里采用有限位置集和最大允许离地高度，未在整个连续DEM空间内证明位置或高度最优。
 
-\begin{table}[H]\centering\small\caption{中继悬停位置及高度}\label{tab:stations}\input{table_stations.tex}\end{table}
+\begin{table}[H]\centering\small\caption{中继悬停位置及高度}\label{tab:stations}\input{tables/table_stations.tex}\end{table}
 图\ref{fig:map}同时标出运输航段和本问选取的中继悬停点。
 \begin{figure}[htbp]\centering\includegraphics[width=.94\textwidth]{terrain_routes.pdf}
 \caption{统一DEM上的运输航段及中继悬停点，部分节点标签作缩写，原始编号以提交表为准}\label{fig:map}\end{figure}
@@ -40,7 +40,7 @@ u_r\le a_p+\alpha_{pr},\qquad v_r\ge a_p+\beta_{pr}.
 中继出发、建链、服务结束及返回时刻是联合变量，同时满足飞行时间、最长能源服务长度和2架机体容量。与第二问资源约束共同求解时，将完工指标改为两类机体共同最晚返航，并对中继服务时长增加系数5的代理代价。该阶段求解60 s，运输箱组继承可行候选，不重新做无限制路线搜索。
 
 \subsection{联合方案与资源检查}
-\begin{table}[H]\centering\small\caption{中继架次时间与能耗}\label{tab:relays}\input{table_relays.tex}\end{table}
+\begin{table}[H]\centering\small\caption{中继架次时间与能耗}\label{tab:relays}\input{tables/table_relays.tex}\end{table}
 R01先在点2服务东部及部分北部运输任务，3887.735 s返航，300 s周转完成后于4388 s开始准备前往点3。R02在点1持续服务至6555 s，7091.128 s返航。RB01、RB02、RB03的返航SOC分别约37.10\%、65.96\%、80.61\%，均合格。
 
 运输能耗64.194288 kWh，中继能耗3.722605 kWh，合计67.916892 kWh；联合完工118.185 min，比运输末次返航晚199.297 s，原因是西侧中继仍需返航。运输安排和逐区交付见附录。本文保证所有80箱交付、31个硬时限成立和全过程连续通信，没有只检查交付点。

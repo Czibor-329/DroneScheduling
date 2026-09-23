@@ -1,0 +1,55 @@
+\clearpage
+\section{统一时间与能量模型}
+\subsection{三阶段航段与载荷变化}
+题目附录2规定，两节点间以水平直线为运输航段，巡航海拔取沿线DEM最高地面高程以上50 m，并按爬升、水平巡航、下降三段计算。题目给出了节点坐标和DEM，但没有列出逐点水平距离、爬升高度，也没有指定经纬度换算为米的唯一方法。本文以WGS84椭球测地距离计算水平距离$d_{ij}$；在经纬度平面沿两节点连线逐一确定经过的DEM像元，读取其中的最高地面高程。
+
+节点作业海拔记为$z_i$：调度中心O01取地面海拔，服务区取地面海拔以上30 m。$\mathcal C_{ij}$是航段$i\to j$经过的DEM像元集合，$z_c$为像元$c$的地面高程。巡航海拔$H_{ij}$至少高于沿线最高像元50 m，$h^+_{ij}$和$h^-_{ij}$分别为从起点爬升、向终点下降的高度，即
+\begin{equation}\label{eq:height}
+H_{ij}=\max\{\max_{c\in\mathcal C_{ij}}z_c+50,z_i,z_j\},\quad h^+_{ij}=H_{ij}-z_i,\quad h^-_{ij}=H_{ij}-z_j.
+\end{equation}
+式\eqref{eq:height}同时防止节点与栅格高程差造成负爬升。表\ref{tab:geometry}列出O01至全部服务区的计算结果；往返共用水平距离和巡航海拔，但爬升的起点海拔不同。O01的作业海拔为127.700 m，表中各服务区作业海拔已包含离地30 m。
+\begin{table}[H]\centering\small\caption{O01至各服务区的单点往返航段几何量（单位：m）}\label{tab:geometry}
+\begingroup\setlength{\tabcolsep}{4pt}\input{tables/table_geometry.tex}\endgroup
+\end{table}
+设$v_g^\uparrow$、$v_g^c$和$v_g^\downarrow$分别为机型$g$的爬升、水平巡航和下降速度（m/s），则航段飞行时间（s）为
+\begin{equation}
+t_{gij}=h^+_{ij}/v_g^\uparrow+d_{ij}/v_g^c+h^-_{ij}/v_g^\downarrow.
+\end{equation}
+连续访问服务区时，每次交接后均从该点30 m高度重新爬升，不能直接连接巡航高度。
+
+等效航程$L_g(q)$是按当前载荷$q$折算的水平巡航参考航程，用来计算水平飞行耗电，不是本次航段的实际长度。其中$q$为该航段尚未交付的货箱质量（kg），$Q_g$为机型$g$的额定载荷上限（kg）；$L_g^0$和$L_g^F$分别为空载与满载标准航程（m）。题设给出的载荷折算关系为
+\begin{equation}\label{eq:range}
+L_g(q)=L_g^0-(L_g^0-L_g^F)(q/Q_g)^{3/2},\qquad0\le q\le Q_g.
+\end{equation}
+表\ref{tab:type-params}汇总三类机型在时间、载荷、能量和充电模型中用到的参数，数值来自“运输无人机数据.xlsx”。式\eqref{eq:range}在$q=0$时取空载标准航程，在$q=Q_g$时取满载标准航程；载荷越重，折算航程越短。例如C型携带40 kg货箱时，代入式\eqref{eq:range}得等效航程约21.05 km。
+\begin{table}[H]\centering\small\caption{三类运输机的模型参数}\label{tab:type-params}
+\input{tables/table_type_params.tex}
+\end{table}
+
+题面将航段能耗分为水平巡航与爬升附加能耗，但未展开两部分的计算式。本文按“飞完等效航程耗尽一组电池的可用能量”换算水平能耗，并按爬升势能除以效率计算附加能耗：
+\begin{equation}\label{eq:energy}
+E_{gij}(q)=\underbrace{E_g^{\rm use}d_{ij}/L_g(q)}_{E^{\rm hor}_{gij}(q)}+
+\underbrace{(M_g+q)9.81h^+_{ij}/(3.6\times10^6\eta_g)}_{E^{\rm up}_{gij}(q)}.
+\end{equation}
+$E_{gij}(q)$为航段总能耗（kWh），右侧两项依次为水平巡航能耗和爬升附加能耗。$E_g^{\rm use}$是一组满电电池的可用能量（kWh），$M_g$为含电池空载质量（kg），$\eta_g$为爬升效率；$9.81\,\mathrm{m/s^2}$为重力加速度，$3.6\times10^6$用于将焦耳换成kWh。下降阶段不另计附加能耗。这是全文共同的能量解释，与所给参数单位相容。已有研究强调载荷和电池对配送能耗的影响\cite{dorling}，本文仍采用题设式\eqref{eq:range}，不替换为文献线性近似。
+
+每次交付后从剩余载荷扣除该点货箱质量，最后空载返航。设架次$p$采用机型$g$，共运送$n_p$箱，其中在服务区$i$交付$n_{pi}$箱；$t_g^{\rm prep}$为出发前固定准备时间，$t_g^{\rm load}$为每箱装载时间，$t_g^{\rm hand}$为到点基础交接时间，$t_g^{\rm box}$为每箱增加的交接时间，单位均为s。架次总时间为
+\begin{equation}
+T_p=t_g^{\rm prep}+n_pt_g^{\rm load}+\sum_{(i,j)\in p}t_{gij}
++\sum_{i\in p\setminus\{O01\}}(t_g^{\rm hand}+n_{pi}t_g^{\rm box}).
+\end{equation}
+可行架次还须满足初始货箱总质量不超过$Q_g$、总体积不超过$V_g$。设$E_p$为架次$p$各航段能耗之和，$\rho_g$为机型$g$要求保留的返航电量比例，则
+\begin{equation}\label{eq:soc}
+E_p=\sum_{(i,j)\in p}E_{gij}(q_{pij})\le(1-\rho_g)E_g^{\rm use},\qquad s_p=1-E_p/E_g^{\rm use}.
+\end{equation}
+$q_{pij}$是架次$p$在航段$i\to j$携带的剩余货箱质量；$s_p$是返航时的电量占比（SOC），必须不低于$\rho_g$。
+
+\subsection{共享电池与充电区间}
+设$s\in[0,1]$为任务结束时的电量占比，$T_g^{\rm full}$为机型$g$的一组电池从空电充至满电的等效时间（s），$\tau_g(s)$为从电量$s$充至满电所需时间。题设规定0--90\%电量段占完全充电时间的65\%，90\%--100\%电量段占35\%，因此
+\begin{equation}\label{eq:charge}
+\tau_g(s)=T_g^{\rm full}\begin{cases}
+0.65(0.9-s)/0.9+0.35,&0\le s<0.9,\\
+0.35(1-s)/0.1,&0.9\le s\le1.
+\end{cases}
+\end{equation}
+函数在$s=0.9$连续，且$\tau_g(0)=T_g^{\rm full}$、$\tau_g(1)=0$。机体占用$[a_p,a_p+T_p)$，电池不可再次使用的区间为$[a_p,a_p+T_p+\tau_g(s_p))$。因此电池不能只按飞行重叠数核算，也不能在给定库存外另加“初始机载电池”。

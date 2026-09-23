@@ -1,0 +1,25 @@
+\clearpage
+\appendix
+\renewcommand{\thesubsection}{\Alph{section}.\arabic{subsection}}
+\section{完整执行表与复现说明}
+\subsection{运输架次和交付}
+表\ref{tab:schedule}适用于本次二、三问最终运输方案，所有路线从O01出发并返回O01。序号01对应S001，能耗单位为kWh，电池编号首字母对应机型。完整80箱编号及交付时刻在工作簿和CSV中给出。
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{4pt}\caption{全部运输架次及资源编号}\label{tab:schedule}\input{tables/table_schedule.tex}\end{table}
+\begin{table}[H]\centering\small\caption{逐服务区的交付完成时刻}\label{tab:delivery}\input{tables/table_delivery.tex}\end{table}
+
+\subsection{文件和运行顺序}
+题设、数据和字段来源见材料\cite{problem}。原始输入保留在\texttt{dataset}和\texttt{docs}目录。程序由统一物理层、运输求解、通信求解、分区检查及压力实验组成，分别对应\texttt{src}目录下的Python文件。安装\texttt{requirements.txt}中的依赖后运行：
+\begin{quote}\ttfamily python run.py verify\par python run.py solve\end{quote}
+第一行复核本次提交，第二行重新求解。输出目录为\texttt{outputs/flood\_uav}，JSON保留完整精度，CSV和Excel供逐项检查；论文图表来自这些结果。\texttt{paper/src/main.tex}为论文入口，\texttt{paper/makefiles.bat}调用XeLaTeX编译。
+
+输入散列、环境、求解日志和检查结果分别保存在\texttt{input\_manifest.json}、\texttt{environment.json}、各问题JSON及\texttt{validation.json}。通信证书保存全部937个原始区间，Excel只合并相邻同阶段、同提供者的区间，不丢失保障关系。
+
+\subsection{连续通信检查伪代码}
+\begin{enumerate}
+\item 对每个运输爬升、巡航、下降及交接阶段建立线性轨迹区间。
+\item 计算网关最坏含遮挡损耗；若合格，整个区间记直连。
+\item 否则扫描网关视线扇面跨过的DEM像元，检查无遮挡预算。
+\item 网关失败时，对指定中继重复接入检验，并检查固定回传链路。
+\item 无可用提供者则二分时间区间；小于0.05 s仍不能证实就拒绝覆盖关系。
+\item 合并相邻同提供者区间，检查首尾连续及中继服务时段，输出证书。
+\end{enumerate}
