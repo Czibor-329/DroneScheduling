@@ -1,4 +1,5 @@
 # LaTeX build intermediates
+/build/
 *.aux
 *.bbl
 *.bcf
@@ -20,9 +21,9 @@
 # Local scratch files and historical backups
 /tmp/
 /reference/2026/before-doc-alignment/
-/figures/logo202[1-5].pdf
-/figures/title202[1-5].pdf
-/figures/title2026.tex
+/template/figures/logo202[1-5].pdf
+/template/figures/title202[1-5].pdf
+/template/figures/title2026.tex
 /附件3：“华为杯”第二十二届中国研究生数学建模竞赛论文模板.doc
 /#delete-temp-files.bat
 
@@ -35,3 +36,4 @@
 __pycache__/
 *.pyc
 .venv/
+/output

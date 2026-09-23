@@ -1,0 +1,128 @@
+\clearpage
+\section{问题二的多点运输与共享电池调度}
+\subsection{问题分析}
+问题二要求在不考虑通信保障的条件下，将80个不可拆货箱从O01送往15个服务区。一次架次可以依次访问多个服务区，交付后返回O01。除了确定每架装哪些箱、用哪种机型、按什么顺序访问，还必须确定由哪架实体机、哪组同型电池执行，以及何时开始。问题一给出的单点组批只解决了箱组的物理可行性，没有实体机、电池和交付时刻，因而只能作为本问的候选来源。
+
+货箱必须各送一次；每条路线要满足质量、体积、地形净空与返航电量要求；实体机和共享电池不能同时执行冲突任务，电池充满前不可复用。医疗箱须在期望时间内送达，首批保障箱须在首批截止时间内送达。满足这些硬约束后，还需比较普通物资逾期、逐箱送达快慢、全部运输机最晚返航时刻、总能耗和架次数。难点是路线与排程相互牵连：多点合装可减少往返，却改变沿途载荷、各箱送达偏移及电池余量；即使每条路线单独可飞，合在一起也可能因机体、电池或时限冲突而排不出可行时刻。
+
+图\ref{fig:q2-flow}给出本章的计算闭环。先生成可飞的候选架次，再选出恰好覆盖全部货箱的一组路线，最后在同一排程模型中联合检查实体机、电池充电和货箱硬时限。若在给定搜索预算内未找到可行排程，则更换候选组合重新求解；对得到的可行方案计算各项指标并作对照。后续各节依次说明候选生成、逐箱覆盖与指标、资源排程及结果。
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[>=Latex,
+  stepbox/.style={draw,rounded corners=2pt,fill=black!3,align=center,
+    minimum height=.68cm,text width=10.7cm,font=\small,inner sep=4pt},
+  check/.style={draw,rounded corners=2pt,fill=black!3,align=center,
+    minimum height=.70cm,text width=3.25cm,font=\small,inner sep=3pt},
+  arrow/.style={-{Latex[length=2mm]},line width=.55pt}]
+  \node[stepbox] (in) at (0,0) {输入：80个不可拆货箱、机型与地形参数、时限和资源库存};
+  \node[stepbox] (pool) at (0,-1.45) {生成可飞的候选架次：O01$\to$S001$\to$O01；O01$\to$S009$\to$S002$\to$O01等};
+  \node[stepbox] (cover) at (0,-2.90) {选择候选架次：每个货箱恰好被一条选中路线交付};
+  \node[stepbox] (time) at (0,-4.35) {安排架次开始时刻，联合施加以下三类约束};
+  \node[check] (drone) at (-4.05,-6.05) {同型实体机\\并发数不超库存};
+  \node[check] (battery) at (0,-6.05) {电池占用含充电\\不超库存};
+  \node[check] (due) at (4.05,-6.05) {医疗与首批货箱\\不超过硬时限};
+  \node[draw,diamond,aspect=3,align=center,font=\small,inner sep=2pt]
+    (gate) at (0,-7.90) {找到可行排程？};
+  \node[stepbox] (score) at (0,-9.35) {报告并比较：逾期、加权送达、最晚返航、能耗与架次数};
+  \draw[arrow] (in) -- (pool);
+  \draw[arrow] (pool) -- (cover);
+  \draw[arrow] (cover) -- (time);
+  \draw (time.south) -- (0,-5.15);
+  \draw (-4.05,-5.15) -- (4.05,-5.15);
+  \draw[arrow] (-4.05,-5.15) -- (drone.north);
+  \draw[arrow] (0,-5.15) -- (battery.north);
+  \draw[arrow] (4.05,-5.15) -- (due.north);
+  \draw (drone.south) -- (-4.05,-7.00);
+  \draw (battery.south) -- (0,-7.00);
+  \draw (due.south) -- (4.05,-7.00);
+  \draw (-4.05,-7.00) -- (4.05,-7.00);
+  \draw[arrow] (0,-7.00) -- (gate.north);
+  \draw[arrow] (gate) -- node[right,font=\scriptsize]{是} (score);
+  \draw[arrow,dashed] (gate.west) -- (-6.15,-7.90)
+    -- node[midway,sloped,above,font=\scriptsize]{否：更换组合} (-6.15,-2.90)
+    -- (cover.west);
+\end{tikzpicture}
+\caption{问题二从货箱到可执行调度的求解流程；三类排程约束在同一模型中联合生效}
+\label{fig:q2-flow}
+\end{figure}
+\FloatBarrier
+
+\subsection{候选架次的生成与物理筛选}
+一条候选架次$p$同时记录机型$g(p)$、货箱集合$B_p$和服务区访问顺序。例如，O01$\to$S009$\to$S002$\to$O01表示先在S009卸下该点货箱，再携带余货前往S002，最后空载返航。对每条候选按第3章的三阶段航段模型逐段计算：$T_p$为从准备开始到返航的时长（s），$E_p$为全程能耗（kWh），$s_p$为返航电量占比；$\delta_{pb}$是箱$b\in B_p$相对于架次开始时刻的交付偏移（s），包含准备、装载、途中飞行及该点交接时间。同点货箱在整批交接结束时交付。
+
+生成时先取问题一按架次、能耗、累计时间三种优先目标得到的单点组批，再加入各箱可行的单箱架次，并进行100次带随机扰动的紧急物资优先扩展。扩展可将不同服务区货箱合装；每组最多访问3个服务区，枚举这些点的访问顺序。仅保留箱组总质量、总体积、各航段地形净空以及按沿途剩余载荷计算的返航电量均合格的路线。固定随机种子20260923，去重后得到1972条候选。3点上限只是本次搜索邻域，故候选库不覆盖题目允许的全部路线，后续结论也只针对这一有限库。
+
+\subsection{逐箱覆盖、送达时限与评价指标}
+从候选库选择架次，用$x_p=1$表示采用$p$，否则取0。每个箱号只能出现在一条选中路线中：
+\begin{equation}\label{eq:cover}
+x_p\in\{0,1\},\qquad \sum_{p:b\in B_p}x_p=1\quad(b\in B).
+\end{equation}
+这里$B$是80个货箱的集合，式\eqref{eq:cover}同时排除了漏送和重复送。路线选定后，令$a_p$为架次开始时刻（s），箱$b\in B_p$的送达时刻为$C_b=a_p+\delta_{pb}$。医疗箱的硬时限为其期望时间，首批保障箱的硬时限为首批截止时间；两者兼具时取较早者，其余箱的硬时限为$+\infty$，统一记为$d_b^{\rm hard}$，要求$C_b\le d_b^{\rm hard}$。
+
+所有货箱还带有期望送达时间$d_b$和优先系数$w_b$。本文用
+\begin{equation}\label{eq:q2-metrics}
+L_w=\sum_{b\in B}w_b\max(0,C_b-d_b),\qquad
+\overline C_w=\frac{\sum_{b\in B}w_bC_b}{\sum_{b\in B}w_b}
+\end{equation}
+分别度量加权逾期（优先系数加权秒数）和加权平均送达时刻（s），越小越好。即使$L_w=0$，较小的$\overline C_w$仍表示物资更早抵达。另记$C_{\max}=\max_{p:x_p=1}(a_p+T_p)$为所有运输机最晚返航时刻，$E=\sum_pE_px_p$为总能耗，$N=\sum_px_p$为架次数；这三项也越小越好。
+
+覆盖阶段尚未安排起飞时间，因此只用代理目标产生若干有取舍的路线组合，而不把代理值当作最终交付质量。令$U_g$为机型$g$的实体机库存，$Z$为非负整数秒，要求各机型所选架次的总工作量不超过$U_gZ$。本次求解使用
+\begin{equation}\label{eq:q2-cover-proxy}
+\begin{split}
+\min\quad &2Z+\sum_pc_px_p,\qquad
+\sum_{p:g(p)=g}\lceil T_p\rceil x_p\le U_gZ\quad(g=A,B,C),\\
+c_p={}&\operatorname{round}\!\left(180w_EE_p+350w_N+
+\frac{w_T}{100}\sum_{b\in B_p}w_b\delta_{pb}\right).
+\end{split}
+\end{equation}
+$Z$仅是由同型总工作量得到的乐观完工代理，尚未计入充电和交付时限。$(w_E,w_N,w_T)$依次取$(1,1,1)$、$(0.4,0.5,2)$、$(2,1,0.5)$和$(0.6,2,1)$，以产生不同偏好的箱组与路线；这些系数是搜索设定，不代表实测采购或延误成本。
+
+\subsection{实体机、电池与起飞时刻的联合排程}
+固定一组覆盖方案后，才为每条路线安排整数秒开始时刻$a_p$；本小节的$p$只遍历选中的架次。机体从准备开始占用至返航，电池从准备开始占用至返航后充满。令$B_g$为机型$g$的共享电池库存，$\tau_g(s_p)$为第3章定义的从返航电量$s_p$充满所需时间，则任意时刻$t$均须满足
+\begin{align}\label{eq:q2-resources}
+\sum_{p:g(p)=g}\mathbf1\{a_p\le t<a_p+T_p\}&\le U_g,\\
+\sum_{p:g(p)=g}\mathbf1\{a_p\le t<a_p+T_p+\tau_g(s_p)\}&\le B_g.
+\end{align}
+$\mathbf1\{\cdot\}$在条件成立时取1，否则取0。第二行包括返航后的充电占用，因此一架无人机可先换另一组满电电池执行下一架次，却不能提前复用尚在充电的原电池。排程同时执行逐箱硬时限$C_b\le d_b^{\rm hard}$；这些检查并非在排定时刻后逐项补救。
+
+用约束规划求解器CP-SAT的区间变量和累计容量约束实现式\eqref{eq:q2-resources}\cite{ortools}。为使整数秒排程保守，机体和电池占用时长向上取整，交付时刻、能耗及最终报告的返航时刻仍按连续值重算。固定路线组合时，排程目标为
+\begin{equation}\label{eq:q2-schedule-proxy}
+\min\ \sum_p\Bigl(\sum_{b\in B_p}w_b\Bigr)a_p
++20\sum_{b\in B}w_b\ell_b+20C_{\max}^{\rm sched},
+\qquad
+\ell_b\ge a_p+\lceil\delta_{pb}\rceil-d_b,\quad \ell_b\ge0\quad(b\in B_p).
+\end{equation}
+$\ell_b$是向上取整送达偏移后的逾期代理，$C_{\max}^{\rm sched}$是整数区间的最晚返航终点。第一项在路线固定时等价于加权送达总和减去不随时刻变化的偏移常数。求得时刻后，根据同型机体区间和电池占用区间分别着色，恢复具体机号和电池号；累计容量已限制最大重叠数，故这一步不会额外增加资源。
+
+四组覆盖权重各给30 s搜索，随后各以15 s尝试完整排程；其中一组在该预算内未找到可行排程，不能据此判定数学上不可行。其余方案先检查硬时限，再比较加权逾期、加权送达、完工、能耗和架次。主方案另以问题三求解过程中产生的可行运输排程为热启动运行60 s，单点拆分对照也运行60 s；前者仅提供求解初值，不构成第二问的对照方案。求解器状态FEASIBLE只说明已找到满足约束的方案，不能证明全路线空间的全局最优。
+
+\subsection{结果与对照}
+\textbf{交付结果与空间需求。}在1972条候选构成的搜索范围内，得到23架次的可执行运输方案：80箱均交付，31个具有硬时限的货箱全部按期，所有货箱的加权逾期$L_w=0$。方案使用10个A型、7个B型、6个C型架次，总能耗64.194 kWh；加权平均送达时刻44.608 min，最晚交付103.686 min，全部运输机最晚于114.864 min返航。逐箱、逐架次复核得到最小硬时限裕度772.700 s、最低返航SOC 22.230\%；完整机号、电池号与时刻见附录表\ref{tab:schedule}。
+
+图\ref{fig:q2-demand}保留题设DEM与服务点，用圆面积表示各点的总货箱数，圆内数字给出准确箱数；外圈区分首批货物的60、120、180 min截止时间。15个服务区均有2箱首批货物，因此仅标记“有无首批”没有区分度。S001需要15箱且首批截止60 min，体现货量与时限的双重压力；S012、S014各仅需3箱，但首批同样限于60 min，在本方案中的最小首批裕度分别约为12.88、13.86 min。货量大小不能单独代表调度紧迫程度。
+\begin{figure}[H]\centering\includegraphics[width=.94\textwidth]{q2_demand_map.pdf}\caption{服务区货箱需求与首批截止时间；圆面积表示总箱数，圆内为箱数，外圈表示首批时限，背景为题设DEM；服务区编号省略一个前导0}\label{fig:q2-demand}\end{figure}
+
+\textbf{机体与电池资源。}图\ref{fig:q2-resources}上半部分按8架实体机展示任务，下半部分按A、B、C型汇总任务期间占用和返航后充电中的电池。横轴截止于114.864 min，即最后一架运输机返航；其后的充电不绘入图中，也不计入以下利用率。任一时刻机体并发数不超过4、2、2，电池占用（含充电）不超过6、4、4。
+\begin{figure}[H]\centering\includegraphics[width=.96\textwidth]{q2_resource_timeline.pdf}\caption{问题二机体任务与共享电池排程（截至最晚返航）；下方三行依次为A、B、C型电池，实色表示执行任务、灰色斜线表示充电、水平点线表示库存上限}\label{fig:q2-resources}\end{figure}
+
+为区分瞬时峰值和持续占用，定义机体忙碌率为同型机体总占用时长$\sum_{p:g(p)=g}T_p$除以库存$U_g$与观察窗口$C_{\max}$的乘积。电池执行占比以同型电池库存$B_gC_{\max}$为分母；充电占比只累计返航至$C_{\max}$之间的充电时长。表\ref{tab:q2-resources}另列电池占用恰好达到库存上限的累计时间，故峰值相同的机型也能比较持续紧张程度。
+\begin{table}[H]\centering\small\caption{问题二资源使用情况，观察窗口为$[0,114.864]$ min}\label{tab:q2-resources}\input{table_q2_resources.tex}\end{table}
+B、C型机体忙碌率分别为86.4\%、87.8\%，高于A型的62.5\%；三型电池的执行与充电占比之和分别为68.2\%、76.0\%、79.6\%。B、C型电池达到库存上限的时间分别为54.8、57.3 min，表明它们在当前排程中占用更紧。另按每架次起飞载重与机型额定载荷之比计算，A、B、C型的平均装载率分别为82.4\%、81.0\%、79.6\%。装载率度量货舱使用，机体忙碌率度量时间使用；占用率高也不能单独证明该资源限制完工，仍须改变库存重新求解。
+
+\newpage
+
+保持主方案各目的点的箱组及机型，将3条多点架次拆为单点往返，再在相同库存与时限下排程，以检验这些多点合装的作用。表\ref{tab:compare}显示，拆分后需要26架次、70.470 kWh，最晚返航为123.093 min；主方案减少3架次，节省6.275 kWh（8.91\%），完工提前493.735 s（6.69\%），加权送达时刻提前3.42\%。这是固定箱组与机型的案例对照，不能推断所有单点运输方案均较差；两边求解的热启动与搜索难度也不同。
+\begin{table}[H]\centering\small\caption{问题二与单点拆分对照，逾期单位为优先系数加权秒数}\label{tab:compare}\input{table_compare.tex}\end{table}
+
+固定主方案的23条路线，单独以最晚返航最早为目标重排，所得最短完工为102.624 min，并在整数秒排程模型中证明最优；但其加权平均送达延至53.223 min，加权逾期达到112529.162优先系数加权秒数。主方案则以更晚的114.864 min完工换取44.608 min的加权送达和零逾期，说明完工时间不能脱离交付质量单独判断。
+
+在上述仅最小化完工的固定路线实验中，再分别增加一架同型机体或一组同型电池，结果见表\ref{tab:q2-sensitivity}。单独增加任一型电池均未改变已证最优的102.624 min，故电池虽然出现满载时段，却不是这一实验中缩短最短完工的有效增量。增加一架B型机体找到102.203 min的可行排程，提示B型机体更可能限制进一步压缩完工；该情景尚未证明最优，不能把25.251 s的差值解释为精确边际收益。
+\begin{table}[H]\centering\small\caption{固定23条路线、仅最小化完工的资源增量实验；各情景均满足硬时限，FEASIBLE仅表示找到可行解}\label{tab:q2-sensitivity}\input{table_q2_sensitivity.tex}\end{table}
+
+机型总工作量仍给出乐观下界
+\[
+C_{\max}\ge\max_g\frac{\sum_{p:g(p)=g}T_p}{U_g}=6050.687\ \mathrm{s}.
+\]
+固定路线的最短完工6157.420 s仅比此下界高1.76\%，但该下界没有考虑交付质量，也未覆盖其他路线组合。候选库最多访问3点，主方案求解器仅报告FEASIBLE；因此本文只能说明其可执行性及相对所设对照的收益，不能宣称全局最优。其箱组、访问顺序和交付时刻作为问题三通信保障的输入。
+
+\FloatBarrier
