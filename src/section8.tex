@@ -16,7 +16,4 @@
 
 \begin{figure}[htbp]\centering\includegraphics[width=.98\textwidth]{resource_stress.pdf}\caption{分区后的资源需求和固定保障关系的损耗压力测试}\label{fig:stress}\end{figure}
 取消中继时，网关不能直连的累计时长约12157.254 s，占38.05\%，说明中继确有必要。最低裕量仍小，题设之外的降雨、干扰和姿态变化应在选址时增加门限裕量并重新检验，不能直接沿用名义时刻表。
-
-\subsection{计算设置与复现}
-环境为Windows 11、Python 3.12.14、NumPy 2.3.5、SciPy 1.18.1、OR-Tools 9.15.6755、pyproj 3.8.0。候选生成固定种子，CP-SAT单线程，状态、目标值、下界与耗时记录在各问题JSON。时间限制下的平台速度可能改变返回的可行解，故提供两种入口：\texttt{verify}只重算现有结果并重建图表，\texttt{solve}从原数据重新生成和优化。新求解结果需要同步更新工作簿和论文分析。
 \FloatBarrier
