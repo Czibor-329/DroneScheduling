@@ -1,7 +1,15 @@
 \clearpage
 \appendix
+\renewcommand{\theHsection}{appendix.\arabic{section}}
+\renewcommand{\theHsubsection}{appendix.\arabic{section}.\arabic{subsection}}
 \renewcommand{\thesubsection}{\Alph{section}.\arabic{subsection}}
 \section{完整执行表与复现说明}
+\subsection{完整航段几何量}
+表\ref{tab:geometry-full}保留O01至全部服务区的地形计算值，供安全载荷和能耗结果复核。
+\begin{table}[H]\centering\small\caption{O01至全部服务区的单点往返航段几何量（单位：m）}\label{tab:geometry-full}
+\begingroup\setlength{\tabcolsep}{4pt}\input{tables/table_geometry.tex}\endgroup
+\end{table}
+
 \subsection{运输架次和交付}
 表\ref{tab:schedule}适用于本次二、三问最终运输方案，所有路线从O01出发并返回O01。序号01对应S001，能耗单位为kWh，电池编号首字母对应机型。完整80箱编号及交付时刻在工作簿和CSV中给出。
 \begin{table}[H]\centering\small\setlength{\tabcolsep}{4pt}\caption{全部运输架次及资源编号}\label{tab:schedule}\input{tables/table_schedule.tex}\end{table}

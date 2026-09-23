@@ -1,15 +1,14 @@
 \clearpage
 \section{统一时间与能量模型}
 \subsection{三阶段航段与载荷变化}
-题目附录2规定，两节点间以水平直线为运输航段，巡航海拔取沿线DEM最高地面高程以上50 m，并按爬升、水平巡航、下降三段计算。题目给出了节点坐标和DEM，但没有列出逐点水平距离、爬升高度，也没有指定经纬度换算为米的唯一方法。本文以WGS84椭球测地距离计算水平距离$d_{ij}$；在经纬度平面沿两节点连线逐一确定经过的DEM像元，读取其中的最高地面高程。
-
-节点作业海拔记为$z_i$：调度中心O01取地面海拔，服务区取地面海拔以上30 m。$\mathcal C_{ij}$是航段$i\to j$经过的DEM像元集合，$z_c$为像元$c$的地面高程。巡航海拔$H_{ij}$至少高于沿线最高像元50 m，$h^+_{ij}$和$h^-_{ij}$分别为从起点爬升、向终点下降的高度，即
-\begin{equation}\label{eq:height}
-H_{ij}=\max\{\max_{c\in\mathcal C_{ij}}z_c+50,z_i,z_j\},\quad h^+_{ij}=H_{ij}-z_i,\quad h^-_{ij}=H_{ij}-z_j.
-\end{equation}
-式\eqref{eq:height}同时防止节点与栅格高程差造成负爬升。表\ref{tab:geometry}列出O01至全部服务区的计算结果；往返共用水平距离和巡航海拔，但爬升的起点海拔不同。O01的作业海拔为127.700 m，表中各服务区作业海拔已包含离地30 m。
-\begin{table}[H]\centering\small\caption{O01至各服务区的单点往返航段几何量（单位：m）}\label{tab:geometry}
-\begingroup\setlength{\tabcolsep}{4pt}\input{tables/table_geometry.tex}\endgroup
+以第2节统一计算的$d_{ij}$、$H_{ij}$和爬升、下降高度为输入，按题设的爬升、水平巡航、下降三阶段计算运输航段时间。表\ref{tab:geometry}列出代表性航段，全部15个服务区的计算值见表\ref{tab:geometry-full}。往返共用水平距离和巡航海拔，但爬升的起点海拔不同。O01的作业海拔为127.700 m，表中服务区作业海拔已包含离地30 m。
+\begin{table}[H]\centering\small\caption{O01至代表性服务区的单点往返航段几何量（单位：m）}\label{tab:geometry}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+服务区 & 水平距离 & 沿线最高地面 & 服务区作业 & 巡航海拔 & 去程爬升 & 返程爬升\\\midrule
+S001 & 3053.979 & 223.057 & 184.000 & 273.057 & 145.357 & 89.057\\
+S008 & 8079.033 & 322.909 & 270.900 & 372.909 & 245.209 & 102.009\\
+S014 & 5419.602 & 541.947 & 351.000 & 591.947 & 464.247 & 240.947\\\bottomrule
+\end{tabular}
 \end{table}
 设$v_g^\uparrow$、$v_g^c$和$v_g^\downarrow$分别为机型$g$的爬升、水平巡航和下降速度（m/s），则航段飞行时间（s）为
 \begin{equation}
