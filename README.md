@@ -31,6 +31,10 @@ paper/
 
 ## 编译
 
+问题一已改为P1时间／架次优先、P2能耗优先两套方案，正文固定六页。数据与队友源码的只读快照位于 `outputs/teamer_q1_20260924/`，请勿与旧的 `outputs/flood_uav/q1.json` 混用。`scripts/audit_q1_import.py` 使用本项目 `dataset/` 独立复算237套可行方案并重新求基准完整前沿；`scripts/build_q1_assets.py` 生成本章载荷表、P1明细、S008对照与能耗时间分解图。原实验脚本中的 `数据/` 路径来自队友旧目录，直接重跑完整实验前需调整输入路径；快照保持原样以便哈希追踪。
+
+本章沿用题面所列Dorling配送研究，新增题面所列Zhang等能耗模型比较及Ehrgott多目标优化专著。核验来源见 `outputs/teamer_q1_20260924/revision_notes.md`。
+
 在 `paper/` 目录运行：
 
 ```powershell

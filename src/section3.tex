@@ -66,9 +66,9 @@ L_g(q)=L_g^0-(L_g^0-L_g^F)(q/Q_g)^{3/2},\qquad0\le q\le Q_g.
 题面将航段能耗分为水平巡航与爬升附加能耗，但未展开两部分的计算式。本文按“飞完等效航程耗尽一组电池的可用能量”换算水平能耗，并按爬升势能除以效率计算附加能耗：
 \begin{equation}\label{eq:energy}
 E_{gij}(q)=\underbrace{E_g^{\rm use}d_{ij}/L_g(q)}_{E^{\rm hor}_{gij}(q)}+
-\underbrace{(M_g+q)9.81h^+_{ij}/(3.6\times10^6\eta_g)}_{E^{\rm up}_{gij}(q)}.
+\underbrace{(M_g+q)9.80665h^+_{ij}/(3.6\times10^6\eta_g)}_{E^{\rm up}_{gij}(q)}.
 \end{equation}
-$E_{gij}(q)$为航段总能耗（kWh），右侧两项依次为水平巡航能耗和爬升附加能耗。$E_g^{\rm use}$是一组满电电池的可用能量（kWh），$M_g$为含电池空载质量（kg），$\eta_g$为爬升效率；$9.81\,\mathrm{m/s^2}$为重力加速度，$3.6\times10^6$用于将焦耳换成kWh。下降阶段不另计附加能耗。这是全文共同的能量解释，与所给参数单位相容。已有研究强调载荷和电池对配送能耗的影响\cite{dorling}，本文仍采用题设式\eqref{eq:range}，不替换为文献线性近似。
+$E_{gij}(q)$为航段总能耗（kWh），右侧两项依次为水平巡航能耗和爬升附加能耗。$E_g^{\rm use}$是一组满电电池的可用能量（kWh），$M_g$为含电池空载质量（kg），$\eta_g$为爬升效率；$9.80665\,\mathrm{m/s^2}$为重力加速度，$3.6\times10^6$用于将焦耳换成kWh。下降阶段不另计附加能耗。这是全文共同的能量解释，与所给参数单位相容。已有研究强调载荷和电池对配送能耗的影响\cite{dorling}，本文仍采用题设式\eqref{eq:range}，不替换为文献线性近似。
 
 每次交付后从剩余载荷扣除该点货箱质量，最后空载返航。设架次$p$采用机型$g$，共运送$n_p$箱，其中在服务区$i$交付$n_{pi}$箱；$t_g^{\rm prep}$为出发前固定准备时间，$t_g^{\rm load}$为每箱装载时间，$t_g^{\rm hand}$为到点基础交接时间，$t_g^{\rm box}$为每箱增加的交接时间，单位均为s。架次总时间为
 \begin{equation}
