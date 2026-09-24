@@ -2,6 +2,8 @@
 /build/
 /.latex-build/
 **/.latex-build/
+/src/*.pdf
+/src/latexmkrc
 *.aux
 *.bbl
 *.bcf
@@ -30,6 +32,7 @@
 /#delete-temp-files.bat
 
 # Editor / operating-system files
+/.vscode/
 .DS_Store
 ._*
 ~$*
