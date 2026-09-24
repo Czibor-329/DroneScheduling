@@ -2,6 +2,8 @@
 /build/
 /.latex-build/
 **/.latex-build/
+# LaTeX Workshop 的默认输出目录
+**/out/
 /src/*.pdf
 /src/latexmkrc
 *.aux
