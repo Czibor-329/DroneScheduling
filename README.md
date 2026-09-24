@@ -8,8 +8,8 @@ paper/
 │  ├─ main.tex           # 编译入口：模板、版式设置与各文件的引用顺序
 │  ├─ abstract.tex       # 摘要与关键词
 │  ├─ section1.tex       # 问题重述与总体思路
-│  ├─ section2.tex       # 数据口径与模型假设
-│  ├─ section3.tex       # 统一时间与能量模型
+│  ├─ section2.tex       # 模型假设与主要符号
+│  ├─ section3.tex       # 数据预处理、航段几何与时间能量模型
 │  ├─ section4.tex       # 问题一：安全载荷与最少架次组批
 │  ├─ section5.tex       # 问题二：多点运输与共享电池调度
 │  ├─ section6.tex       # 问题三：连续通信与中继联合调度
@@ -27,7 +27,7 @@ paper/
 └─ makefiles.bat         # Windows 编译脚本
 ```
 
-表格标题、编号及引用保留在相应的 `section*.tex` 或 `appendix.tex` 中，`tables/table_*.tex` 只保存表体。运行仓库根目录的 `run.py verify` 或 `run.py solve` 时，`src/make_artifacts.py` 会重新生成这些表格文件。
+表格标题、编号及引用保留在相应的 `section*.tex` 或 `appendix.tex` 中，`tables/table_*.tex` 只保存表体。第四问正文采用 `outputs/task4_R4_R2/` 中的队友求解归档，主要依据 `comparison.csv`、`groups.csv` 和 `balance_sensitivity.csv`；`outputs/flood_uav/q4.json` 是本仓库原有的另一套结果，不应与第四问新归档混用。运行仓库根目录的 `run.py verify` 或 `run.py solve` 时，`src/make_artifacts.py` 会重新生成部分表格文件，之后应检查第四问表格是否仍与新归档一致。
 
 ## 编译
 

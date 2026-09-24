@@ -19,6 +19,13 @@
 \begin{document}
 \maketitle
 \input{abstract.tex}
+\begingroup
+\setlength{\cftbeforesecskip}{3pt}
+\setlength{\cftbeforesubsecskip}{1pt}
+\maketoc
+\thispagestyle{empty}
+\endgroup
+\clearpage
 \pagestyle{plain}
 
 \input{section1.tex}

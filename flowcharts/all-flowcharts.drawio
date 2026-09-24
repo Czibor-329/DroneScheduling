@@ -1,47 +1,125 @@
 <?xml version='1.0' encoding='utf-8'?>
 <mxfile host="app.diagrams.net" type="device" version="24.7.17">
-  <diagram id="fig-roadmap" name="总体技术路线">
-    <mxGraphModel dx="1400" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="1654" math="0" shadow="0">
+  <diagram id="fig-roadmap" name="四问总体路线图">
+    <mxGraphModel dx="1400" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="830" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="raw" value="原始数据：货箱、DEM、运输机与中继参数" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#EAF3FF;strokeColor=#2B6CB0;fontColor=#123153;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
-          <mxGeometry x="135" y="35" width="800" height="64" as="geometry" />
+        <mxCell id="source" value="附件数据：货箱、服务区坐标、30 m DEM、运输机与电池、中继与通信参数" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;strokeColor=#475569;strokeWidth=2;fillColor=#EAF0F7;fontColor=#172B4D;fontFamily=Microsoft YaHei;fontSize=26;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="15" width="1120" height="58" as="geometry" />
         </mxCell>
-        <mxCell id="prep" value="数据预处理：坐标统一、节点海拔、航段栅格、通信覆盖" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#F8FAFC;strokeColor=#475569;fontColor=#0F172A;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
-          <mxGeometry x="135" y="140" width="800" height="64" as="geometry" />
+        <mxCell id="foundation" value="数据预处理与基础量：统一坐标、货箱编号和DEM栅格；计算航段距离、巡航海拔、时间与能耗" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;strokeColor=#475569;strokeWidth=2;fillColor=#F7F9FC;fontColor=#172B4D;fontFamily=Microsoft YaHei;fontSize=24;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="100" width="1120" height="70" as="geometry" />
         </mxCell>
-        <mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#475569;strokeWidth=2;fontSize=13;fontColor=#334155;" edge="1" parent="1" source="raw" target="prep">
+        <mxCell id="q1" value="" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;strokeColor=#475569;strokeWidth=2;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="40" y="218" width="1120" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="q1_badge" value="问题一" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=none;fillColor=#EEF3FA;fontColor=#172B4D;fontFamily=Microsoft YaHei;fontStyle=1;fontSize=27;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="41" y="219" width="118" height="118" as="geometry" />
+        </mxCell>
+        <mxCell id="q1_task_head" value="完成工作" style="whiteSpace=wrap;html=1;strokeColor=none;fillColor=none;fontFamily=Microsoft YaHei;fontColor=#475569;fontStyle=1;fontSize=19;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="173" y="226" width="300" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="q1_task_body" value="逐区计算三种机型安全载荷&lt;br&gt;不可拆货箱单点组批" style="whiteSpace=wrap;html=1;strokeColor=none;fillColor=none;fontFamily=Microsoft YaHei;fontColor=#172B4D;fontSize=24;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="173" y="257" width="300" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="q1_method_head" value="采用方法" style="whiteSpace=wrap;html=1;strokeColor=none;fillColor=none;fontFamily=Microsoft YaHei;fontColor=#475569;fontStyle=1;fontSize=19;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="498" y="226" width="315" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="q1_method_body" value="往返能耗单调求根&lt;br&gt;四类箱数动态规划" style="whiteSpace=wrap;html=1;strokeColor=none;fillColor=none;fontFamily=Microsoft YaHei;fontColor=#172B4D;fontSize=24;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="498" y="257" width="315" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="q1_output_head" value="输出与核验" style="whiteSpace=wrap;html=1;strokeColor=none;fillColor=none;fontFamily=Microsoft YaHei;fontColor=#475569;fontStyle=1;fontSize=19;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="838" y="226" width="310" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="q1_output_body" value="安全载荷与箱组方案&lt;br&gt;架次下界、余量敏感性" style="whiteSpace=wrap;html=1;strokeColor=none;fillColor=none;fontFamily=Microsoft YaHei;fontColor=#172B4D;fontSize=24;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="838" y="257" width="310" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="q2" value="" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;strokeColor=#475569;strokeWidth=2;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="40" y="374" width="1120" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="q2_badge" value="问题二" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=none;fillColor=#EEF3FA;fontColor=#172B4D;fontFamily=Microsoft YaHei;fontStyle=1;fontSize=27;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="41" y="375" width="118" height="118" as="geometry" />
+        </mxCell>
+        <mxCell id="q2_task_head" value="完成工作" style="whiteSpace=wrap;html=1;strokeColor=none;fillColor=none;fontFamily=Microsoft YaHei;fontColor=#475569;fontStyle=1;fontSize=19;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="173" y="382" width="300" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="q2_task_body" value="规划多点路线与逐箱送达&lt;br&gt;安排机体、电池和开始时刻" style="whiteSpace=wrap;html=1;strokeColor=none;fillColor=none;fontFamily=Microsoft YaHei;fontColor=#172B4D;fontSize=24;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="173" y="413" width="300" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="q2_method_head" value="采用方法" style="whiteSpace=wrap;html=1;strokeColor=none;fillColor=none;fontFamily=Microsoft YaHei;fontColor=#475569;fontStyle=1;fontSize=19;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="498" y="382" width="315" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="q2_method_body" value="路线邻域搜索&lt;br&gt;束搜索排程与资源复算" style="whiteSpace=wrap;html=1;strokeColor=none;fillColor=none;fontFamily=Microsoft YaHei;fontColor=#172B4D;fontSize=24;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="498" y="413" width="315" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="q2_output_head" value="输出与核验" style="whiteSpace=wrap;html=1;strokeColor=none;fillColor=none;fontFamily=Microsoft YaHei;fontColor=#475569;fontStyle=1;fontSize=19;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="838" y="382" width="310" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="q2_output_body" value="可执行运输时刻表&lt;br&gt;时限与资源冲突核验" style="whiteSpace=wrap;html=1;strokeColor=none;fillColor=none;fontFamily=Microsoft YaHei;fontColor=#172B4D;fontSize=24;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="838" y="413" width="310" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="q3" value="" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;strokeColor=#475569;strokeWidth=2;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="40" y="530" width="1120" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="q3_badge" value="问题三" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=none;fillColor=#EAF5F4;fontColor=#172B4D;fontFamily=Microsoft YaHei;fontStyle=1;fontSize=27;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="41" y="531" width="118" height="118" as="geometry" />
+        </mxCell>
+        <mxCell id="q3_task_head" value="完成工作" style="whiteSpace=wrap;html=1;strokeColor=none;fillColor=none;fontFamily=Microsoft YaHei;fontColor=#475569;fontStyle=1;fontSize=19;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="173" y="538" width="300" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="q3_task_body" value="直连不足时部署空中中继&lt;br&gt;联合重排运输与中继时刻" style="whiteSpace=wrap;html=1;strokeColor=none;fillColor=none;fontFamily=Microsoft YaHei;fontColor=#172B4D;fontSize=24;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="173" y="569" width="300" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="q3_method_head" value="采用方法" style="whiteSpace=wrap;html=1;strokeColor=none;fillColor=none;fontFamily=Microsoft YaHei;fontColor=#475569;fontStyle=1;fontSize=19;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="498" y="538" width="315" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="q3_method_body" value="DEM视线与链路预算&lt;br&gt;连续区间认证、CP-SAT" style="whiteSpace=wrap;html=1;strokeColor=none;fillColor=none;fontFamily=Microsoft YaHei;fontColor=#172B4D;fontSize=24;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="498" y="569" width="315" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="q3_output_head" value="输出与核验" style="whiteSpace=wrap;html=1;strokeColor=none;fillColor=none;fontFamily=Microsoft YaHei;fontColor=#475569;fontStyle=1;fontSize=19;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="838" y="538" width="310" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="q3_output_body" value="联合时刻表与中继站点&lt;br&gt;通信、能源及交付复核" style="whiteSpace=wrap;html=1;strokeColor=none;fillColor=none;fontFamily=Microsoft YaHei;fontColor=#172B4D;fontSize=24;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="838" y="569" width="310" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="q4" value="" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;strokeColor=#475569;strokeWidth=2;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="40" y="686" width="1120" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="q4_badge" value="问题四" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=none;fillColor=#EEF5EA;fontColor=#172B4D;fontFamily=Microsoft YaHei;fontStyle=1;fontSize=27;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="41" y="687" width="118" height="118" as="geometry" />
+        </mxCell>
+        <mxCell id="q4_task_head" value="完成工作" style="whiteSpace=wrap;html=1;strokeColor=none;fillColor=none;fontFamily=Microsoft YaHei;fontColor=#475569;fontStyle=1;fontSize=19;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="173" y="694" width="300" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="q4_task_body" value="冻结第三问任务和时序&lt;br&gt;划分两组、三组独立执行" style="whiteSpace=wrap;html=1;strokeColor=none;fillColor=none;fontFamily=Microsoft YaHei;fontColor=#172B4D;fontSize=24;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="173" y="725" width="300" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="q4_method_head" value="采用方法" style="whiteSpace=wrap;html=1;strokeColor=none;fillColor=none;fontFamily=Microsoft YaHei;fontColor=#475569;fontStyle=1;fontSize=19;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="498" y="694" width="315" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="q4_method_body" value="同架次服务区归并&lt;br&gt;CP-SAT与完整枚举" style="whiteSpace=wrap;html=1;strokeColor=none;fillColor=none;fontFamily=Microsoft YaHei;fontColor=#172B4D;fontSize=24;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="498" y="725" width="315" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="q4_output_head" value="输出与核验" style="whiteSpace=wrap;html=1;strokeColor=none;fillColor=none;fontFamily=Microsoft YaHei;fontColor=#475569;fontStyle=1;fontSize=19;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="838" y="694" width="310" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="q4_output_body" value="分组设备需求与库存缺口&lt;br&gt;冗余、工作量均衡比较" style="whiteSpace=wrap;html=1;strokeColor=none;fillColor=none;fontFamily=Microsoft YaHei;fontColor=#172B4D;fontSize=24;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="838" y="725" width="310" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="edge1" value="附件输入" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;endArrow=block;endFill=1;strokeColor=#475569;strokeWidth=2;fontFamily=Microsoft YaHei;fontSize=18;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="source" target="foundation">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="phys" value="基础物理量：水平距离与巡航海拔 → 飞行时间、能耗、安全载荷" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#F8FAFC;strokeColor=#475569;fontColor=#0F172A;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
-          <mxGeometry x="135" y="245" width="800" height="64" as="geometry" />
-        </mxCell>
-        <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#475569;strokeWidth=2;fontSize=13;fontColor=#334155;" edge="1" parent="1" source="prep" target="phys">
+        <mxCell id="edge2" value="航段几何、时间与能耗" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;endArrow=block;endFill=1;strokeColor=#475569;strokeWidth=2;fontFamily=Microsoft YaHei;fontSize=18;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="foundation" target="q1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="q1" value="问题一：安全载荷与最少架次组批" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#F8FAFC;strokeColor=#475569;fontColor=#0F172A;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
-          <mxGeometry x="135" y="350" width="800" height="64" as="geometry" />
-        </mxCell>
-        <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#475569;strokeWidth=2;fontSize=13;fontColor=#334155;" edge="1" parent="1" source="phys" target="q1">
+        <mxCell id="edge3" value="安全载荷与组批基础" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;endArrow=block;endFill=1;strokeColor=#475569;strokeWidth=2;fontFamily=Microsoft YaHei;fontSize=18;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="q1" target="q2">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="q2" value="问题二：运输机、共享电池与时刻调度" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#F8FAFC;strokeColor=#475569;fontColor=#0F172A;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
-          <mxGeometry x="135" y="455" width="800" height="64" as="geometry" />
-        </mxCell>
-        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#475569;strokeWidth=2;fontSize=13;fontColor=#334155;" edge="1" parent="1" source="q1" target="q2">
+        <mxCell id="edge4" value="货箱组合、机型与访问顺序；重排时刻" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;endArrow=block;endFill=1;strokeColor=#475569;strokeWidth=2;fontFamily=Microsoft YaHei;fontSize=18;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="q2" target="q3">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="q3" value="问题三：运输与中继联合调度" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#F8FAFC;strokeColor=#475569;fontColor=#0F172A;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
-          <mxGeometry x="135" y="560" width="800" height="64" as="geometry" />
-        </mxCell>
-        <mxCell id="e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#475569;strokeWidth=2;fontSize=13;fontColor=#334155;" edge="1" parent="1" source="q2" target="q3">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="q4" value="问题四：固定任务的分区与资源联合重分配" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#E9F7EF;strokeColor=#31815A;fontColor=#153D2A;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
-          <mxGeometry x="135" y="665" width="800" height="64" as="geometry" />
-        </mxCell>
-        <mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#475569;strokeWidth=2;fontSize=13;fontColor=#334155;" edge="1" parent="1" source="q3" target="q4">
+        <mxCell id="edge5" value="固定运输与通信任务" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;endArrow=block;endFill=1;strokeColor=#475569;strokeWidth=2;fontFamily=Microsoft YaHei;fontSize=18;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="q3" target="q4">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
       </root>

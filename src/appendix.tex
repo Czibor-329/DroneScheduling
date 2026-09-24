@@ -15,7 +15,7 @@
 \begin{table}[H]\centering\scriptsize\setlength{\tabcolsep}{3pt}\caption{问题三R4的全部运输架次及资源编号}\label{tab:schedule}\input{tables/table_schedule.tex}\end{table}
 \begin{table}[H]\centering\small\caption{问题三R4逐服务区的最后交付时刻与硬时限核对}\label{tab:delivery}\input{tables/table_delivery.tex}\end{table}
 
-\subsection{文件和运行顺序}
-题设、数据和字段来源见材料\cite{problem}。本文的问题三数值取自队友项目保存的R4联合结果JSON及运输、中继和通信明细CSV；第四问采用同项目的分区比较及敏感性结果。原始归档保留完整精度，正文与表格仅在展示时四舍五入。图\ref{fig:map}、图\ref{fig:gantt}由\texttt{scripts/make\_q3\_r4\_figures.py}使用R4排程与题设DEM生成；图\ref{fig:partition}依据第四问归档生成。\texttt{paper/src/main.tex}为论文入口，\texttt{paper/makefiles.bat}调用XeLaTeX编译。
+\subsection{结果文件与核验}
+第四问结果见\path{outputs/task4_R4_R2/}。归档中的配置比较、分组明细和均衡敏感性CSV分别对应表\ref{tab:q4-overview}、表\ref{tab:q4}和表\ref{tab:balance}，方案文件与审计记录提供完整精度的复核依据。正文数值仅在展示时四舍五入，图\ref{fig:partition}据该归档绘制。题设与输入来源见文献\cite{problem}。
 
 

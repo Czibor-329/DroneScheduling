@@ -1,7 +1,45 @@
 \clearpage
-\section{统一时间与能量模型}
+\section{数据预处理与时间、能量模型}
+\subsection{数据来源与统一处理}
+为使运输能耗与通信遮挡采用同一地形口径，先核对附件的完整性、格式一致性和异常值，再统一节点坐标、海拔与DEM栅格索引。80个货箱编号无重复，按服务区和物资类型汇总后与需求表一致；DEM在本次使用范围内无明显缺测，可用于后续计算。数据及其用途见表\ref{tab:data-source}。
+\begin{table}[H]\centering\small\caption{数据来源与模型用途}\label{tab:data-source}
+\begin{tabularx}{\textwidth}{@{}l l X X@{}}\toprule
+数据 & 规模/格式 & 关键信息 & 模型用途\\\midrule
+货箱与需求 & 80箱，工作簿 & 目的地、质量、体积、时限 & 组批、交付约束\\
+DEM高程 & $1309\times1486$栅格 & WGS84，约30 m像元 & 净空、爬升、遮挡\\
+运输机参数 & A/B/C型，工作簿 & 载荷、速度、能量、电池 & 时间、能耗、运输调度\\
+中继与链路 & 2份工作簿 & 飞行、悬停、链路预算 & 覆盖与中继调度\\
+节点及模板 & 节点表、提交工作簿 & 坐标、作业海拔、输出字段 & 位置输入与结果核对\\\bottomrule
+\end{tabularx}\end{table}
+题设节点表提供经纬度和地面海拔，中心O01以地面海拔作为作业海拔，服务区在地面海拔上加30 m。另用节点所在DEM像元提取栅格高程作一致性核查；节点作业海拔仍按题设取值，航段地形与通信遮挡则均读取同一DEM。该DEM为数字表面模型，包含地表覆盖物影响\cite{copdem}。
+
+\subsection{航段地理量计算}
+航段水平距离$d_{ij}$按WGS84椭球测地距离计算。以节点经纬度连线确定航段，在DEM行列边界处分段并读取每段穿越的像元，构成集合$\mathcal C_{ij}$；其中最高高程决定地形净空，避免稀疏抽样遗漏山脊。记节点作业海拔为$z_i,z_j$，像元$c$的高程为$z_c$，则
+\begin{equation}\label{eq:height}
+H_{ij}=\max\!\left\{\max_{c\in\mathcal C_{ij}}z_c+50,\ z_i,\ z_j\right\},\qquad
+h^+_{ij}=H_{ij}-z_i,\quad h^-_{ij}=H_{ij}-z_j.
+\end{equation}
+式\eqref{eq:height}给出巡航海拔、起点爬升和终点下降高度；额外取$z_i,z_j$可避免节点与DEM高程口径差异导致负高度。图\ref{fig:arc-geometry}示意这些量。所有航行时间、运输能耗、安全载荷和通信覆盖均从这套基础地理量出发。
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=1cm,y=.72cm,>=Stealth,font=\small]
+\fill[black!8] (0,0)--(0,.5)--(1.2,.75)--(2.3,.4)--(3.5,1.35)--(4.6,1.7)--(5.5,2.45)--(6.6,1.55)--(7.8,1.8)--(8.9,.8)--(10.7,.7)--(10.7,0)--cycle;
+\draw[black!65] (0,.5)--(1.2,.75)--(2.3,.4)--(3.5,1.35)--(4.6,1.7)--(5.5,2.45)--(6.6,1.55)--(7.8,1.8)--(8.9,.8)--(10.7,.7);
+\draw[densely dashed] (.6,3.25)--(10.1,3.25) node[midway,above] {巡航海拔 $H_{ij}$};
+\fill (.6,.62) circle (1.7pt) node[above left] {起点$i$，$z_i$};
+\fill (10.1,.73) circle (1.7pt) node[above right] {终点$j$，$z_j$};
+\draw[<->] (.6,.66)--(.6,3.18) node[midway,left] {爬升 $h^+_{ij}$};
+\draw[<->] (10.1,.78)--(10.1,3.18) node[midway,right] {下降 $h^-_{ij}$};
+\fill (5.5,2.45) circle (1.7pt) node[below right] {DEM最高点};
+\draw[<->] (5.5,2.53)--(5.5,3.17) node[midway,right] {净空$\geq50$ m};
+\draw[<->] (.6,-.35)--(10.1,-.35) node[midway,below] {水平距离 $d_{ij}$};
+\end{tikzpicture}
+\caption{航段几何量定义示意（纵横比例仅为示意）}\label{fig:arc-geometry}
+\end{figure}
+
+
+\clearpage
 \subsection{三阶段航段与载荷变化}
-以第2节统一计算的$d_{ij}$、$H_{ij}$和爬升、下降高度为输入，按题设的爬升、水平巡航、下降三阶段计算运输航段时间。表\ref{tab:geometry}列出代表性航段，全部15个服务区的计算值见表\ref{tab:geometry-full}。往返共用水平距离和巡航海拔，但爬升的起点海拔不同。O01的作业海拔为127.700 m，表中服务区作业海拔已包含离地30 m。
+以数据预处理部分统一计算的$d_{ij}$、$H_{ij}$和爬升、下降高度为输入，按题设的爬升、水平巡航、下降三阶段计算运输航段时间。表\ref{tab:geometry}列出代表性航段，全部15个服务区的计算值见表\ref{tab:geometry-full}。往返共用水平距离和巡航海拔，但爬升的起点海拔不同。O01的作业海拔为127.700 m，表中服务区作业海拔已包含离地30 m。
 \begin{table}[H]\centering\small\caption{O01至代表性服务区的单点往返航段几何量（单位：m）}\label{tab:geometry}
 \begin{tabular}{@{}lrrrrrr@{}}\toprule
 服务区 & 水平距离 & 沿线最高地面 & 服务区作业 & 巡航海拔 & 去程爬升 & 返程爬升\\\midrule
