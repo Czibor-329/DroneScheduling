@@ -458,12 +458,12 @@ Just choose `xelatex', no `pdflatex' or `latex' and so on.}
   \pdfbookmark[1]{标题与摘要}{title}
   \setcounter{page}{1}
   \AddToShipoutPictureBG*{\AtPageUpperLeft{\setlength{\unitlength}{1bp}%
-    \put(0,-338){\includegraphics{figures/abstract-header2026.pdf}}}}
+    \put(0,-310){\includegraphics{figures/abstract-header2026.pdf}}}}
   \AddToShipoutPictureFG*{\AtPageUpperLeft{\setlength{\unitlength}{1bp}%
-    \put(147.6,-259){\makebox(0,0)[l]{%
+    \put(147.6,-231){\makebox(0,0)[l]{%
       \parbox[b]{245bp}{\centering\fontsize{16bp}{20bp}\selectfont\heiti\gmcm@papertitle}}}}}
   % Start the editable abstract beneath the fixed abstract label.
-  \vspace*{238bp}\par
+  \vspace*{210bp}\par
 }
 
 % 中文标题格式设置

@@ -14,11 +14,3 @@
 表\ref{tab:schedule}和表\ref{tab:delivery}取自问题三R4联合重排后的22个运输架次和80箱交付记录。路线均从O01出发并返回O01；附表中的开始时刻是准备开始，非起飞时刻。问题二R4与问题三R4的组批和路线相同，但时刻表不同，不得混用交付或充电时间。
 \begin{table}[H]\centering\scriptsize\setlength{\tabcolsep}{3pt}\caption{问题三R4的全部运输架次及资源编号}\label{tab:schedule}\input{tables/table_schedule.tex}\end{table}
 \begin{table}[H]\centering\small\caption{问题三R4逐服务区的最后交付时刻与硬时限核对}\label{tab:delivery}\input{tables/table_delivery.tex}\end{table}
-
-\subsection{结果文件与核验}
-第一问的逐箱方案、压力场景、源码及哈希清单位于\path{outputs/teamer_q1_20260924/}，本地复算结果见\path{outputs/q1_revision_audit.json}。正文表图由该快照生成，复现入口和文件对应关系见论文目录的README。
-
-第四问结果见\path{outputs/task4_R4_R2/}。归档中的配置比较、分组明细和均衡敏感性CSV分别对应表\ref{tab:q4-overview}、表\ref{tab:q4}和表\ref{tab:balance}，方案文件与审计记录提供完整精度的复核依据。正文数值仅在展示时四舍五入，图\ref{fig:partition}据该归档绘制。题设与输入来源见文献\cite{problem}。
-
-
-\noindent 人工智能工具的名称、版本型号、开发机构与版本发布日期统一列于文献\cite{deepseek_ai,qwen_ai,glm_ai}。
