@@ -1,7 +1,7 @@
 \clearpage
 \section{问题三的分析及求解}
 \subsection{问题分析}
-问题三在问题二的运输方案上增加全过程通信保障。问题二已给出货箱分配、运输路线及逐箱交付偏移；本问据此识别运输机飞行与交接期间不能直连O01的区间，确定中继悬停位置及服务时段，并联合安排两类无人机的起止时刻。运输任务仍须满足逐箱交付硬时限、实体机和电池库存约束。
+问题三在问题二求得的另一套23架次可行运输候选上增加全过程通信保障；该输入与问题二推荐的R4不同。输入方案给出货箱分配、运输路线及逐箱交付偏移；本问据此识别运输机飞行与交接期间不能直连O01的区间，确定中继悬停位置及服务时段，并联合安排两类无人机的起止时刻。运输任务仍须满足逐箱交付硬时限、实体机和电池库存约束。
 
 题设提供两架同型中继机R01、R02，初始均位于O01，另有6组共享能源组件。中继机含组件起飞质量23.5 kg，水平巡航速度15 m/s；每组组件可用能量3.2 kWh，返航须保留至少20\%，故单架次最多消耗2.56 kWh。悬停点须位于DEM覆盖范围内，离地高度不超过300 m。每架次需180 s出发准备和抵达后30 s建链；悬停与通信合计耗电功率1.10 kW，还须计入去返程飞行能耗。返航后机体需周转300 s，组件须充满电才能再次使用，其等效完全充电时间为1800 s。机体与组件分别排他占用，不能在冲突时段复用。
 
@@ -44,7 +44,7 @@ $D_{ij}(t)$为两端的三维斜距，以km计，由水平测地距离与海拔�
 
 图\ref{fig:comm-blind-map}展示未启用中继时的网关直连盲区：在约120 m间隔的地图网格上，取当地DEM高程以上30 m作为测试端高度，按式\eqref{eq:link-budget}和式\eqref{eq:comm-loss}逐点判定。服务区则按附件给定的节点作业海拔单独判定。在15个服务区中，S001、S006和S011的交接点可直连，其余12个交接点直连失败；中继用来弥补这些位置及运输航迹上的盲段。该静态高度切片不代表运输机在爬升、巡航和下降全过程的连接状态，后续仍按实际三维轨迹逐时检验。
 \begin{figure}[H]\centering
-\includegraphics[width=.96\textwidth]{comm_direct_blind_map.pdf}
+\includegraphics[width=.96\textwidth]{comm_direct_blind_map.png}
 \caption{网关直连盲区及受影响服务区}
 \label{fig:comm-blind-map}
 \end{figure}
@@ -63,7 +63,7 @@ $D_{ij}(t)$为两端的三维斜距，以km计，由水平测地距离与海拔�
 
 \begin{table}[H]\centering\small\caption{中继悬停位置及高度}\label{tab:stations}\input{tables/table_stations.tex}\end{table}
 图\ref{fig:map}同时标出运输航段和本问选取的中继悬停点。
-\begin{figure}[htbp]\centering\includegraphics[width=.94\textwidth]{terrain_routes.pdf}
+\begin{figure}[htbp]\centering\includegraphics[width=.94\textwidth]{terrain_routes.png}
 \caption{统一DEM上的运输航段及中继悬停点，部分节点标签作缩写，原始编号以提交表为准}\label{fig:map}\end{figure}
 中继去返程同样按沿线净空计算。设总巡航时间$t_r^c$、总爬升高度$h_r^+$，建链完成$u_r$、服务结束$v_r$，能耗为
 \begin{equation}
@@ -85,8 +85,8 @@ R01先在点2服务东部及部分北部运输任务，3887.735 s返航，300 s�
 
 运输能耗64.194288 kWh，中继能耗3.722605 kWh，合计67.916892 kWh；联合完工118.185 min，比运输末次返航晚199.297 s，原因是西侧中继仍需返航。运输安排和逐区交付见附录。本文保证所有80箱交付、31个硬时限成立和全过程连续通信，没有只检查交付点。
 
-\begin{figure}[htbp]\centering\includegraphics[width=.98\textwidth]{gantt.pdf}\caption{问题三实体机占用甘特图，运输含准备及交接，中继灰段为非服务阶段、紫段为服务阶段}\label{fig:gantt}\end{figure}
-二、三问采用同一运输机与电池时刻表，运输电池的任务占用和充电排程见图\ref{fig:q2-resources}。
-\begin{figure}[htbp]\centering\includegraphics[width=.95\textwidth]{communication.pdf}\caption{23个运输架次的完整通信保障，空白为尚未飞行或已返回，各任务飞行与交接无覆盖缝隙}\label{fig:comm}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=.98\textwidth]{gantt.png}\caption{问题三实体机占用甘特图，运输含准备及交接，中继灰段为非服务阶段、紫段为服务阶段}\label{fig:gantt}\end{figure}
+本节23架次联合方案沿用其输入运输候选的机体与电池安排；图\ref{fig:q2-R4-battery-gantt}展示的是问题二推荐R4的另一套排程，不作为本节通信证明的资源证据。
+\begin{figure}[htbp]\centering\includegraphics[width=.95\textwidth]{communication.png}\caption{23个运输架次的完整通信保障，空白为尚未飞行或已返回，各任务飞行与交接无覆盖缝隙}\label{fig:comm}\end{figure}
 同一实体机下一架次不必使用原电池，需分别安排编号。运输电池峰值为A型6组、B型4组和C型4组，均达到库存上限。独立复核每个实体机和每块电池的占用区间，未发现重叠；每段中继服务都位于对应建链完成和服务结束之间。图表记录的是保守保障区间：中继预留区间内若瞬时直连可用，按题设自动优先直连，中继保持待命，任一时刻实际只使用一条保障路径；这不会增加中继资源或削弱连续覆盖。
 \FloatBarrier

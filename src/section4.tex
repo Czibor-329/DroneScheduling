@@ -81,7 +81,7 @@ N\ge\sum_i\max\left\{\left\lceil\frac{\sum_{j\in B_i}m_j}{Q_i^*}\right\rceil,
 返航余量$\rho_g$是终点最低剩余电量，调高它会缩小单架次可消耗的能量上限。为观察这种连续边界如何影响不可拆箱组批，分别在10\%--35\%下重新求安全载荷和动态规划最优方案，结果见表\ref{tab:reserve}。
 \begin{table}[!htbp]\centering\small\caption{不同返航余量下重新优化的组批结果}\label{tab:reserve}\input{tables/table_reserve.tex}\end{table}
 10\%--20\%间，载荷边界虽有变化，可行箱组仍支持相同的18架次方案。余量提高到25\%时，最少架次变为19，能耗增至61.0734 kWh；30\%时为20架次；35\%时需25架次，比20\%基准多7架次，能耗增加27.86\%，累计作业时间增加210.126 min。图\ref{fig:cap}(a)直接标出基准余量下未达到额定载荷的组合，图\ref{fig:cap}(b)显示最少架次数随余量呈阶梯变化；仅看连续安全载荷曲线会低估实际组批代价。
-\begin{figure}[H]\centering\includegraphics[width=.96\textwidth]{capacity_sensitivity.pdf}\caption{各服务区安全载荷占额定载荷的比例（a，格内数字为低于100\%的百分数）及返航余量对应的最少架次（b）；数据来自附件及精确动态规划}\label{fig:cap}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=.96\textwidth]{capacity_sensitivity.png}\caption{各服务区安全载荷占额定载荷的比例（a，格内数字为低于100\%的百分数）及返航余量对应的最少架次（b）；数据来自附件及精确动态规划}\label{fig:cap}\end{figure}
 
 表\ref{tab:s008-reserve}追踪限制最紧的S008。在20\%基准下，B型仅能装28.801 kg，C型仅能装58.904 kg；余量升至25\%时，三型安全载荷分别降至24.563、25.481和49.705 kg。到35\%时A型连空载往返也不可达。因机型的额定航程和载荷折算曲线不同，每个余量情景都须逐机型重新求根，不能对基准载荷统一乘一个折减系数。
 \begin{table}[!htbp]\centering\small\caption{S008的安全载荷随返航余量变化}\label{tab:s008-reserve}\input{tables/table_load_sensitivity.tex}\end{table}
