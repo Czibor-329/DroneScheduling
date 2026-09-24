@@ -11,23 +11,11 @@
 \end{table}
 
 \subsection{运输架次和交付}
-表\ref{tab:schedule}和表\ref{tab:delivery}记录问题三采用的23架次运输输入及其交付，不是问题二推荐R4的时刻表。所有路线从O01出发并返回O01；序号01对应S001，能耗单位为kWh，电池编号首字母对应机型。问题二R4的22架次、逐箱时刻与电池占用分别保留在\texttt{outputs/q2\_R1\_R8/R4}下的\texttt{sortie\_details.csv}、\texttt{timeliness.csv}及\texttt{resource\_usage.csv}。
-\begin{table}[H]\centering\small\setlength{\tabcolsep}{4pt}\caption{问题三运输输入的全部架次及资源编号}\label{tab:schedule}\input{tables/table_schedule.tex}\end{table}
-\begin{table}[H]\centering\small\caption{问题三运输输入逐服务区的交付完成时刻}\label{tab:delivery}\input{tables/table_delivery.tex}\end{table}
+表\ref{tab:schedule}和表\ref{tab:delivery}取自问题三R4联合重排后的22个运输架次和80箱交付记录。路线均从O01出发并返回O01；附表中的开始时刻是准备开始，非起飞时刻。问题二R4与问题三R4的组批和路线相同，但时刻表不同，不得混用交付或充电时间。
+\begin{table}[H]\centering\scriptsize\setlength{\tabcolsep}{3pt}\caption{问题三R4的全部运输架次及资源编号}\label{tab:schedule}\input{tables/table_schedule.tex}\end{table}
+\begin{table}[H]\centering\small\caption{问题三R4逐服务区的最后交付时刻与硬时限核对}\label{tab:delivery}\input{tables/table_delivery.tex}\end{table}
 
 \subsection{文件和运行顺序}
-题设、数据和字段来源见材料\cite{problem}。原始输入保留在\texttt{dataset}和\texttt{docs}目录。程序由统一物理层、运输求解、通信求解、分区检查及压力实验组成，分别对应\texttt{src}目录下的Python文件。安装\texttt{requirements.txt}中的依赖后运行：
-\begin{quote}\ttfamily python run.py verify\par python run.py solve\end{quote}
-第一行复核原有23架次运输及通信方案，第二行重新求解该方案。其输出目录为\texttt{outputs/flood\_uav}，JSON保留完整精度，CSV和Excel供逐项检查。问题二八套代表方案的原始调度、逐箱交付与资源占用另存于\texttt{outputs/q2\_R1\_R8}；图\ref{fig:q2-tradeoff}、图\ref{fig:q2-R4-drone-gantt}和图\ref{fig:q2-R4-battery-gantt}由\texttt{scripts/make\_q2\_r4\_figures.py}依据这些记录生成。\texttt{paper/src/main.tex}为论文入口，\texttt{paper/makefiles.bat}调用XeLaTeX编译。
+题设、数据和字段来源见材料\cite{problem}。本文的问题三数值取自队友项目保存的R4联合结果JSON及运输、中继和通信明细CSV；第四问采用同项目的分区比较及敏感性结果。原始归档保留完整精度，正文与表格仅在展示时四舍五入。图\ref{fig:map}、图\ref{fig:gantt}由\texttt{scripts/make\_q3\_r4\_figures.py}使用R4排程与题设DEM生成；图\ref{fig:partition}依据第四问归档生成。\texttt{paper/src/main.tex}为论文入口，\texttt{paper/makefiles.bat}调用XeLaTeX编译。
 
-输入散列、环境、求解日志和检查结果分别保存在\texttt{input\_manifest.json}、\texttt{environment.json}、各问题JSON及\texttt{validation.json}。通信证书保存全部937个原始区间，Excel只合并相邻同阶段、同提供者的区间，不丢失保障关系。
 
-\subsection{连续通信检查伪代码}
-\begin{enumerate}
-\item 对每个运输爬升、巡航、下降及交接阶段建立线性轨迹区间。
-\item 计算网关最坏含遮挡损耗；若合格，整个区间记直连。
-\item 否则扫描网关视线扇面跨过的DEM像元，检查无遮挡预算。
-\item 网关失败时，对指定中继重复接入检验，并检查固定回传链路。
-\item 无可用提供者则二分时间区间；小于0.05 s仍不能证实就拒绝覆盖关系。
-\item 合并相邻同提供者区间，检查首尾连续及中继服务时段，输出证书。
-\end{enumerate}
