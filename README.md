@@ -14,8 +14,8 @@ paper/
 │  ├─ section5.tex       # 问题二：多点运输与共享电池调度
 │  ├─ section6.tex       # 问题三：连续通信与中继联合调度
 │  ├─ section7.tex       # 问题四：固定任务分区与资源配置
-│  ├─ section8.tex       # 独立验证与适用边界
-│  ├─ section9.tex       # 模型评价与结论
+│  ├─ section8.tex       # 原第九章存档，不再编入正文
+│  ├─ section9.tex       # 模型评价与结论（现第九章，一页）
 │  ├─ reference.tex      # 参考文献条目
 │  ├─ appendix.tex       # 完整执行表与复现说明
 │  └─ tables/            # 各张独立表格的 tabular 内容
@@ -42,3 +42,4 @@ paper/
 ```
 
 运行前先查看 `output/` 中最大的 `main_v1.N.pdf` 版本号，再将整数 `N` 加 1 代入命令。脚本使用 XeLaTeX 编译 `src/main.tex`，并将 `.aux`、`.log`、`.xdv` 等缓存写入 `build/`。已有版本不会被覆盖。只运行 `.\makefiles.bat` 时生成 `output/flood_solution.pdf`，用于日常预览。
+
