@@ -1,0 +1,45 @@
+{
+    // 让 LaTeX Workshop 通过 latexmk 编译，而不是直接调用裸 xelatex。
+    //
+    // 原因：gmcmthesis.cls 只存在于 template/，未安装进 TeX Live，
+    // 而 LaTeX Workshop 的 xelatex 工具默认不设 TEXINPUTS，直接调用会报
+    // "File `gmcmthesis.cls' not found"。解决方案是 src/latexmkrc：它用
+    // Cwd::getcwd() 定位 ../template/ 并注入 TEXINPUTS/BIBINPUTS/BSTINPUTS，
+    // 无需把 .cls 复制到 src/，也无需硬编码绝对路径。只有 latexmk 会读这个
+    // rc 文件，所以 recipe 必须走 latexmk。
+    //
+    // 用 latexmk 而非裸 xelatex 还有两个好处（都已实测）：
+    //   1. 自动重复编译直到交叉引用收敛，不会残留 "??"；
+    //   2. 自动处理 bibtex/biber 与索引，将来加参考文献无需改配置。
+    // 传 -xelatex 确保用 xelatex 引擎（本模板基于 ctexart，必须 xelatex）。
+    //
+    // 这里只覆盖 tools/recipes 数组，其余设置（synctex、PDF 预览等）
+    // 仍从你的用户级 settings.json 继承。
+    "latex-workshop.latex.outDir": ".latex-build",
+    "latex-workshop.latex.autoClean.run": "never",
+    // 若你改用用户级那条裸 xelatex recipe，它的产物会落在 src/ 根目录而不是
+    // .latex-build/；关掉失败自动清理，避免编译失败时把中间文件删掉而难以排错。
+    "latex-workshop.latex.recipes": [
+        {
+            "name": "XeLaTeX (latexmk)",
+            "tools": [
+                "latexmk-xelatex"
+            ]
+        }
+    ],
+    "latex-workshop.latex.tools": [
+        {
+            "name": "latexmk-xelatex",
+            "command": "latexmk",
+            "args": [
+                "-synctex=1",
+                "-interaction=nonstopmode",
+                "-file-line-error",
+                "-xelatex",
+                "-outdir=%OUTDIR%",
+                "%DOC%"
+            ],
+            "env": {}
+        }
+    ]
+}

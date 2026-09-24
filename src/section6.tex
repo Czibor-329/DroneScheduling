@@ -1,14 +1,55 @@
+% ============================================================================
+%  第三问：通信约束下的运输与中继联合调度
+%  本文件在原稿基础上扩写：补充中继选址与覆盖关系的数学模型、连续区间认证
+%  与联合调度的算法伪代码，并基于归档的连续区间证据补充裕量分布分析。
+%  所有数值取自 Project/reports/current_release/evidence 与
+%  Project/outputs/task3_joint_results 的已验证结果，未重新求解。
+%  行文采用论文体：正文不使用粗体强调；算法伪代码中的控制流关键字、
+%  以及 \textbf{模型的性质} 等结构化小标题除外。
+% ============================================================================
 \clearpage
 \section{问题三的分析及求解}
 \subsection{问题分析}
-问题三以问题二的8套代表方案为候选输入，继承各自的货箱组批、机型和访问顺序，联合重排运输与中继任务时刻。本文选用全部货箱按期的R4作为主方案：它保留22个运输架次，并在飞行与交接全过程加入连续通信保障。运输任务仍须满足逐箱交付硬时限、实体机和电池库存约束；中继候选位置与任务服务时段一同纳入求解。
+问题三以问题二的8套代表方案为候选输入，继承其货箱组批、机型与访问顺序，并对运输与中继任务时刻作联合重排。本文选取全部货箱按期的R4作为主方案，该方案保留22个运输架次，并在飞行与交接全过程引入连续通信保障。与问题二相比，本问的运输任务仍须满足逐箱交付硬时限以及实体机与共享电池的库存约束，差别在于中继候选位置与任务服务时段同时进入决策。
 
-题设提供两架同型中继机R01、R02，初始均位于O01，另有6组共享能源组件。中继机含组件起飞质量23.5 kg，水平巡航速度15 m/s；每组组件可用能量3.2 kWh，返航须保留至少20\%，故单架次最多消耗2.56 kWh。悬停点须位于DEM覆盖范围内，离地高度不超过300 m。每架次需180 s出发准备和抵达后30 s建链；悬停与通信合计耗电功率1.10 kW，还须计入去返程飞行能耗。返航后机体需周转300 s，组件须充满电才能再次使用，其等效完全充电时间为1800 s。机体与组件分别排他占用，不能在冲突时段复用。
+题设提供两架同型中继机R01、R02，初始均位于O01，另有6组共享能源组件。中继机含组件起飞质量为23.5 kg，水平巡航速度为15 m/s；每组组件可用能量为3.2 kWh，返航须保留至少20\%，故单架次最多可消耗2.56 kWh。悬停点须位于DEM覆盖范围内，离地高度不超过300 m。每架次需180 s出发准备与抵达后30 s建链；悬停与通信合计耗电功率为1.10 kW，此外还须计入去返程飞行能耗。返航后机体需周转300 s，组件须充至满电方可再次使用，其等效完全充电时间为1800 s。机体与组件分别排他占用，不得在冲突时段复用。
 
-本问的难点有两层。空间上，山区地形会随运输机位置改变视线遮挡，链路还须满足双向损耗预算；只检验离散时点可能漏掉短暂盲段，因此需要对完整运动区间验证覆盖。时间上，一处悬停点即使能覆盖所需航段，也可能因中继出发、建链、续航、返航和资源占用而无法按时服务。本文先依据DEM与链路参数筛选候选悬停点，再将经连续区间检验的覆盖关系与运输时刻、中继服务区间共同求解，最后复核通信、交付时限和能源余量。输出为可执行的联合时刻表，以及中继位置、能耗和共同完工时刻。
+本问的难点体现于空间与时间两个层面。空间层面上，山区地形随运输机位置改变视线遮挡关系，链路又须同时满足双向损耗预算，仅检验离散时点可能遗漏短暂盲段，因而必须对完整运动区间验证覆盖。时间层面上，一处悬停点即使具备覆盖所需航段的能力，也可能因中继的出发、建链、续航、返航与资源占用而无法按时服务。
+
+由上述难点可知，本问不宜采用先确定站点、再排定时刻的分步策略，而应将站点选择、服务时段与运输架次开始时刻纳入同一决策。图\ref{fig:q3-flow}给出相应的求解流程：第四节建立候选站点与覆盖关系的数学模型，第五节给出区间认证与联合调度算法，第六节报告推荐方案并作复核。所求输出包括可执行的联合时刻表，以及中继位置、能耗与共同完工时刻。
+
+\begin{figure}[htbp]\centering
+% 该流程图的自然宽度约 532.7pt，超过版心 469.5pt，故按版心等比缩放后置入，
+% 否则右侧会溢出页边距。
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[>=Latex,
+  stagebox/.style={draw,rounded corners=2pt,fill=black!3,align=center,
+    minimum height=.62cm,text width=10.6cm,font=\small,inner sep=4pt},
+  side/.style={draw,rounded corners=2pt,fill=black!3,align=center,
+    minimum height=.62cm,text width=4.4cm,font=\scriptsize,inner sep=3pt},
+  arrow/.style={-{Latex[length=2mm]},line width=.55pt}]
+  \node[stagebox] (in)   at (0,0)     {输入：问题二代表方案的货箱组批、机型与访问顺序（固定）};
+  \node[stagebox] (site) at (0,-1.05) {候选站点生成与筛选：离地高度、双向回传链路、往返能源};
+  \node[stagebox] (cov)  at (0,-2.10) {覆盖关系：对每站逐架次检验接入链路的\emph{完整区间}};
+  \node[stagebox] (cert) at (0,-3.15) {连续区间认证：地形包络界或遮挡判定的保守证明，必要时二分细化};
+  \node[stagebox] (mip)  at (0,-4.20) {联合调度：运输时刻、中继站点与服务时段共同决策};
+  \node[stagebox] (val)  at (0,-5.25) {解码复核：原始浮点时长、SOC、逐箱时限、区间连续性};
+  \foreach \a/\b in {in/site,site/cov,cov/cert,cert/mip,mip/val}{\draw[arrow] (\a)--(\b);}
+  \node[side] (r1) at (8.0,-1.05) {未过筛选的站点直接删除};
+  \node[side] (r2) at (8.0,-3.15) {无法认证的区间一律拒绝，不以采样代替};
+  \node[side] (r3) at (8.0,-5.25) {任一项不过则整条路线不可行};
+  \draw[arrow,dashed] (site.east)--(r1.west);
+  \draw[arrow,dashed] (cert.east)--(r2.west);
+  \draw[arrow,dashed] (val.east)--(r3.west);
+  \draw[arrow,dashed] (mip.west) -- (-6.0,-4.20) -- node[midway,left,font=\scriptsize]{未通过则更换站点} (-6.0,-2.10) -- (cov.west);
+\end{tikzpicture}%
+}
+\caption{问题三联合调度求解流程}
+\label{fig:q3-flow}
+\end{figure}
 
 \subsection{通信链路与接入判定规则}
-通信网络由运输机、O01处离地20 m的固定网关G01及悬停中继组成。直连链路连接运输机与G01；直连不可用时，接入链路连接运输机与中继，回传链路连接该中继与G01，由中继转发数据。接入和回传须由同一架已完成建链、正在服务的中继同时提供；不允许中继之间再转发。三类链路都需分别检查两个传输方向。
+通信网络由运输机、O01处离地20 m的固定网关G01及悬停中继构成。直连链路连接运输机与G01；直连不可用时，接入链路连接运输机与中继，回传链路连接该中继与G01，由中继转发数据。接入与回传须由同一架已完成建链、正在服务的中继同时提供，不允许中继之间再转发。三类链路均须分别检查两个传输方向。
 图\ref{fig:comm-links}用两条可选通信路径标出三种链路的端点。
 \begin{figure}[H]\centering
 \begin{tikzpicture}[>=Latex,
@@ -28,68 +69,405 @@
 \label{fig:comm-links}
 \end{figure}
 
-接收灵敏度$P_{\rm sens}=-98$ dBm是接收端可识别信号的最低功率。考虑题设给定的8 dB衰落裕量$M$后，本文将有效接收门限提高到$P_{\rm th}=P_{\rm sens}+M=-90$ dBm，即预计接收功率至少达到$-90$ dBm，才为信号波动预留8 dB余地。设$i$向$j$发射时的功率为$P_{t,i}$（dBm），两端天线增益为$G_i,G_j$（dBi），系统损耗$L_{\rm sys}=3$ dB，则链路合格条件为
+接收灵敏度$P_{\rm sens}=-98$ dBm为接收端可识别信号的最低功率。计入题设给定的8 dB衰落裕量$M$后，本文将有效接收门限取为$P_{\rm th}=P_{\rm sens}+M=-90$ dBm，即预计接收功率至少达到$-90$ dBm，方为信号波动预留8 dB余量。设$i$向$j$发射时的功率为$P_{t,i}$（dBm），两端天线增益为$G_i,G_j$（dBi），系统损耗$L_{\rm sys}=3$ dB，则链路合格条件为
 \begin{equation}\label{eq:link-budget}
 P_{r,ij}(t)=P_{t,i}+G_i+G_j-L_{\rm sys}-L_{ij}(t)\ge P_{\rm th}.
 \end{equation}
-其中$P_{r,ij}(t)$为$j$端收到$i$端信号的功率。把附件中各端的发射功率和天线增益代入式\eqref{eq:link-budget}，直连的运输机$\to$网关与反向允许传播损耗分别为122、129 dB；接入的两向均为116 dB；回传的中继$\to$网关与反向分别为126、134 dB。双向都须合格，故三类链路最终采用较小的122、116、126 dB作为传播损耗上限。
+其中$P_{r,ij}(t)$为$j$端收到$i$端信号的功率。将附件中各端的发射功率与天线增益代入式\eqref{eq:link-budget}，直连的运输机$\to$网关与反向允许传播损耗分别为122、129 dB；接入的两向均为116 dB；回传的中继$\to$网关与反向分别为126、134 dB。双向均须合格，故三类链路最终取122、116、126 dB作为传播损耗上限。
 
-这里的$L_{ij}(t)$是时刻$t$两端之间的传播损耗（dB），不含式\eqref{eq:link-budget}中已单独扣除的3 dB系统损耗。按题设2.4 GHz载波与地形遮挡规则，计算为
+式中的$L_{ij}(t)$为时刻$t$两端之间的传播损耗（dB），不含式\eqref{eq:link-budget}中已单独扣除的3 dB系统损耗。按题设2.4 GHz载波与地形遮挡规则，其计算式为
 \begin{equation}\label{eq:comm-loss}
 L_{ij}(t)=32.45+20\log_{10}2400+20\log_{10}D_{ij}(t)+10b_{ij}(t).
 \end{equation}
-$D_{ij}(t)$为两端的三维斜距，以km计，由水平测地距离与海拔差合成；32.45及前两个对数项给出频率为2400 MHz、距离以km计时的自由空间损耗\cite{itu}。若两端连线被DEM地形遮挡，$b_{ij}(t)=1$，另加10 dB；否则$b_{ij}(t)=0$。因此遮挡后仍可能因距离近而达标，无遮挡也可能因距离远而超出预算。
+$D_{ij}(t)$为两端的三维斜距，以km计，由水平测地距离与海拔差合成；32.45及前两个对数项给出频率为2400 MHz、距离以km计时的自由空间损耗\cite{itu}。若两端连线被DEM地形遮挡，则$b_{ij}(t)=1$，另加10 dB；否则$b_{ij}(t)=0$。遮挡后仍可能因距离较近而达标，无遮挡亦可能因距离过远而超出预算，二者并非单调对应。
 
-每架运输机在飞行与交接的任一时刻先检查直连：双向传播损耗不超过122 dB时必须选G01。直连不合格时，才寻找同时满足接入116 dB、回传126 dB且服务时段覆盖该时刻的中继；一架运输机在同一时刻只由一个提供者保障。若两种方式都不合格，该时刻便是通信盲段，路线不能作为连续通信可行方案。第6.3节进一步对完整时间区间检验这一规则。
+为便于后续认证与敏感性分析，将式\eqref{eq:link-budget}移项，对给定的传播损耗上限$L^{\max}$定义带符号的裕量
+\begin{equation}\label{eq:margin}
+m_{ij}(t)=L^{\max}-L_{ij}(t).
+\end{equation}
+则$m_{ij}(t)\ge0$等价于链路合格，且$m_{ij}(t)$直接表示尚可承受的额外损耗。该定义为后文区间认证与敏感性分析的统一口径：此处所称裕量并非安全系数，而是尚未被占用的损耗预算。
 
-图\ref{fig:comm-blind-map}展示未启用中继时的网关直连盲区：在约120 m间隔的地图网格上，取当地DEM高程以上30 m作为测试端高度，按式\eqref{eq:link-budget}和式\eqref{eq:comm-loss}逐点判定。服务区则按附件给定的节点作业海拔单独判定。在15个服务区中，S001、S006和S011的交接点可直连，其余12个交接点直连失败；中继用来弥补这些位置及运输航迹上的盲段。该静态高度切片不代表运输机在爬升、巡航和下降全过程的连接状态，后续仍按实际三维轨迹逐时检验。
+接入判定遵循直连优先原则。运输机在飞行与交接的任一时刻均先检查直连，当双向传播损耗不超过122 dB时取G01为提供者；仅在直连不合格时，方寻找同时满足接入116 dB、回传126 dB且服务时段覆盖该时刻的中继。一架运输机在同一时刻仅由一个提供者保障，两种方式均不合格的时刻构成通信盲段，相应路线不能作为连续通信可行方案。
+
+图\ref{fig:comm-blind-map}给出未启用中继时网关直连的盲区分布。在约120 m间隔的地图网格上，取当地DEM高程以上30 m作为测试端高度，按式\eqref{eq:link-budget}与式\eqref{eq:comm-loss}逐点判定；服务区则按附件给定的节点作业海拔单独判定。在15个服务区中，S001、S006与S011的交接点可直连，其余12个交接点直连失败，中继用以弥补这些位置以及运输航迹上的盲段。该静态高度切片不代表运输机在爬升、巡航与下降全过程的连接状态，实际连通性仍须按三维轨迹逐时检验。
 \begin{figure}[H]\centering
 \includegraphics[width=.96\textwidth]{comm_direct_blind_map.png}
 \caption{网关直连盲区及受影响服务区}
 \label{fig:comm-blind-map}
 \end{figure}
 
-\subsection{连续通信认证与联合调度方法}
-只在离散时点检验链路，可能漏掉下降或山脊遮挡边界的短暂盲段。本文用采样筛选候选，再对运输机爬升、巡航、下降和交接的完整时间区间作保守认证。中继服务的起止时刻也是区间切分点，相邻区间允许由不同的合法提供者接续。
+\subsection{中继站点与覆盖关系的数学模型}
+前节给出的是某一时刻链路是否合格的判定规则，而问题三的决策对象是站点与时段，而非单个时刻。本节据此建立候选站点、覆盖关系与联合调度的统一数学模型，后续认证与求解算法均在该模型上展开。
 
-设移动端在区间两端为$P_0,P_1$，固定通信端为$R$。全部瞬时视线构成三维三角形扇面$\triangle RP_0P_1$。对其水平投影触及的DEM像元，计算视线平面在整个像元内的保守最低海拔；若仍高于地形，该区间内的视线均无遮挡。逐行扫描使用触及像元的超集，退化投影则通过像元裁剪或较低端高度处理，允许保守拒绝而不漏检。
-
-三维距离上界由轨迹中点到固定端的距离、半段运动长度及数值余量构成，半段水平长度采用WGS84度量系数的全局上界；这一步不依赖经验百分比上浮。若距离上界对应的自由空间损耗再加10 dB仍合格，该区间直接通过；否则须证明视线扇面无遮挡并通过双向链路预算。不能认证的区间继续二分，最小步长0.05 s；达到下限仍失败就拒绝该覆盖关系，不能把短盲段忽略。
-
-在DEM覆盖内生成并筛选中继候选站点，先检查离地高度、至网关的双向回传链路和往返能源，再计算各站点对运输轨迹的双向接入覆盖关系。保留能通过连续区间认证的候选覆盖关系，连同运输机与中继机的作业时刻交给联合调度模型。
-
-中继去返程同样按沿线净空计算。设总巡航时间$t_r^c$、总爬升高度$h_r^+$，建链完成$u_r$、服务结束$v_r$，能耗为
-\begin{equation}
-E_r=1.15\frac{t_r^c}{3600}
-+\frac{23.5\times9.81h_r^+}{3.6\times10^6\times0.72}
-+1.10\frac{v_r-u_r+30}{3600}\le2.56.
+\subsubsection*{（1）候选悬停站点}
+中继须悬停在DEM覆盖范围内，且离地高度不超过300 m。为避免在连续地理空间中搜索，本文在DEM栅格上按30 m间隔抽样，得到待考察网格点集$\mathcal G$。对任一被抽中的网格点$s$，记其地面高程为$z^{\rm dem}_s$，取悬停海拔
+\begin{equation}\label{eq:site-alt}
+z_s=z^{\rm dem}_s+\min\{H_{\rm agl},\ H_{\rm cei}-z^{\rm dem}_s\},
 \end{equation}
-30 s为建链时间，1.10 kW为悬停与通信功率之和；建链阶段同样计入耗电。2.56 kWh为保留20\%余量后的架次可用量。机体占用包括准备、飞行、服务、返航及300 s周转，组件返航后充满才可复用。
+其中$H_{\rm agl}=300$ m为离地高度上限，$H_{\rm cei}$为巡航海拔上限。式\eqref{eq:site-alt}使悬停点尽可能取高以扩大视线通达范围，同时不越过离地限制。
 
-运输架次$p$在相对区间$[\alpha_{pr},\beta_{pr}]$依赖中继$r$时，要求
-\begin{equation}\label{eq:relaytime}
-u_r\le a_p+\alpha_{pr},\qquad v_r\ge a_p+\beta_{pr}.
+网格点$s$成为候选站点须同时满足三项筛选条件。其一为离地高度条件：由式\eqref{eq:site-alt}确定的$z_s$须满足$0\le z_s-z^{\rm dem}_s\le H_{\rm agl}$。其二为回传链路条件：站点与网关G01之间的双向链路须全程合格，即按式\eqref{eq:margin}计算的回传裕量满足
+\begin{equation}\label{eq:backhaul}
+m^{\rm bh}_s=m_{s,\mathrm{G01}}\ge0 .
 \end{equation}
-中继出发、建链、服务结束与返回时刻及运输开始时刻联合决定，并同时满足原运输资源与时限约束、中继能源上限和两架中继机的占用限制。CP-SAT使用0.001 s保守时间网格：先最小化两类机体的共同最晚返航，再在相应时间界内降低中继服务能耗和加权逾期；解码后按原始浮点时长、SOC及连续通信证书复核。其最优性仅属于固定运输路线、有限候选站点与时间网格的模型，不是原题全局最优证明。
+其三为往返能源条件：中继自O01飞抵站点、悬停服务并返回O01的能耗不超过单架次可用量，
+\begin{equation}\label{eq:site-energy}
+E^{\rm fly}_s+E^{\rm setup}+1.10\,\frac{\Delta t^{\rm svc}}{3600}\le(1-\rho_r)E_r^{\rm use}=2.56\ \text{kWh},
+\end{equation}
+其中$E^{\rm fly}_s$为按式\eqref{eq:energy}对去返两段航段计算的飞行能耗，$E^{\rm setup}$为30 s建链能耗，$\rho_r=20\%$与$E_r^{\rm use}=3.2$ kWh分别为中继的返航余量与单组可用能量。记通过全部筛选的候选站点集为$\mathcal S\subseteq\mathcal G$，其筛选规模见表\ref{tab:q3-sites}。
+
+\begin{table}[H]\centering\small\caption{候选悬停站点的筛选规模}\label{tab:q3-sites}
+\input{tables/table_q3_sites.tex}
+\end{table}
+
+\Needspace{5\baselineskip}
+\noindent\textbf{关于站点编号的说明。}站点编号\texttt{GRID-}$k$为候选点在30 m网格抽样序列中的行主序下标，并非坐标或优劣排名。对R4主方案，$|\mathcal G|=2110$、$|\mathcal S|=336$，即有84.1\%的网格点因高度、回传或能源条件中的至少一项不合格而被剔除。该筛选将后续认证的工作量集中于336个站点，但其代价是牺牲了选址的完备性：被剔除的点可能通过与相邻点不同的位置重新满足回传条件，本文未在连续地理空间上重新搜索，故所得站点不构成连续空间中的最优选址。
+
+\subsubsection*{（2）中继覆盖关系}
+运输机在问题三中沿用问题二确定的路线，其位置随时刻连续变化。设架次$p$在时刻$t$的三维位置为$\mathbf P_p(t)$，站点$s$的固定端点位于$\mathbf Q_s$。定义站点$s$对架次$p$在时刻$t$的可服务性为接入链路合格，即
+\begin{equation}\label{eq:coverage-point}
+A_{ps}(t)=\mathbf 1\bigl\{m_{p,s}(t)\ge0\bigr\},
+\end{equation}
+其中$m_{p,s}(t)$按式\eqref{eq:margin}以接入链路的116 dB上限计算，遮挡$b_{ps}(t)$由$\mathbf P_p(t)$与$\mathbf Q_s$的视线与DEM判定。
+
+然而决策量是区间而非时刻。记站点$s$在一次任务中的服务时段为$[u_s,v_s]$，其中$u_s$为建链完成时刻、$v_s$为服务结束时刻。架次$p$在相对时段$[\alpha,\beta]$（相对于架次开始时刻$a_p$）依赖站点$s$，当且仅当该服务站时段完整覆盖这一相对时段：
+\begin{equation}\label{eq:cover-rel}
+s\ \text{覆盖}\ (p,[\alpha,\beta])\iff
+a_p+\alpha\ge u_s,\qquad a_p+\beta\le v_s,\qquad
+A_{ps}(t)=1\ \ \forall t\in[a_p+\alpha,\ a_p+\beta].
+\end{equation}
+式\eqref{eq:cover-rel}是问题三的核心约束，其关键作用在于将空间可达性与时间可用性耦合为同一条件：站点即使在地理上理想，若中继尚未建链或已经返航，覆盖关系亦不成立。
+
+定义架次$p$由中继保障的相对区间集合$\mathcal R_p=\{[\alpha_{pr},\beta_{pr}]\}_{r}$，其中$r$标示提供服务的站点。该集合是三问衔接的关键量，其特点在于并非给定输入，而是由认证算法从接入不合格的时刻集合中构造得到，构造方法见第6.4节；相对区间之外的时刻按接入判定规则由直连承担。
+
+\subsubsection*{（3）区间认证}
+对$A_{ps}(t)$仅在离散时点上检验，可能遗漏短暂盲段：运输机在下降或翻越山脊时，视线可能在两个采样点之间被切断。因此对每个相对区间$[\alpha,\beta]$，本文要求给出整段无遮挡的证明，而非若干时刻的采样结论。
+
+认证采用两级判据，并遵循可证明即通过的保守策略。第一级为地形包络界：设移动端在区间两端位于$\mathbf P_0,\mathbf P_1$，固定端为$\mathbf Q_s$，全部瞬时视线构成三角形扇面$\triangle\mathbf Q_s\mathbf P_0\mathbf P_1$。对其水平投影所触及的DEM像元集合$\mathcal C$，若
+\begin{equation}\label{eq:envelope}
+\min_{\mathbf X\in\triangle\mathbf Q_s\mathbf P_0\mathbf P_1}z(\mathbf X)
+\ >\ \max_{c\in\mathcal C}z^{\rm dem}_c ,
+\end{equation}
+则区间内任何时刻的视线均不被地形切断，即遮挡$b_{ps}(t)\equiv0$。此时再以三维距离上界检验自由空间损耗：若由上界距离计算的总损耗在叠加10 dB最坏遮挡后仍然合格，则该区间直接通过。
+
+第二级用于式\eqref{eq:envelope}不成立或距离界不足以判定的区间，即直接对遮挡进行判定，并对不能认证的区间作二分细化，最小步长为0.05 s；达到步长下限仍不能认证的区间一律拒绝，不予忽略。就方向性而言，式\eqref{eq:envelope}的两项取值均为保守的：像元集合取水平投影的超集，视线最低点在整个扇面上取最小。因此该判据可能保守地拒绝本可通过的区间，但不会将被遮挡的区间判为通过。这一单向性构成连续通信结论可靠性的理论依据。
+
+\subsubsection*{（4）联合调度模型}
+在候选站点集$\mathcal S$与覆盖关系之上，联合调度须同时决定运输架次的开始时刻、中继站点的启用及其服务时段。设$\mathcal P$为固定的运输架次集合，$\mathcal T$为运输机与中继机共同的时间域。决策变量包括：架次$p$的开始时刻$a_p$；站点$s$所属中继任务的出发准备时刻$g_s$、建链完成时刻$u_s$、服务结束时刻$v_s$与返航时刻$w_s$；以及覆盖指派$x_{psr}\in\{0,1\}$，表示架次$p$的相对区间$r$是否由站点$s$服务。
+
+目标函数取三阶段字典序，与问题二在保证按期的前提下再权衡时间与能耗的原则一致：
+\begin{equation}\label{eq:q3-obj}
+\min^{\rm lex}\ \Bigl(\ \underbrace{\max_{p\in\mathcal P}\bigl(a_p+T_p,\ \max_s w_s\bigr)}_{T_{\rm joint}},\ \
+\underbrace{\sum_s E^{\rm svc}_s}_{E_{\rm relay}},\ \
+\underbrace{\tfrac{1}{3600}\sum_{b\in B}w_b\max(0,C_b-d_b)}_{L}\ \Bigr),
+\end{equation}
+其中$T_{\rm joint}$为两类机体的共同完工时刻，$E^{\rm svc}_s$为中继正式服务阶段的悬停通信能耗，$L$为问题二中优先系数加权逾期。第一项取所有机体最后返航时刻，故中继机返航亦可能成为共同完工时刻，这区别于问题二仅考察运输机。
+
+约束条件共五组。第一组为覆盖衔接约束：对每个需要中继的相对区间$r$，须恰由一个已建链且尚未结束服务的站点承担，
+\begin{equation}\label{eq:q3-cover}
+\sum_{s\in\mathcal S}x_{psr}=1,\qquad
+x_{psr}=1\Rightarrow u_s\le a_p+\alpha_{pr}\ \text{且}\ v_s\ge a_p+\beta_{pr}.
+\end{equation}
+第二组为中继能源约束：式\eqref{eq:site-energy}须在该任务的实际服务时长下成立，
+\begin{equation}\label{eq:q3-energy}
+E^{\rm fly}_s+E^{\rm setup}+1.10\,\frac{v_s-u_s+30}{3600}\le(1-\rho_r)E_r^{\rm use}.
+\end{equation}
+式中服务时长含30 s建链，故正式服务时长即使为零，建链成本亦不免除。第三组为运输资源约束：式\eqref{eq:q2-resources}的机体与共享电池并发上限继续成立。第四组为中继机体与组件排他占用约束：机体占用区间为$[g_s,w_s+300]$，组件占用区间为$[g_s,w_s+\tau_r(s_s)]$，其中$300$ s为周转时间、$\tau_r(\cdot)$按式\eqref{eq:charge}由返航SOC决定，同一机体与同一组件各自的占用区间不得重叠。第五组为交付时限约束：式\eqref{eq:q2-deadline}的硬时限保持不变，且货箱组批、机型与访问顺序在本问中固定，不允许为迁就通信条件而改动路线。
+
+\Needspace{6\baselineskip}
+\noindent\textbf{模型的性质。}变量中兼含连续时间与0--1指派，故该模型属混合整数规划；$\mathcal S$为离散有限集，$x_{psr}$仅定义于已认证的覆盖关系之上，未通过认证的组合不进入模型。因此本模型的解空间严格小于原题所允许的任意悬停位置与任意时刻空间。式\eqref{eq:q3-obj}的字典序还表明，本文并不声称三类指标同时最优，而是在保证80箱按期的前提下优先压缩联合完工时间。
+
+\subsection{连续区间认证与联合调度算法}
+上述模型给出了问题的数学描述，但式\eqref{eq:envelope}的判定与式\eqref{eq:q3-obj}的求解仍需具体算法。本节给出三段伪代码，依次为候选站点生成与筛选、覆盖区间认证，以及联合调度的三阶段求解。
+
+\begin{center}
+\begin{minipage}{.945\textwidth}
+\small\rmfamily
+\noindent 算法1\ \ 候选站点生成与筛选\\[1pt]
+\ttfamily
+\hspace*{1.2em}输入：DEM 栅格 $\mathcal G$，网关 $\mathrm{G01}$，链路与中继参数\\
+\hspace*{1.2em}输出：候选站点集 $\mathcal S$\\
+\hspace*{1.2em}1\ \ $\mathcal S\leftarrow\varnothing$\\
+\hspace*{1.2em}2\ \ \textbf{for each}\ $s\in\mathcal G$ \textbf{do}\\
+\hspace*{1.2em}3\ \ \hspace*{1.5em}$z_s\leftarrow z^{\rm dem}_s+\min\{300,\ H_{\rm cei}-z^{\rm dem}_s\}$\hfill$\triangleright$ 式\eqref{eq:site-alt}\\
+\hspace*{1.2em}4\ \ \hspace*{1.5em}\textbf{if}\ $z_s-z^{\rm dem}_s>300$ \textbf{then continue}\\
+\hspace*{1.2em}5\ \ \hspace*{1.5em}\textbf{if}\ $m^{\rm bh}_s<0$ \textbf{then continue}\hfill$\triangleright$ 式\eqref{eq:backhaul}\\
+\hspace*{1.2em}6\ \ \hspace*{1.5em}按式\eqref{eq:energy}对 $\mathrm{O01}\!\to\!s\!\to\!\mathrm{O01}$ 计算 $E^{\rm fly}_s$\\
+\hspace*{1.2em}7\ \ \hspace*{1.5em}\textbf{if}\ $E^{\rm fly}_s+E^{\rm setup}+1.10\Delta t^{\rm svc}/3600>2.56$ \textbf{then continue}\\
+\hspace*{1.2em}8\ \ \hspace*{1.5em}$\mathcal S\leftarrow\mathcal S\cup\{s\}$\\
+\hspace*{1.2em}9\ \ \textbf{return}\ $\mathcal S$
+\end{minipage}
+\end{center}
+
+算法1中三项筛选条件互为前提：高度条件决定可达范围，回传条件决定能否接入网关，能源条件决定可服务时长，任一条件单独放宽都可能使后续认证失去意义。
+
+\begin{center}
+\begin{minipage}{.945\textwidth}
+\small\rmfamily
+\noindent 算法2\ \ 覆盖区间认证\\[1pt]
+\ttfamily
+\hspace*{1.2em}输入：站点 $s$，架次 $p$ 的轨迹 $\mathbf P_p(t)$，区间 $[\alpha,\beta]$，步长下限 $\epsilon=0.05$ s\\
+\hspace*{1.2em}输出：通过 或 拒绝\\
+\hspace*{1.2em}1\ \ 构造视线扇面 $\triangle\mathbf Q_s\mathbf P_p(\alpha)\mathbf P_p(\beta)$，取水平投影触及像元集 $\mathcal C$\\
+\hspace*{1.2em}2\ \ \textbf{if}\ 式\eqref{eq:envelope} 成立 \textbf{then}\hfill$\triangleright$ 第一级：地形包络界\\
+\hspace*{1.2em}3\ \ \hspace*{1.5em}用三维距离上界算自由空间损耗，加 10 dB 最坏遮挡\\
+\hspace*{1.2em}4\ \ \hspace*{1.5em}\textbf{if}\ 仍满足 $m_{p,s}\ge0$ \textbf{then return} 通过\\
+\hspace*{1.2em}5\ \ 逐时刻判定遮挡 $b_{ps}(t)$，检验式\eqref{eq:coverage-point}\hfill$\triangleright$ 第二级：直接判定\\
+\hspace*{1.2em}6\ \ \textbf{if}\ 全区间合格 \textbf{then return} 通过\\
+\hspace*{1.2em}7\ \ \textbf{if}\ $\beta-\alpha\le\epsilon$ \textbf{then return} 拒绝\hfill$\triangleright$ 达下限仍不可认证\\
+\hspace*{1.2em}8\ \ 取中点 $\gamma\leftarrow(\alpha+\beta)/2$，对 $[\alpha,\gamma]$ 与 $[\gamma,\beta]$ 递归调用本算法\\
+\hspace*{1.2em}9\ \ \textbf{return}\ 两个子区间的合取
+\end{minipage}
+\end{center}
+
+算法2返回的结果为区间证书：通过意味着整段通信无中断这一命题在题设DEM与传播模型下得到证明；拒绝则意味着存在无法排除的盲段。二分仅细化判决的粒度而不改变判据，故细化过程不会使不合格区间转为通过。
+
+为便于把握两级判据的执行顺序与终止条件，图\ref{fig:q3-cert}给出认证流程。左侧为单个区间的判定流程，右侧为不可认证区间的细化流程，两者以不可认证与仍不可认证相衔接，共同构成算法2的迭代结构。
+
+\begin{figure}[htbp]\centering
+% 两栏固定坐标布局。框内文字刻意精简为一行，详细判据见式(13)、式(20)与算法2，
+% 以免文字高度超出框体而相互压叠。
+\begin{tikzpicture}[>=Latex,font=\small,
+  box/.style={draw=black!60,rounded corners=2pt,fill=black!3,align=center,
+    text width=3.6cm,minimum height=0.6cm,inner sep=2pt,font=\scriptsize},
+  dec/.style={draw=black!60,rounded corners=2pt,fill=black!7,align=center,
+    text width=3.6cm,minimum height=0.6cm,inner sep=2pt,font=\scriptsize},
+  term/.style={draw=black!70,rounded corners=2pt,fill=black!12,align=center,
+    text width=3.6cm,minimum height=0.6cm,inner sep=2pt,font=\scriptsize},
+  ar/.style={-{Latex[length=2mm]},line width=.5pt}]
+  % ---------------- 左栏：单个区间判定 ----------------
+  \node[box]  (l0) at (1.5,7.6) {输入区间与候选站点};
+  \node[dec]  (l1) at (1.5,6.2) {检验地形包络界式\eqref{eq:envelope}};
+  \node[dec]  (l2) at (1.5,4.8) {按距离上界检验式\eqref{eq:coverage-point}};
+  \node[dec]  (l3) at (1.5,3.4) {逐时刻判定遮挡与接入资格};
+  \node[term] (l4) at (1.5,2.0) {通过，取得区间证书};
+  \draw[ar] (l0) -- (l1);
+  \draw[ar] (l1) -- node[right,font=\scriptsize,inner sep=1.5pt]{不成立} (l2);
+  \draw[ar] (l2) -- node[right,font=\scriptsize,inner sep=1.5pt]{不满足} (l3);
+  \draw[ar] (l3) -- node[right,font=\scriptsize,inner sep=1.5pt]{合格} (l4);
+  % 反馈线走左侧外侧
+  \draw[ar] (l1.west) -- (-0.7,6.2) -- (-0.7,4.8) -- (l2.west);
+  % ---------------- 右栏：细化流程 ----------------
+  \node[dec]  (r1) at (7.6,6.2) {是否已达步长下限};
+  \node[term] (r2) at (7.6,4.8) {拒绝该覆盖关系};
+  \node[box]  (r3) at (7.6,3.4) {取中点二分，两子区间递归};
+  \node[box]  (r4) at (7.6,2.0) {均通过则通过，否则拒绝};
+  \draw[ar,dashed] (l4.east) -- node[above,font=\scriptsize,inner sep=1.5pt]{不可认证} (r1.west);
+  \draw[ar] (r1) -- node[right,font=\scriptsize,inner sep=1.5pt]{是} (r2);
+  \draw[ar] (r2) -- (r3);
+  \draw[ar] (r3) -- (r4);
+  % 反馈线自右栏左侧远绕，并置于 r3 之下以完全避开 r1、r2 与文字标签
+  \draw[ar] (r1.west) -- (3.5,6.2) -- (3.5,2.55) -- (r3.west);
+  \node[font=\scriptsize,anchor=center,inner sep=1.5pt] at (3.5,4.15) {否};
+\end{tikzpicture}
+\caption{连续区间认证的两级判据与细化流程；左栏为单区间判定，右栏为不可认证区间的细化}
+\label{fig:q3-cert}
+\end{figure}
+
+\begin{center}
+\begin{minipage}{.945\textwidth}
+\small\rmfamily
+\noindent 算法3\ \ 联合调度（三阶段字典序）\\[1pt]
+\ttfamily
+\hspace*{1.2em}输入：固定运输路线 $\mathcal P$，候选站点 $\mathcal S$，已认证覆盖关系，时间网格 $\delta=0.001$ s\\
+\hspace*{1.2em}输出：联合时刻表与验证通过的方案\\
+\hspace*{1.2em}1\ \ 阶段一：在 $\delta$ 网格上最小化 $T_{\rm joint}$\hfill$\triangleright$ 目标第1项 \eqref{eq:q3-obj}\\
+\hspace*{1.2em}2\ \ \hspace*{1.5em}约束：覆盖衔接、中继能源、运输资源、机体与组件排他占用、硬时限\\
+\hspace*{1.2em}3\ \ \hspace*{1.5em}若不可行 \textbf{then} 输出该路线无解并终止\hfill$\triangleright$ 不放宽题目约束\\
+\hspace*{1.2em}4\ \ 阶段二：固定 $T^\star_{\rm joint}$，在其时间界内最小化 $E_{\rm relay}$\\
+\hspace*{1.2em}5\ \ 阶段三：固定前两项，最小化加权逾期 $L$\\
+\hspace*{1.2em}6\ \ 按原始浮点时长解码，回收全部可行候选\\[2pt]
+\hspace*{1.2em}7\ \ \textbf{for each}\ 已解码候选 \textbf{do}\hfill$\triangleright$ 网格解不等于物理可行\\
+\hspace*{1.2em}8\ \ \hspace*{1.5em}用浮点飞行时长、式\eqref{eq:charge}充电时间与真实 SOC 重算占用区间\\
+\hspace*{1.2em}9\ \ \hspace*{1.5em}if 机体/电池/组件区间重叠 then 丢弃\\
+\hspace*{1.2em}10\ \hspace*{1.5em}if 返航 SOC $<\rho$ then 丢弃\\
+\hspace*{1.2em}11\ \hspace*{1.5em}if 存在未认证的通信区间 then 丢弃\\
+\hspace*{1.2em}12\ \hspace*{1.5em}if 逐箱交付时刻超过硬时限 then 丢弃\\
+\hspace*{1.2em}13\ \textbf{return}\ 存活的候选
+\end{minipage}
+\end{center}
+
+算法3有两项实现要点须予说明。其一，0.001 s网格仅用于求解而不用于结论：网格上的最优性仅针对固定路线、有限候选站点与该保守时间网格而言，故第6--12步将网格解解码回连续时间后重新复核，任一项不通过即予丢弃。其二，充电时长采用保守占用口径，即组件自返航即计入充电占用、至满电前不可复用，该口径严于按实际SOC曲线插空复用，因而不会低估资源占用。
+
+据此，算法的正确性主张可精确表述为：所得方案满足题目全部硬约束，包括逐箱交付、硬时限、质量体积、返航余量、资源排他与连续通信；但算法并不保证该方案在全部路线与连续地理站点空间中全局最优。
 
 \subsection{联合方案结果与验证}
-R4求解使用336个有限候选站点，最终选出GRID-175、GRID-293和GRID-240三个悬停点。表\ref{tab:stations}列出的高度为海拔，离地高度须减去对应DEM高程核验；这三个离散位置的可行性不等于在连续地理空间中证明选址最优。
+\subsubsection*{(1)最终方案}
+R4求解使用336个有限候选站点，最终选出GRID-175、GRID-293与GRID-240三个悬停点。表\ref{tab:stations}所列高度为海拔，离地高度须减去对应DEM高程核验；这三个离散位置的可行性不等于在连续地理空间中证明了选址最优。
 \begin{table}[H]\centering\small\caption{中继悬停位置及高度}\label{tab:stations}\input{tables/table_stations.tex}\end{table}
 
-图\ref{fig:map}沿用图\ref{fig:comm-blind-map}的灰度DEM底图，叠加R4的运输航线与所选悬停点。青色区域是在相同的约120 m网格、测试端距当地DEM 30 m时，网关直连失效而至少一个已选中继满足双向接入、且该中继的回传链路合格的静态位置集合。它用于解释选址与地形的关系；运输机实际飞行高度及中继服务时段随时间变化，连续通信可行性仍由上节的区间证书判定。
+表\ref{tab:q3-geometry}给出三个站点的航段几何量，其中一个结果值得专门指出：三个站点的悬停离地高度均恰为300.000 m，即式\eqref{eq:site-alt}的约束边界。该现象说明，在式\eqref{eq:envelope}的视线判据下抬高悬停点能够扩大通达范围，故最优解被离地限制所约束。其管理含义是：若题设放宽离地上限，R4的中继站选址尚有改善余地；反之收紧该上限将直接削弱覆盖能力。三个站点的水平距离介于3.67--5.76 km之间，去程耗时381--556 s，返程427--618 s。返程耗时略长，其原因在于去程的爬升已在高海拔完成；这也与表\ref{tab:relays}中最早出发的中继架次在96.823 s即开始准备相互印证。
+\begin{table}[H]\centering\small\caption{R4三个中继站点的航段几何量}\label{tab:q3-geometry}
+\input{tables/table_q3_site_geometry.tex}
+\end{table}
+
+图\ref{fig:map}沿用图\ref{fig:comm-blind-map}的灰度DEM底图，叠加R4的运输航线与所选悬停点。图中青色区域为在相同的约120 m网格、测试端距当地DEM 30 m条件下，网关直连失效而至少一个已选中继满足双向接入、且该中继回传链路合格的静态位置集合。该图用于解释选址与地形之间的关系；运输机实际飞行高度及中继服务时段随时间变化，连续通信的可行性仍由区间证书判定。
 \begin{figure}[htbp]\centering\includegraphics[width=.94\textwidth]{q3_routes.pdf}
 \caption{R4运输航线、灰度地形与三中继在距地30 m测试高度下对网关直连盲区的静态接入覆盖}\label{fig:map}\end{figure}
 
 \begin{table}[H]\centering\small\caption{中继架次时间与能耗}\label{tab:relays}\input{tables/table_relays.tex}\end{table}
-表中组件C01、C02、C03分别对应归档编号REC-R-01、REC-R-02、REC-R-03。R01执行CP-R001，在GRID-175服务至6696.223 s；R02先执行CP-R002，于2405.750 s返航，再于5206.167 s开始CP-R003。三次返航SOC分别为34.5602\%、82.5777\%和82.6709\%，均高于20\%下限。中继飞行、建链和正式服务能耗依次为0.797635、0.027500和2.380983 kWh，合计3.206118 kWh。
+表中组件C01、C02、C03分别对应归档编号REC-R-01、REC-R-02、REC-R-03。R01执行CP-R001，在GRID-175服务至6696.223 s；R02先执行CP-R002，于2405.750 s返航，再于5206.167 s开始CP-R003。三次返航SOC分别为34.5602\%、82.5777\%与82.6709\%，均高于20\%下限。
 
-R4的22个运输架次消耗64.611315 kWh，加上中继后总能耗67.817434 kWh。运输机最晚于7268.012 s返航，中继最晚于7313.873 s返航，故联合完工为7313.873 s（121.90 min）。相对问题二同一R4方案，联合完工推迟144.253 s，货箱组批与运输能耗不变；80箱全部按期、硬时限无违约，运输机最低返航SOC为21.4902\%。7200 s仅是问题二选取R4时的偏好，第三问超过该值不违反题目硬约束。
+三个架次的服务时长差异显著：CP-R001连续服务5833.703 s，而CP-R002与CP-R003分别仅为1123.930 s与834.675 s。这表明中继需求在时间上分布不均，GRID-175承担了主要的持续保障，另两个站点仅需短时补充。表\ref{tab:q3-energy}按飞行、建链与正式服务三项拆解能耗，三者分别为0.797635、0.027500与2.380983 kWh，合计3.206118 kWh。其中CP-R001一项即占2.094072 kWh（65.3\%），与其超长服务时长相符；三个架次的建链能耗相同，源于建链时长固定为30 s。
+\begin{table}[H]\centering\small\caption{R4中继架次的能耗构成与返航余量}\label{tab:q3-energy}
+\input{tables/table_q3_energy.tex}
+\end{table}
 
+图\ref{fig:gantt}给出运输机与中继机的任务甘特图，表\ref{tab:schedule}与表\ref{tab:delivery}保留全部运输架次与逐区交付核对。R4的22个运输架次消耗64.611315 kWh，计入中继后总能耗为67.817434 kWh。运输机最晚于7268.012 s返航，中继最晚于7313.873 s返航，故联合完工时刻为7313.873 s，即121.90 min。与问题二同一R4方案相比，联合完工推迟144.253 s，货箱组批与运输能耗保持不变；80箱全部按期，硬时限无违约，运输机最低返航SOC为21.4902\%。7200 s仅为问题二选取R4时的偏好，第三问超出该值并不违反题目硬约束。
 \begin{figure}[H]\centering\includegraphics[width=.96\textwidth]{q3_schedule.pdf}\caption{R4运输机与中继机任务甘特图；颜色、实体机分行及架次标注沿用图\ref{fig:q2-R4-drone-gantt}，时间从任务准备开始计算}\label{fig:gantt}\end{figure}
-R4实际使用8架运输机和2架中继机；中继执行3架次、占用3套能源组件，其中R02先后执行两次任务。运输电池按A/B/C型分别使用6/4/4组，均在原库存内。独立复核实体机、电池、组件及充电周转区间，未发现冲突。图\ref{fig:gantt}的中继紫段是正式服务，灰段包括准备、往返及建链；图\ref{fig:q2-R4-battery-gantt}则对应问题二原排程，不能用它代替本问的资源复核。通信区间中若直连成立，按规则优先采用网关；中继预留服务时段不意味着每个瞬间都实际转发。
 
-22个运输架次形成1188个连续证明区间，全部通过认证，区间下界的最小通信裕量为0.001008 dB。独立复核同时检查80箱交付、物理能耗、资源占用和证明区间首尾连续性。该裕量很小，结论只针对题设DEM、轨迹和传播模型；未模拟的干扰、姿态变化或气象损耗可能使名义方案失效。
+R4实际使用8架运输机与2架中继机；中继执行3架次、占用3套能源组件，其中R02先后执行两次任务。运输电池按A/B/C型分别使用6/4/4组，均在原库存之内。对实体机、电池、组件及充电周转区间的独立复核未发现冲突。图\ref{fig:gantt}中继的深色段为正式服务，浅色段包括准备、往返与建链；图\ref{fig:q2-R4-battery-gantt}对应问题二原排程，不能用以代替本问的资源复核。通信区间中凡直连成立者，按规则优先采用网关，故中继预留服务时段并不意味着每个瞬间均实际转发。
 
-表\ref{tab:q3-compare}给出已通过验证的其他代表解。R2同样全部按期且总能耗更低，但联合完工比R4晚26.18 min；R5、R6以普通物资逾期换取能耗或架次下降。R1、R3和R8在固定路线与有限候选搜索中未取得通过全部约束的方案，这不是原题不可行证明。
+为直观说明上述规则下通信提供者的实际切换过程，图\ref{fig:q3-switch}给出中继依赖度最高的架次CP-014（90个采样点中有54个由中继保障，占60\%）的链路裕量时间线，横轴为相对该架次开始时刻的秒数。该架次依次经历三个阶段：起飞后直连裕量由55.925 dB单调衰减，于428.5 s降至$-0.391$ dB而不再合格，此时切换至CP-R001保障，接入裕量为6.885 dB；在428.5--1681.7 s的中继阶段，直连裕量持续为负，最深达$-5.283$ dB，而接入裕量始终维持在4.230--7.115 dB之间；至1710.2 s直连裕量回升至0.197 dB，随即恢复由网关直连，裕量在降段末端增至55.925 dB。
+
+该过程说明三点。其一，切换判据为裕量过零，且由于中继链路接入裕量在中继阶段始终为正，切换不产生通信中断。其二，中继的实际作用区间由直连不合格时段决定，而非由中继机在位时长决定——CP-R001在GRID-175悬停至6696.223 s，但对CP-014的实际转发仅覆盖其三个阶段中的第二个。其三，直连在中继阶段仍为负值，说明该时段的遮挡或距离损耗已超出122 dB预算，若强行以直连承担将形成盲段，这正是本问须引入中继的直接原因。
+
+\begin{figure}[htbp]\centering
+% 尺寸：横轴 6.6 x 1.75cm = 11.55cm，纵轴 125 x 0.088cm = 11.0cm。
+% 横轴为相对架次开始时刻的秒数（0--2200 s，即时刻 2702.3--4902.3 s）。
+\begin{tikzpicture}[x=1.75cm,y=0.088cm,font=\small]
+  % 中继保障时段（428.5--1710.2 s -> 1.247--4.975）
+  \fill[black!5] (1.247,0) rectangle (4.975,60);
+  \draw[black!35,densely dashed] (1.247,0)--(1.247,60);
+  \draw[black!35,densely dashed] (4.975,0)--(4.975,60);
+  \node[font=\scriptsize,align=center] at (3.11,43) {CP-R001 保障时段\\ 428.5--1710.2 s};
+  % 坐标轴
+  \draw[->] (0,-4) -- (0,66) node[above,font=\small]{裕量 / dB};
+  \draw[->] (0,-4) -- (6.2,-4) node[below right,font=\small]{相对架次开始时刻 / s};
+  \foreach \y in {0,10,20,30,40,50} {\draw (0,\y)--(-0.07,\y) node[left,font=\scriptsize]{\y};}
+  \foreach \x/\t in {0/0, 0.727/250, 1.455/500, 2.182/750, 2.909/1000, 3.636/1250, 4.364/1500, 5.091/1750, 5.818/2000}
+    {\draw (\x,-4)--(\x,-5.4) node[below,font=\scriptsize]{\t};}
+  \draw[black!55,densely dotted,line width=.4pt] (0,0)--(6.4,0);
+  % 直接链路裕量
+  \draw[line width=.7pt] (0,55.925) -- (0.074,49.068) -- (0.149,41.270) -- (0.224,37.228)
+    -- (0.298,34.481) -- (0.373,32.397) -- (0.447,30.717) -- (0.527,27.137) -- (0.607,22.848)
+    -- (0.687,19.739) -- (0.767,17.395) -- (0.847,15.530) -- (0.927,13.987) -- (1.007,12.672)
+    -- (1.087,11.529) -- (1.167,10.517) -- (1.247,-0.391) -- (1.327,-1.213) -- (1.406,-1.205)
+    -- (1.485,-1.198) -- (1.564,-1.193) -- (2.684,-1.199) -- (2.760,-1.913) -- (2.836,-2.573)
+    -- (2.911,-3.186) -- (2.987,-3.759) -- (3.063,-4.297) -- (3.139,-4.804) -- (3.215,-5.282)
+    -- (3.267,-5.281) -- (3.320,-5.280) -- (4.139,-5.283) -- (4.226,-5.286) -- (4.312,-5.291)
+    -- (4.395,-4.766) -- (4.478,-4.208) -- (4.561,-3.611) -- (4.644,-2.971) -- (4.727,-2.280)
+    -- (4.810,-1.529) -- (4.893,-0.709) -- (4.975,0.197) -- (5.058,11.207) -- (5.141,12.347)
+    -- (5.223,13.657) -- (5.306,15.192) -- (5.389,17.043) -- (5.472,19.358) -- (5.555,22.395)
+    -- (5.638,26.455) -- (5.720,29.604) -- (5.800,30.824) -- (5.879,32.243) -- (5.958,33.941)
+    -- (6.037,36.054) -- (6.116,38.852) -- (6.195,43.004) -- (6.274,51.249) -- (6.353,55.925);
+  % 中继阶段接入链路裕量
+  \draw[dashed,line width=.7pt] (1.247,6.885) -- (1.327,7.115) -- (1.564,7.034) -- (2.684,7.068)
+    -- (2.836,6.802) -- (2.987,6.445) -- (3.139,5.980) -- (3.215,5.441) -- (3.320,4.857)
+    -- (3.347,4.241) -- (3.373,4.230) -- (4.139,4.252) -- (4.312,4.285) -- (4.395,4.911)
+    -- (4.478,5.497) -- (4.561,6.010) -- (4.644,6.412) -- (4.727,6.664) -- (4.810,6.737)
+    -- (4.893,6.622) -- (4.975,4.230);
+  % 切换点标记
+  \fill (1.247,0) circle (1.6pt);
+  \fill (4.975,0) circle (1.6pt);
+  \draw[<->,line width=.5pt] (4.975,0.6) -- (4.975,5.2);
+  \node[font=\scriptsize,anchor=east,align=right] at (4.93,3.4) {恢复\\直连};
+  % 阶段条
+  \fill[black!22] (0,-11.5) rectangle (0.447,-8.5);
+  \fill[black!12] (0.447,-11.5) rectangle (2.684,-8.5);
+  \fill[black!22] (2.684,-11.5) rectangle (3.320,-8.5);
+  \fill[black!32] (3.320,-11.5) rectangle (5.638,-8.5);
+  \fill[black!12] (5.638,-11.5) rectangle (6.353,-8.5);
+  \node[font=\scriptsize] at (0.223,-10) {爬升};
+  \node[font=\scriptsize] at (1.566,-10) {巡航};
+  \node[font=\scriptsize] at (3.002,-10) {下降};
+  \node[font=\scriptsize] at (4.479,-10) {交接};
+  \node[font=\scriptsize] at (5.996,-10) {巡航/下降};
+  \node[font=\scriptsize,anchor=east] at (-0.06,-10) {飞行阶段};
+\end{tikzpicture}
+\caption{架次CP-014的链路裕量时间线与通信提供者切换过程；实线为网关直连裕量，虚线为接入链路裕量，阴影带为CP-R001保障时段}
+\label{fig:q3-switch}
+\end{figure}
+
+\subsubsection*{(2)通信裕量分布与最紧区间}
+22个运输架次共形成1188个连续证明区间，全部通过认证。表\ref{tab:q3-intervals}按飞行阶段与认证方式统计这些区间，图\ref{fig:q3-margin}给出式\eqref{eq:margin}所定义区间裕量的分布。
+
+\begin{table}[H]\centering\small\caption{R4连续通信证明区间的构成}\label{tab:q3-intervals}
+\input{tables/table_q3_intervals.tex}
+\end{table}
+
+\begin{figure}[htbp]\centering
+% 尺寸：宽 7.35 x 1.55cm = 11.4cm，高 560 x 0.020cm = 11.2cm，
+% 二者都留在版心内（正文宽约 15cm、高约 22cm），纵横比接近 1:1。
+\begin{tikzpicture}[x=1.55cm,y=0.020cm,font=\small]
+  \draw[->] (0,0) -- (7.35,0);
+  \node[font=\small,anchor=north] at (3.675,-34) {区间裕量 $m$ / dB（对数分档）};
+  \draw[->] (0,0) -- (0,560) node[above,font=\small]{区间数};
+  \foreach \y in {100,200,300,400,500} {\draw (0,\y)--(-0.09,\y) node[left,font=\scriptsize]{\y};}
+  \draw[black!35,densely dotted] (0,0)--(7.35,0);
+  % 分箱计数：14, 52, 85, 477, 281, 112, 167
+  \fill[black!45] (0.05,0) rectangle (1.0,14);
+  \fill[black!45] (1.0,0)  rectangle (2.0,52);
+  \fill[black!45] (2.0,0)  rectangle (3.0,85);
+  \fill[black!55] (3.0,0)  rectangle (4.0,477);
+  \fill[black!45] (4.0,0)  rectangle (5.0,281);
+  \fill[black!45] (5.0,0)  rectangle (6.0,112);
+  \fill[black!45] (6.0,0)  rectangle (7.0,167);
+  % 分档上界：0.01, 0.1, 1, 5, 10, 20, 45
+  \foreach \x/\t in {0.52/0.01, 1.5/0.1, 2.5/1, 3.5/5, 4.5/10, 5.5/20, 6.5/45}
+    {\node[font=\scriptsize,rotate=45,anchor=east] at (\x,-18) {\t};}
+  \node[font=\scriptsize,anchor=south] at (0.52,14) {14};
+  \node[font=\scriptsize,anchor=south] at (1.5,52) {52};
+  \node[font=\scriptsize,anchor=south] at (2.5,85) {85};
+  \node[font=\scriptsize,anchor=south] at (3.5,477) {477};
+  \node[font=\scriptsize,anchor=south] at (4.5,281) {281};
+  \node[font=\scriptsize,anchor=south] at (5.5,112) {112};
+  \node[font=\scriptsize,anchor=south] at (6.5,167) {167};
+  % 标注最小裕量所在档
+  \draw[->,thick] (0.32,88) -- (0.78,20);
+  \node[font=\scriptsize,anchor=west,align=left] at (0.36,94) {该档含最小裕量\\ $0.001008$ dB};
+\end{tikzpicture}
+\caption{R4的1188个连续证明区间的裕量分布；横轴按对数分档，纵轴为区间数}
+\label{fig:q3-margin}
+\end{figure}
+
+该分布具有明显的偏态特征。区间裕量的最小值仅为$0.001008$ dB，但这一取值并不具代表性：中位数为4.556 dB，均值为8.567 dB，52.9\%的区间裕量在5 dB以上，其中最大者达43.878 dB。真正受限的是分布左侧尾部，裕量小于0.1 dB的区间有66个（占5.56\%），小于1 dB的有151个（占12.71\%）。上述统计表明，该中继方案并非在各区段均逼近极限，而是少数关键区段几乎耗尽了损耗预算，其余区段的余量相对充裕。
+
+按飞行阶段考察，最紧的区间出现于下降段与爬升段，其最小裕量分别为$0.001008$ dB与$0.001337$ dB，而这两段的中位裕量却分别高达22.76 dB与20.66 dB。该反差的成因在于垂直运动：运输机在起降端贴近地面，视线易被近处地形切断；一旦爬升至巡航高度，低空遮挡随即消失，裕量因而陡增。相比之下，巡航段的中位裕量仅为5.04 dB，但分布集中，不含极紧区间。由此可见，仅凭均值或中位数将显著误判通信风险，风险实际集中于起降端的短暂时段，故须按区间而非按全程统计。
+
+从提供者角度考察，最紧的区间由CP-R002即GRID-293支撑，其170个区间的最小裕量即全局最小值0.001008 dB；CP-R001承担290个区间，最小裕量为0.289472 dB；CP-R003仅承担19个区间，最小裕量为7.624 dB，为三者中最宽松者。另有709个区间由直连支撑，最小裕量为0.026566 dB。可见中继的紧张程度与其服务时长并不同向：CP-R001服务最久（5833.703 s）却相对宽松，CP-R002服务较短却最为紧张，原因在于后者覆盖的正是若干起降端盲段。
+
+\subsubsection*{(3)通信结论的适用边界}
+上述裕量均为名义裕量，其成立范围限于题设DEM、轨迹与式\eqref{eq:comm-loss}所描述的传播模型。由于存在0.001008 dB这样的极小值，结论对模型误差与未建模损耗高度敏感。为提供可比的量化尺度，本文按裕量阈值统计了将先行失效的区间数：若额外损耗超过0.01 dB，则14个区间（占1.18\%）首先不合格；超过0.1 dB为66个（占5.56\%）；超过1 dB为151个（占12.71\%）；超过5 dB则达628个（占52.86\%）。由此可知，任何未建模的传播不确定性均可能使部分区间的结论发生翻转。因此本文不将1188个区间的通过解释为实际环境中必然连通，而仅主张在题设模型内方案的连续性已获证明。
+
+与上述边界相应，接入判定所遵循的直连优先规则亦带来一项稳健性优势：凡直连合格的瞬间均改用网关，中继仅在必要时段工作。由表\ref{tab:q3-energy}可知，中继能耗中约74.3\%来自正式服务而非飞行，故缩短中继服务时段是降低能耗与暴露风险的共同方向。
+
+表\ref{tab:q3-compare}列出已通过验证的其他代表解。R2同样全部按期且总能耗更低，但联合完工较R4晚26.18 min；R5与R6以普通物资逾期为代价换取能耗或架次下降。R1、R3与R8在固定路线与有限候选搜索中未取得通过全部约束的方案，这不构成原题不可行的证明；按算法3中不可行即终止的口径，未找到解亦不构成放宽题目约束的理由。
+
+图\ref{fig:q3-tradeoff}以图形方式呈现同一组比较。横轴为联合完工时刻，纵轴为总能耗，符号形状标示是否全部按期：实心圆为R2与R4，空心方块为R5、R6与R7。图中显示，全部按期方案沿一条近似负斜率的关系分布，即压低能耗须以推迟完工为代价：R4位于该关系的下端，R2位于同一策略下能耗更低的另一端，二者相差2.963619 kWh与26.18 min。R5与R6虽处于能耗更低的区域，但其逾期箱数分别为10与15，故不宜与全部按期方案在同一尺度下排名。此外，R1、R3与R8未在图中出现，原因并非能耗或时间指标欠缺，而是其在固定路线与有限候选搜索下未取得通过全部约束的方案。
+
+\begin{figure}[htbp]\centering
+% 尺寸：横轴 8.62 x 0.72cm = 6.2cm，纵轴 10.2 x 0.36cm = 3.7cm；
+% 纵横比约 1.7:1，含刻度和图例后的外框约 8.6 x 5.0cm。
+\begin{tikzpicture}[x=0.72cm,y=0.36cm,font=\small]
+  \draw[->] (0,59.4) -- (0,70.4) node[above,font=\small]{总能耗 / kWh};
+  \draw[->] (0,59.4) -- (8.62,59.4) node[below right,font=\small]{联合完工时刻 / min};
+  % 纵轴刻度（kWh 原值）
+  \foreach \y in {60,62,64,66,68,70}
+    {\draw (0,\y)--(-0.13,\y) node[left,font=\scriptsize]{\y};}
+  % 横轴刻度：x=(min-115)/13.3
+  \foreach \x/\lab in {0.376/120,1.880/140,3.383/160,4.887/180,6.391/200,7.895/220}
+    {\draw (\x,59.4)--(\x,59.1) node[below,font=\scriptsize]{\lab};}
+  \draw[black!45,densely dotted,line width=.4pt] (0,60)--(8.62,60);
+  % 点：x=(min-115)/13.3, y=kWh
+  \fill (2.487,64.854) circle (2.6pt) node[above left,font=\scriptsize]{R2};
+  \fill (0.519,67.817) circle (2.6pt) node[below right,font=\scriptsize]{R4};
+  \draw[line width=.6pt] (5.149,61.942) rectangle (5.361,62.342);
+  \node[font=\scriptsize,above] at (5.255,62.40) {R5};
+  \draw[line width=.6pt] (7.711,65.252) rectangle (7.923,65.652);
+  \node[font=\scriptsize,above left] at (7.69,65.72) {R6};
+  \draw[line width=.6pt] (2.480,64.704) rectangle (2.692,65.104);
+  \node[font=\scriptsize,below left] at (2.46,64.62) {R7};
+  % 图例
+  \fill (0.45,69.3) circle (2.4pt);
+  \node[font=\scriptsize,anchor=west] at (0.68,69.3) {80箱全部按期};
+  \draw[line width=.6pt] (0.32,68.0) rectangle (0.58,68.4);
+  \node[font=\scriptsize,anchor=west] at (0.68,68.2) {存在普通物资逾期};
+\end{tikzpicture}
+\caption{第三问代表方案的联合完工时刻与总能耗；R1、R3、R8在固定路线与有限候选搜索下未取得通过验证的方案，故未示出}
+\label{fig:q3-tradeoff}
+\end{figure}
+
 \begin{table}[H]\centering\small\caption{第三问已验证代表方案的联合时间、能耗和及时性}\label{tab:q3-compare}\input{tables/table_q3_compare.tex}\end{table}
+
 \FloatBarrier

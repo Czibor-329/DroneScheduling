@@ -1,5 +1,7 @@
 # LaTeX build intermediates
 /build/
+/.latex-build/
+**/.latex-build/
 *.aux
 *.bbl
 *.bcf
