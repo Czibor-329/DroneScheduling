@@ -1,0 +1,59 @@
+\clearpage
+\appendix
+\renewcommand{\theHsection}{appendix.\arabic{section}}
+\renewcommand{\theHsubsection}{appendix.\arabic{section}.\arabic{subsection}}
+\renewcommand{\thesubsection}{\Alph{section}.\arabic{subsection}}
+\section{完整执行表与复现说明}
+\subsection{完整航段几何量}
+表\ref{tab:geometry-full}保留O01至全部服务区的地形计算值，供安全载荷和能耗结果复核。
+\begin{table}[H]\centering\small\caption{O01至全部服务区的单点往返航段几何量（单位：m）}\label{tab:geometry-full}
+\begingroup\setlength{\tabcolsep}{4pt}\input{tables/table_geometry.tex}\endgroup
+\end{table}
+
+\subsection{运输架次和交付}
+表\ref{tab:schedule}和表\ref{tab:delivery}取自问题三R4联合重排后的22个运输架次和80箱交付记录。路线均从O01出发并返回O01；附表中的开始时刻是准备开始，非起飞时刻。旧版第二问R4与问题三R4的组批和路线相同，但时刻表不同，不得混用交付或充电时间。
+\begin{table}[H]\centering\scriptsize\setlength{\tabcolsep}{3pt}\caption{问题三R4的全部运输架次及资源编号}\label{tab:schedule}\input{tables/table_schedule.tex}\end{table}
+\begin{table}[H]\centering\small\caption{问题三R4逐服务区的最后交付时刻与硬时限核对}\label{tab:delivery}\input{tables/table_delivery.tex}\end{table}
+
+\clearpage
+\section{问题二的混合整数实验与执行记录}\label{app:q2-search}
+\subsection*{模型边界与阶段目标}
+路线模式生成规模114343，最多访问5个服务区，并未枚举所有原问题路线。模型内80箱精确覆盖且每架次非空，故最多80架次；固定资源先后关系后，压紧排程的返航不超过先后图最长路，可用$80\max_p(T_p+q_p)$构造保守时间范围。能耗、架次优先政策还依据初始可行值收紧范围，只有R4使用7200 s完工偏好。
+
+记$d^{\rm due}_{ik}$为对应类别的期望时刻。普通逾期设$\ell_{pik}\ge0$，并令$\ell_{pik}\ge a_p+(\delta_{pi}-d^{\rm due}_{ik})x_p$，用有效上界强制未选架次逾期为零；$L=\sum_{pik}n_{pik}w_{ik}\ell_{pik}/3600$。R7另设二元迟到指示$u_{pik}\le x_p$，以时间上界关联迟到事件，并要求$\sum n_{pik}u_{pik}\le2$。指标最终由逐箱时间重算。首批时限指示要求对应类别至少一批及时交付，还原时优先分配首批箱号。
+
+Gurobi版本13.0.3，基础轮两个进程各4线程，主目标600 s、后续目标各60 s。逐阶段以已验证可行值添加上限，连续目标容差$10^{-6}$、架次容差0。交付目标强化轮各2线程，同样使用600/60 s预算；固定模式重排的证明范围更小。最终代表来自跨运行政策复核，不能把来源运行的下界扩展到其他候选池。
+
+H3的$H$参考为2764.311524 s，中间$D_{\max}$为5540.548207 s，放宽后上限分别2902.527100 s、5817.575617 s。H4参考分别2760.669481 s、6573.202562 s，对应上限2898.702955 s、6901.862690 s。这些是基础轮已找到的值，均未被假定为理论最优；强化后的H1/H2不事后改变该上限。
+
+最终R1来源为普通软时限补充运行，其最后返航5744.454339 s，返航阶段下界5614.243675 s、运行600.071 s、相对缺口2.2667\%。最终$L=0$并通过全部按期校验，故可作为严格R1可行解；软时限下界仅对同一候选池严格问题提供松弛界。后续能耗阶段仍限时，架次阶段在已冻结上限下达到23，不能解释为原题最少23架次。
+
+\subsection*{数据来源与复现}
+本节统一读取\texttt{outputs/q2\_gurobi/campaign01/selected/}中的R1--R8、H1--H4结果。各政策\texttt{selection.json}记录来源和指标，\texttt{sorties.csv}保存机号、电池号、路线、箱数和时刻，\texttt{deliveries.csv}保留80箱的实际交付与逾期。模型入口为\texttt{research/q2\_gurobi\_campaign/run.py}，跨运行选择由\texttt{select\_best.py}完成；输入清单、源码哈希和阶段日志保存在实验目录，不覆盖历史记录。
+
+原启发式结果只作为基准或独立重算后的初始解，50次搜索、束宽32等旧设置不适用于本节混合整数实验。图表由\texttt{paper/tools/render\_q2\_milp.py}从选定归档重建，随附清单保留来源哈希。热力图不计算综合总分；地图按机型分面，颜色统一对应实体机，重复航段须结合下表识别。
+
+\subsection*{R1全部路线与执行时间}
+表\ref{tab:q2-R1-routes}列出23架次，均从O01出发并返回O01，中途访问顺序按实际执行记录。开始时刻为准备开始，非起飞时刻；精确秒值、电池编号和逐箱明细保留在源归档。
+\begin{table}[htbp]\centering\small\setlength{\tabcolsep}{5pt}
+\caption{R1全部运输路线与执行时段}\label{tab:q2-R1-routes}\input{tables/table_q2_R1_routes.tex}\end{table}
+\FloatBarrier
+\subsection*{旧版R4的衔接基准}
+以下两图仅保留第三问所引用的旧版第二问R4，包含22架次、能耗64.611315 kWh、最后返航7169.620 s。其路线与第三问R4组批一致，但时刻表不同；它不是本节新版21架次R4，也不是推荐的R1。第三问正文的通信证书仍对应这一归档版本；第四问已改用新版fast报告，不再使用此处旧版排程。
+\begin{figure}[htbp]\centering\includegraphics[width=\textwidth]{q2_R4_drone_gantt.pdf}\caption{旧版第二问R4机体排程，供后续章节衔接}\label{fig:q2-R4-drone-gantt}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=\textwidth]{q2_R4_battery_gantt_aligned.pdf}\caption{旧版第二问R4电池排程，供后续章节衔接}\label{fig:q2-R4-battery-gantt}\end{figure}
+\FloatBarrier
+\clearpage
+\section{问题四的任务单元与数据来源}\label{app:q4-details}
+\subsection*{新版fast的不可拆分单元}
+同架次访问关系取传递闭包，得到10个单元。其中三个多区单元为\{S002,S009\}、\{S003,S007,S011,S015\}、\{S004,S008\}；七个单区单元分别为S001、S005、S006、S010、S012、S013、S014。单元必须完整归组；中继保障关联用于触发组内中继副本，不用于合并运输单元。
+
+\subsection*{来源与本次核对范围}
+本问数据取自《第三问与第四问完整分析报告\_20260925》，原文副本与转录数据保存在\texttt{paper/revisions/q4\_fast\_20260925/}。其中\texttt{source\_report.md}保留报告，\texttt{report\_data.json}记录分区、工作量、分型配置、敏感性值与来源哈希，\texttt{arithmetic\_checks.json}保存合计与CV重算结果。地图沿用题目服务区坐标和DEM，仅替换组别。工作量占比、极差、倍数及资源合计由报告表值重算，末位可能受原文舍入影响。
+
+来源报告记载，两种资源口径、三类目标和两种组数共12次CP-SAT求解均为最优，与511种两组、9330种三组分区穷举一致；两种口径下零缺口分区数均为0。此处如实转述来源结论。本次提供的材料不含报告链接的新版任务归档、求解日志及穷举证书，因此本次更新仅能复核报告内数值的一致性，不能独立重跑或重新认证原始任务占用、连续通信与最优性。不得用旧R4/R2证书替代fast证书。
+
+\subsection*{完整复现需补充的归档}
+来源报告指定第三问目录为\texttt{outputs/task3\_shared\_site\_search/}，包括\texttt{fast.json}、运输与中继明细、逐箱时限表及连续区间审计。第四问目录为\texttt{outputs/task4\_from\_q3\_fast/}，包括\texttt{exhaustive\_certificate.json}、\texttt{solver\_audit.json}和两组、三组的\texttt{interval\_minimum\_resource\_first}计划；另有\texttt{task4\_cv\_deficit\_breakdown\_20260925.csv}保存敏感性的分型缺口。上述目录名为报告提供的归档位置，本地缺失文件未被创建为虚假实验输出。
+
+补齐这些材料后，应先验证fast的任务、时刻和通信关联，再按固定区间核对组内设备峰值、跨组中继副本和分型库存，最后重跑分区穷举并核对敏感性表。旧版\texttt{outputs/task4\_R4\_R2/}及其复核目录仅保留作历史记录，其运行命令、参数、24项检查和39365种划分不适用于本节新版结果。新版求解器版本、限时与随机种子未在本次报告中列明，不从旧实验移用。

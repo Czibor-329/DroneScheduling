@@ -1,0 +1,22 @@
+{
+  "pdf": "paper/output/main_v1.40.pdf",
+  "page_count": 55,
+  "reviewed_pages_match_preview": [
+    2,
+    3,
+    5,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    52,
+    53,
+    54,
+    55
+  ],
+  "section6_sha256_unchanged": "ae5f2466979753908460ef8313d2795198509425ba42f7fbbd16c87e471130b1",
+  "compile_checks": "No overfull boxes, missing glyphs, or undefined references",
+  "validation_boundary": "Report arithmetic and PDF checks only; source solver certificates unavailable"
+}

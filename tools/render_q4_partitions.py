@@ -18,7 +18,7 @@ plt.rcParams.update({'font.family': 'Microsoft YaHei', 'font.size': 8.5,
 scenario = load_scenario(ROOT / 'dataset')
 nodes = {n.node_id: n for n in scenario.service_areas}
 o = scenario.dispatch_center
-summary = json.loads((ROOT / 'outputs/task4_R4_R2/summary.json').read_text(encoding='utf8'))
+summary = json.loads((ROOT / 'paper/revisions/q4_fast_20260925/report_data.json').read_text(encoding='utf8'))
 with rasterio.open(next((ROOT / 'dataset').rglob('*.tif'))) as dem:
     terrain = dem.read(1, out_shape=(900, 900), resampling=Resampling.bilinear, masked=True)
     bounds = dem.bounds
@@ -30,11 +30,11 @@ ylim = (min(n.lat for n in nodes.values())-.007, max(n.lat for n in nodes.values
 for ax, k, letter in zip(axes, (2, 3), ('a', 'b')):
     ax.imshow(terrain, extent=(bounds.left, bounds.right, bounds.bottom, bounds.top),
               origin='upper', cmap='Greys', alpha=.24, zorder=0)
-    plan = summary['scenarios']['R4']['plans'][f'R4_{k}_fixed_ids_recommended']
+    plan = summary['plans'][str(k)]
     for i, group in enumerate(plan['groups']):
         pts = [nodes[s] for s in group['service_ids']]
-        ax.scatter([n.lon for n in pts], [n.lat for n in pts], s=23,
-                   marker=markers[i], c=colors[i], edgecolors='white', linewidths=.4,
+        ax.scatter([n.lon for n in pts], [n.lat for n in pts], s=85,
+                   marker=markers[i], c=colors[i], edgecolors='white', linewidths=.65,
                    label=f'G{i+1}', zorder=3)
         for n in pts:
             # Inward labels prevent edge clipping; full IDs match the text.
@@ -47,7 +47,7 @@ for ax, k, letter in zip(axes, (2, 3), ('a', 'b')):
                         fontsize=8, ha='right' if dx < 0 else 'left', zorder=4)
     ax.scatter(o.lon, o.lat, c='black', marker='*', s=45, zorder=4)
     ax.annotate('O01', (o.lon, o.lat), xytext=(5, -8), textcoords='offset points', fontsize=8)
-    ax.set(xlim=xlim, ylim=ylim, xlabel='经度 / °E', ylabel='纬度 / °N', title=f'({letter}) R4 {k}组方案')
+    ax.set(xlim=xlim, ylim=ylim, xlabel='经度 / °E', ylabel='纬度 / °N', title=f'({letter}) {k}组：缺口优先')
     ax.set_aspect(1 / math.cos(math.radians(o.lat)))
     ax.tick_params(labelsize=8)
     ax.legend(loc='upper left', ncol=k, frameon=True, fontsize=8,

@@ -1,0 +1,12 @@
+{
+  "version": "1.41",
+  "pages": 55,
+  "preview_match": "all pages rendered identically",
+  "excluded_terms_absent": [
+    "fast",
+    "Q2-B-T",
+    "app:q4-details"
+  ],
+  "q3_unchanged": true,
+  "new_optimizations_run": false
+}
