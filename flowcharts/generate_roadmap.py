@@ -29,7 +29,7 @@ ROWS = (
         "name": "问题二",
         "fill": "#EEF3FA",
         "task": ("规划多点路线与逐箱送达", "安排机体、电池和开始时刻"),
-        "method": ("路线邻域搜索", "束搜索排程与资源复算"),
+        "method": ("候选路线与混合整数优化", "机体、电池双任务链"),
         "output": ("可执行运输时刻表", "时限与资源冲突核验"),
     },
     {
@@ -52,7 +52,7 @@ LINKS = (
     (73, 100, "附件输入"),
     (170, 218, "航段几何、时间与能耗"),
     (338, 374, "安全载荷与组批基础"),
-    (494, 530, "货箱组合、机型与访问顺序；重排时刻"),
+    (494, 530, "后续沿用归档运输基准，联合重排时刻"),
     (650, 686, "固定运输与通信任务"),
 )
 
@@ -127,7 +127,7 @@ def build_drawio():
                 root, f"q{index}_{key}_body", "<br>".join(row[key]), x + 13, y + 39, width - 25, 72,
                 text + "fontColor=#172B4D;fontSize=24;align=left;verticalAlign=middle;",
             )
-    for n, label in enumerate(("附件输入", "航段几何、时间与能耗", "安全载荷与组批基础", "货箱组合、机型与访问顺序；重排时刻", "固定运输与通信任务")):
+    for n, label in enumerate(("附件输入", "航段几何、时间与能耗", "安全载荷与组批基础", "后续沿用归档运输基准，联合重排时刻", "固定运输与通信任务")):
         source = "source" if n == 0 else "foundation" if n == 1 else f"q{n-1}"
         target = "foundation" if n == 0 else f"q{n}"
         add_edge(root, f"edge{n+1}", source, target, label)
