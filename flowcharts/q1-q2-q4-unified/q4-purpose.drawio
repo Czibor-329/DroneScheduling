@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device" version="24.7.17">
+  <diagram id="q4-purpose" name="问题四｜独立分组的动机与代价">
+    <mxGraphModel dx="1100" dy="640" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="640" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="问题四｜独立分组的动机与代价" style="text;whiteSpace=wrap;html=0;fontFamily=SimSun;fontSize=22;fontColor=#000000;strokeColor=none;strokeWidth=1.3;fillColor=none;align=center;verticalAlign=middle;fontStyle=1;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="30" y="15" width="1040" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="a" value="应急管理：任务与资源增多&#10;需要明确责任、分担协调" style="whiteSpace=wrap;html=0;fontFamily=SimSun;fontSize=16;fontColor=#000000;strokeColor=#595959;strokeWidth=1.3;rounded=1;arcSize=7;fillColor=#F5F5FF;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="45" y="130" width="455" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="b" value="通信受限：持续协调不易&#10;需要提前明确执行安排" style="whiteSpace=wrap;html=0;fontFamily=SimSun;fontSize=16;fontColor=#000000;strokeColor=#595959;strokeWidth=1.3;rounded=1;arcSize=7;fillColor=#F5F5FF;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="600" y="130" width="455" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="c" value="独立分组：服务区责任到组，运输与通信资源组内配置" style="whiteSpace=wrap;html=0;fontFamily=SimSun;fontSize=16;fontColor=#000000;strokeColor=#595959;strokeWidth=1.3;rounded=1;arcSize=7;fillColor=#F5F5FF;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="120" y="340" width="860" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="d" value="量化代价：设备缺口、累计工作量差异与中继能耗增量" style="whiteSpace=wrap;html=0;fontFamily=SimSun;fontSize=16;fontColor=#000000;strokeColor=#595959;strokeWidth=1.3;rounded=1;arcSize=7;fillColor=#F5F5FF;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="120" y="505" width="860" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="" style="whiteSpace=wrap;html=0;fontFamily=SimSun;fontSize=15;fontColor=#000000;strokeColor=#595959;strokeWidth=1.3;edgeStyle=none;rounded=0;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;endSize=8;exitX=0.5;exitY=1;entryX=0.17732558139534885;entryY=0;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="a" target="c">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="" style="whiteSpace=wrap;html=0;fontFamily=SimSun;fontSize=15;fontColor=#000000;strokeColor=#595959;strokeWidth=1.3;edgeStyle=none;rounded=0;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;endSize=8;exitX=0.5;exitY=1;entryX=0.8226744186046512;entryY=0;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="b" target="c">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="" style="whiteSpace=wrap;html=0;fontFamily=SimSun;fontSize=15;fontColor=#000000;strokeColor=#595959;strokeWidth=1.3;edgeStyle=none;rounded=0;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;endSize=8;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="c" target="d">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -3,14 +3,294 @@
 \renewcommand{\theHsection}{appendix.\arabic{section}}
 \renewcommand{\theHsubsection}{appendix.\arabic{section}.\arabic{subsection}}
 \renewcommand{\thesubsection}{\Alph{section}.\arabic{subsection}}
-\section{完整执行表与复现说明}
-\subsection{完整航段几何量}
-表\ref{tab:geometry-full}保留O01至全部服务区的地形计算值，供安全载荷和能耗结果复核。
-\begin{table}[H]\centering\small\caption{O01至全部服务区的单点往返航段几何量（单位：m）}\label{tab:geometry-full}
-\begingroup\setlength{\tabcolsep}{4pt}\input{tables/table_geometry.tex}\endgroup
-\end{table}
+\section{问题一组批求解关键程序}\label{app:q1-code}
+以下代码节选自\texttt{src/task1\_analysis.py}的\texttt{solve\_catalog}函数，仅调整长行的换行方式。它对每个剩余箱组枚举包含最小未送箱号的候选批次，并缓存三目标非支配标签；候选箱组的质量、体积和返航电量检查见同一文件的\texttt{service\_catalog}。原程序文件开头已注明人工智能辅助编程信息。
 
-\subsection{运输架次和交付}
-表\ref{tab:schedule}和表\ref{tab:delivery}取自问题三R4联合重排后的22个运输架次和80箱交付记录。路线均从O01出发并返回O01；附表中的开始时刻是准备开始，非起飞时刻。问题二R4与问题三R4的组批和路线相同，但时刻表不同，不得混用交付或充电时间。
-\begin{table}[H]\centering\scriptsize\setlength{\tabcolsep}{3pt}\caption{问题三R4的全部运输架次及资源编号}\label{tab:schedule}\input{tables/table_schedule.tex}\end{table}
-\begin{table}[H]\centering\small\caption{问题三R4逐服务区的最后交付时刻与硬时限核对}\label{tab:delivery}\input{tables/table_delivery.tex}\end{table}
+\renewcommand{\lstlistingname}{代码}
+\lstset{language=Python,basicstyle=\normalsize\ttfamily,breaklines=true,breakindent=1em,frame=none,columns=flexible,keepspaces=true,showspaces=false,showstringspaces=false,showtabs=false,tabsize=4,xleftmargin=1em}
+\begin{lstlisting}[caption={问题一剩余集合动态规划},label={lst:q1-dp}]
+PRIORITIES = {
+    'sorties': (0, 1, 2),
+    'energy': (1, 0, 2),
+    'time': (2, 0, 1),
+}
+
+def solve_catalog(catalog, count, objective=None):
+    if (objective is not None
+            and objective not in PRIORITIES):
+        raise ValueError('Unknown objective')
+
+    def reduce(plans):
+        if objective is None:
+            return pareto_prune(plans)
+        return (min(
+            plans,
+            key=lambda p: tuple(
+                p.values[i] for i in PRIORITIES[objective]
+            ),
+        ),)
+
+    @lru_cache(None)
+    def solve(mask):
+        if not mask:
+            return (Plan(),)
+        anchor, subset = mask & -mask, mask
+        candidates = []
+        while subset:
+            if subset & anchor and subset in catalog:
+                candidates.extend(
+                    a.plus(b)
+                    for a in catalog[subset]
+                    for b in solve(mask ^ subset)
+                )
+            subset = (subset - 1) & mask
+        if not candidates:
+            raise ValueError('No complete batching plan')
+        return reduce(candidates)
+
+    return solve((1 << count) - 1)
+\end{lstlisting}
+
+\clearpage
+\section{问题二联合求解关键程序}\label{app:q2-code}
+源文件：\texttt{research/q2\_gurobi\_campaign/model.py}。\par 以下代码节选自其中的\texttt{solve\_policy}函数。第一段为机体与电池分别建立资源链；第二段保留逐阶段优化、复核可行解和冻结已完成目标的核心语句，省略日志与文件写出。原程序文件开头已注明人工智能辅助编程信息。代码所求解的是有限候选路线上的混合整数模型，不能脱离候选生成与数据读取部分单独运行。
+
+\begin{lstlisting}[caption={问题二机体与电池资源链},label={lst:q2-resources}]
+sources, sinks, edges = {}, {}, {}
+for family in ('air', 'battery'):
+    sources[family] = model.addVars(
+        n, vtype=GRB.BINARY, name=family + '_source'
+    )
+    sinks[family] = model.addVars(
+        n, vtype=GRB.BINARY, name=family + '_sink'
+    )
+    arc = {}
+    incoming = defaultdict(list)
+    outgoing = defaultdict(list)
+    for g, ids in groups.items():
+        for i in ids:
+            busy = routes[i].duration
+            if family == 'battery':
+                busy += routes[i].charge
+            for j in ids:
+                if i == j or busy > upper[j] + 1e-7:
+                    continue
+                v = model.addVar(
+                    vtype=GRB.BINARY,
+                    name=f'{family}_{i}_{j}'
+                )
+                arc[i, j] = v
+                incoming[j].append(v)
+                outgoing[i].append(v)
+                model.addConstr(
+                    start[j] >= start[i] + busy
+                    - (upper[i] + busy) * (1 - v)
+                )
+        inventory = int(data.m[g])
+        if family == 'battery':
+            drone_id = data.types[g]['id']
+            inventory = data.pools[drone_id][0]
+        model.addConstr(
+            gp.quicksum(sources[family][i] for i in ids)
+            <= inventory
+        )
+    for i in range(n):
+        model.addConstr(
+            gp.quicksum(incoming[i]) + sources[family][i]
+            == on[i]
+        )
+        model.addConstr(
+            gp.quicksum(outgoing[i]) + sinks[family][i]
+            == on[i]
+        )
+    edges[family] = arc
+\end{lstlisting}
+
+\begin{lstlisting}[caption={问题二逐阶段优化与目标冻结},label={lst:q2-stages}]
+inject(best)
+for position, key in enumerate(policy['order']):
+    if key == 'L' and policy.get('all_on_time'):
+        continue
+    model.Params.TimeLimit = (
+        primary_seconds if position == 0
+        else secondary_seconds
+    )
+    model.setObjective(obj[key], GRB.MINIMIZE)
+    model.optimize(callback)
+    if model.SolCount:
+        result = decode()
+        current = metrics(data, result)
+        assert current[key] <= model.ObjVal + 2e-5
+        if current[key] <= metrics(data, best)[key] + 1e-5:
+            best = result
+    value = metrics(data, best)[key]
+    tol = 0 if key == 'N' else 1e-6
+    model.addConstr(
+        obj[key] <= value + tol,
+        name='lex_freeze_' + key
+    )
+    inject(best)
+\end{lstlisting}
+\clearpage
+\section{问题三连续通信与联合调度关键程序}\label{app:q3-code}
+源文件：\texttt{src/task3\_flexible.py}。\par 运行入口：\texttt{scripts/optimize\_third\_joint\_routes.py}。\par 以下代码对应新增的联合路线搜索过程。先对运输架次与中继站点逐一进行连续区间认证，再在有限候选上联合排定运输和中继任务。代码保留了认证、共享站点候选扩展及阶段目标的关键语句；航段物理计算、数据读取和完整结果核验见源程序。节选依赖该函数上下文，不能单独运行。
+
+\begin{lstlisting}[caption={问题三中继站点的连续区间认证},label={lst:q3-cert-code}]
+def certify_edge(i, j):
+    a = relative[i]
+    p = sites[j]
+    proof, failed = certify_phases(
+        phases[i], a.sortie_id,
+        [(p.site_id, endpoints[j], -math.inf, math.inf,
+          p.backhaul_margin_db)],
+        scenario, network, min_step_s=min_step_s,
+        stop_on_failure=True,
+    )
+    windows = [c for c in proof
+               if c.relay_sortie_id is not None]
+    if failed or not windows:
+        return False
+    begin = min(c.start_s for c in windows)
+    finish = max(c.end_s for c in windows)
+    ready = (relay.preparation_s
+             + bases[j].outbound_flight_time_s
+             + relay.link_setup_s)
+    limit = ((1 - relay.reserve_ratio)
+             * relay.usable_energy_kwh
+             - bases[j].total_energy_kwh) * 3600 / (
+                 relay.hover_power_kw
+                 + relay.communication_power_kw)
+    if not split_phases and (
+        ready - begin > latest_starts[i] + 1e-8
+        or finish - begin > limit + 1e-8
+    ):
+        return False
+    certified[i, j] = (begin, finish)
+    certificates[i, j] = proof
+    return True
+\end{lstlisting}
+
+\clearpage
+\begin{lstlisting}[caption={问题三共享候选与联合完工目标},label={lst:q3-stages-code}]
+if propagate_fastest_sites:
+    for i in needs:
+        for j in sorted(
+            fastest_sites,
+            key=lambda j: (
+                bases[j].return_flight_time_s, j
+            ),
+        ):
+            if (i, j) not in certified and j in sampled[i]:
+                certify_edge(i, j)
+
+m.add_cumulative(components, [1] * len(components),
+                 pool.total_count)
+span_var = m.new_int_var(0, model.horizon,
+                         'joint_makespan')
+m.add_max_equality(span_var, model.ends + ends)
+solver, time_meta = _solve(
+    model, span_var, seconds, objective='time'
+)
+if solver is None:
+    raise ValueError(
+        f'Flexible joint model {time_meta["status"]}; '
+        'global infeasibility not proven'
+    )
+if refine_energy:
+    bound = max(solver.value(v)
+                for v in model.ends + ends)
+    for v in model.ends + ends:
+        m.add(v <= bound)
+    energy = sum(energy_terms)
+    m.add(energy <= solver.value(energy))
+    _hint(model, solver)
+    refined, energy_meta = _solve(
+        model, energy, seconds, objective='relay_energy'
+    )
+    if refined is not None:
+        solver = refined
+        m.add(energy <= solver.value(energy))
+        _hint(model, solver)
+        late, late_meta = _solve(
+            model, sum(model.late), seconds,
+            objective='tardiness'
+        )
+        if late is not None:
+            solver = late
+\end{lstlisting}
+
+\clearpage
+\section{问题四固定任务分区关键程序}\label{app:q4-code}
+源文件：\texttt{src/task4\_cpsat.py}。\par 运行入口：\texttt{scripts/optimize\_fourth\_from\_task3.py}。\par 以下代码对应第三问方案上的固定任务分区。分区模型保持第三问已定架次、时刻和通信关系，仅对任务归属及独立设备需求作决策；资源缺口先于设备总数比较。求解器达到固定任务模型的最优状态后，在最优资源层上按原始浮点工作量复核均衡指标。代码中的资源约束节选区间峰值口径，浮点复核节选资源优先及推荐方案分支；固定编号、均衡优先分支、完整穷举交叉验证及文件写出见源程序。以下代码节选不能单独运行。
+
+\begin{lstlisting}[caption={问题四分组与区间峰值资源约束},label={lst:q4-resource-code}]
+self.x = [[m.new_bool_var(f'x_{i}_{g}')
+           for g in range(count)] for i in range(n)]
+for i in range(n):
+    m.add_exactly_one(self.x[i])
+for g in range(count):
+    m.add(sum(self.x[i][g] for i in range(n)) >= 1)
+
+needs, deficits = [], []
+for key, items in records.items():
+    for g in range(count):
+        req = m.new_int_var(0, len(items),
+                            f'need_{key}_{g}')
+        cliques = {
+            tuple(i for i, row in enumerate(items)
+                  if row[1] <= start < row[2])
+            for _, start, _, _ in items
+        }
+        m.add_max_equality(req, [
+            sum(items[i][3][g] for i in clique)
+            for clique in sorted(cliques)
+        ] or [0])
+        needs.append(req)
+    total = sum(needs[-count:])
+    deficit = m.new_int_var(
+        0, count * len(items), f'deficit_{key}')
+    m.add_max_equality(deficit,
+                       [0, total - self.inventory[key]])
+    deficits.append(deficit)
+self.cost = m.new_int_var(0, max_items * (max_items + 2),
+                          'resource_cost')
+m.add(self.cost == sum(deficits) * (max_items + 1)
+      + sum(needs))
+\end{lstlisting}
+
+\clearpage
+\begin{lstlisting}[caption={问题四最优资源层的浮点复核},label={lst:q4-rank-code}]
+if status != cp.OPTIMAL:
+    raise RuntimeError('No optimality proof')
+probe = m.clone()
+probe.clear_objective()
+optimal_cost = s.value(model.cost)
+probe.add(model.cost == optimal_cost)
+
+class ExactRanking(cp.CpSolverSolutionCallback):
+    def __init__(self):
+        super().__init__()
+        self.best = None
+        self.plan = None
+
+    def on_solution_callback(self):
+        plan, rank = model.decode(self)
+        if criterion == 'recommended' and (
+            rank[2] > threshold**2 + 1e-12
+        ):
+            return
+        if self.best is None or rank < self.best:
+            self.best, self.plan = rank, plan
+
+callback = ExactRanking()
+s = solver(enumerate_all=True)
+status = s.solve(probe, callback)
+if status != cp.OPTIMAL:
+    raise RuntimeError('Exact ranking incomplete')
+if callback.plan is not None:
+    metadata.update(status='OPTIMAL',
+                    elapsed_s=perf_counter()-started,
+                    exact_rank=callback.best)
+    return callback.plan, metadata
+\end{lstlisting}
+

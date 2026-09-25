@@ -1,0 +1,45 @@
+\begin{tikzpicture}[paperflow,
+ nodebox/.style={flowbox,minimum height=.65cm,text width=2.4cm,inner sep=3pt},
+ drop/.style={nodebox,dashed,fill=black!4,text=black!65},
+ arrow/.style={flowarrow}]
+\node[anchor=west] at (-.6,.6) {(a) 机体可用，不等于电池可用};
+\node[anchor=west,font=\footnotesize] at (-.6,0) {示意：1架同型机，电池一随甲任务返航；电池二在基地保持满电。};
+\foreach \x/\t in {2/0,5/10,8/20,11/30}{
+ \draw[black!20] (\x,-.45)--(\x,-3.25);
+ \node[font=\footnotesize] at (\x,-3.55) {\t};}
+\node[anchor=east] at (1.65,-.85) {机体};
+\node[anchor=east] at (1.65,-1.65) {电池一};
+\node[anchor=east] at (1.65,-2.45) {电池二};
+\filldraw[fill=blue!15,draw=black!60] (2,-1.12) rectangle (5,-.58);
+\node at (3.5,-.85) {甲任务};
+\draw[dashed,fill=green!7] (5,-1.12) rectangle (8,-.58);
+\node at (6.5,-.85) {可接乙任务};
+\filldraw[fill=blue!15,draw=black!60] (2,-1.92) rectangle (5,-1.38);
+\node at (3.5,-1.65) {执行甲};
+\filldraw[fill=orange!15,draw=black!60] (5,-1.92) rectangle (11,-1.38);
+\node at (8,-1.65) {返航后充电};
+\draw[dashed,fill=green!7] (5,-2.72) rectangle (8,-2.18);
+\node at (6.5,-2.45) {可供乙使用};
+\node at (3.5,-2.45) {满电待用};
+\draw[arrow] (1.8,-3.15)--(11.6,-3.15);
+\node[anchor=west,font=\footnotesize] at (11.6,-3.15) {min};
+\node[align=center,text width=12.5cm] at (5.5,-4.2) {第10分钟机体返航：有电池二，可开始乙；若只有电池一，须等到第30分钟。};
+\draw[black!30] (-.6,-4.8)--(12.5,-4.8);
+\node[anchor=west] at (-.6,-5.4) {(b) 同时保留多条部分排程};
+\node[anchor=west,font=\footnotesize,align=left] at (-.6,-6.05) {独立示意：甲、乙、丙各占机10分钟，电池供应充足；乙须在第20分钟前交付。\\假定均在任务末交付；同分分支按固定次序取舍，每层示意保留2条。};
+\node[nodebox] (root) at (5.8,-7) {未排任务};
+\node[nodebox] (a) at (1.5,-8.15) {先甲\\至10 min};
+\node[nodebox] (b) at (5.8,-8.15) {先乙\\至10 min};
+\node[drop] (c) at (10.1,-8.15) {先丙\\保留数量已满};
+\draw[arrow](root)--(a);\draw[arrow](root)--(b);\draw[arrow,dashed](root)--(c);
+\node[nodebox] (ab) at (.65,-9.75) {甲\,$\to$\,乙\\乙按期交付};
+\node[drop] (ac) at (3.7,-9.75) {甲\,$\to$\,丙\\乙将超期};
+\node[nodebox] (ba) at (7,-9.75) {乙\,$\to$\,甲\\乙已按期交付};
+\node[drop] (bc) at (10.1,-9.75) {乙\,$\to$\,丙\\保留数量已满};
+\draw[arrow](a)--(ab);\draw[arrow,dashed](a)--(ac);
+\draw[arrow](b)--(ba);\draw[arrow,dashed](b)--(bc);
+\node[nodebox,text width=3.3cm] (abc) at (1.15,-11.3) {甲\,$\to$\,乙\,$\to$\,丙\\完成时间30 min};
+\node[nodebox,text width=3.3cm] (bac) at (7.5,-11.3) {乙\,$\to$\,甲\,$\to$\,丙\\完成时间30 min};
+\draw[arrow](ab)--(abc);\draw[arrow](ba)--(bac);
+\node[align=center,text width=12.7cm,font=\footnotesize] at (5.8,-12.5) {每个节点同时记录：剩余任务、机体可用时刻、电池可用时刻及累计交付代价。\\实线为保留分支，虚线为舍弃分支；图中均为示意，实际每层最多保留32个状态。};
+\end{tikzpicture}

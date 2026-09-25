@@ -1,0 +1,70 @@
+{
+  "source": "outputs/q2_gurobi/campaign01/selected",
+  "sha256": {
+    "outputs\\q2_gurobi\\campaign01\\selected\\R1\\best.json": "b23d496286204097abdb9c41685f3ed4f3b214b4432c2a44f7850398385c4cbd",
+    "outputs\\q2_gurobi\\campaign01\\selected\\R1\\selection.json": "95527585befab20817880a1f540a3493c09867940c0eaeee0c42ad6e86307ef8",
+    "outputs\\q2_gurobi\\campaign01\\selected\\R1\\simultaneous_area_services.json": "a23002e6364fb07e3473e7fbd715e73b2088397c1cede1acd28a2b7811db07dc",
+    "outputs\\q2_gurobi\\campaign01\\selected\\R2\\best.json": "6bd2c242e4dc7c20f4235f1edbaad75121b0e7f4cc414fbf88ab62ecfb329a8b",
+    "outputs\\q2_gurobi\\campaign01\\selected\\R2\\selection.json": "b6899008cdb616fa0238b7da0b97af4901894e3c7fa51dd6c12b4cd5ff2711e2",
+    "outputs\\q2_gurobi\\campaign01\\selected\\R2\\simultaneous_area_services.json": "18b5d5ea3fff7b528e18f23ed00a54d09cf6618f5bb921708ed65164fce83151",
+    "outputs\\q2_gurobi\\campaign01\\selected\\R3\\best.json": "8b0eb48119e536be0e677cd91176a062362734d6013b98ce35ca9254da8c10c4",
+    "outputs\\q2_gurobi\\campaign01\\selected\\R3\\selection.json": "6aa0ecf9351db3b3b4cec5506eb5412785dd6973478f4ee80960a3f21853f6ca",
+    "outputs\\q2_gurobi\\campaign01\\selected\\R3\\simultaneous_area_services.json": "18b5d5ea3fff7b528e18f23ed00a54d09cf6618f5bb921708ed65164fce83151",
+    "outputs\\q2_gurobi\\campaign01\\selected\\R4\\best.json": "1174d7553a6eb5521ced9134a2b99330ffcba2e9e960a11f0c78fcb64c700b44",
+    "outputs\\q2_gurobi\\campaign01\\selected\\R4\\selection.json": "f0087e5141036d4ddb947cca8362193cc8d89fcd9f2abaa378a4b9712a26d92f",
+    "outputs\\q2_gurobi\\campaign01\\selected\\R4\\simultaneous_area_services.json": "93b7e26313d08ad81490a46fab352a2a3bee6055f4e3e5772e9d0ae53ebdf774",
+    "outputs\\q2_gurobi\\campaign01\\selected\\R5\\best.json": "564928db3c8c026073c10b6396dc7bc14505a7e7b2b63749cc9099c659ae8b76",
+    "outputs\\q2_gurobi\\campaign01\\selected\\R5\\selection.json": "8e834406b0afb01d5c028680103342d14770d42519265607e4aeef05a3678402",
+    "outputs\\q2_gurobi\\campaign01\\selected\\R5\\simultaneous_area_services.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "outputs\\q2_gurobi\\campaign01\\selected\\R6\\best.json": "b5418b2d5c54395a9edebe47fb6eac01f74409efb85febfaabdc2051109b66d7",
+    "outputs\\q2_gurobi\\campaign01\\selected\\R6\\selection.json": "c681e6d4d1e09e2171f3a73e70c801c2a6561afc45cc7aa4faa10fdea8f9ff07",
+    "outputs\\q2_gurobi\\campaign01\\selected\\R6\\simultaneous_area_services.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "outputs\\q2_gurobi\\campaign01\\selected\\R7\\best.json": "33d45621366ac60aa90b13883c6e47a315ff6d501ef24976c8504a3ea2432d0d",
+    "outputs\\q2_gurobi\\campaign01\\selected\\R7\\selection.json": "5e7a7adcb561ea356a8c0f67f3e21ba582540e9aea21f4222b9b3db23e207790",
+    "outputs\\q2_gurobi\\campaign01\\selected\\R7\\simultaneous_area_services.json": "6c091ec0f1c5698cae06347b0e71cfa2806c870f6e24ff4819ae22dd18cb9d8b",
+    "outputs\\q2_gurobi\\campaign01\\selected\\R8\\best.json": "4079e988155804bd430f6634d9cb7d95b586164019fb1bf571bac63f2ddbf91c",
+    "outputs\\q2_gurobi\\campaign01\\selected\\R8\\selection.json": "80281ec74e7c12abaf0574916e5049a2ad8f423455da499eda0a1246f6dabcfb",
+    "outputs\\q2_gurobi\\campaign01\\selected\\R8\\simultaneous_area_services.json": "47da63cc2e386787b576a329b67ac1d9c6236dfb685da00cd1a3316a8bbb25c2",
+    "outputs\\q2_gurobi\\campaign01\\selected\\H1\\best.json": "c5528c40e48fb3c0788be240b2d99df9680efb155fe698f26b95061a6aa72208",
+    "outputs\\q2_gurobi\\campaign01\\selected\\H1\\selection.json": "b82670be4921ab834d59493e5b9c1769e13f37b1bda1dadd8755a177adbca2e0",
+    "outputs\\q2_gurobi\\campaign01\\selected\\H1\\simultaneous_area_services.json": "75c395c552ce024c6f7808a18a8f36b21919bf44ffc5f0666a669bcc816effd1",
+    "outputs\\q2_gurobi\\campaign01\\selected\\H2\\best.json": "1d0077a8f9e9bc24f08df6807a49ff28a1916bdc03f3f8e885d6195441cf4412",
+    "outputs\\q2_gurobi\\campaign01\\selected\\H2\\selection.json": "2a6edc21641b88a2fe8424e58533260fabcfe83a6b5507614b8f3f1cc0afb736",
+    "outputs\\q2_gurobi\\campaign01\\selected\\H2\\simultaneous_area_services.json": "5ecbf9faf44e4ffa7198c47aeba27b7ed2fab16aa4aafc28f2e776358e3a8fef",
+    "outputs\\q2_gurobi\\campaign01\\selected\\H3\\best.json": "9315068d877f98e92bc2268a3b5cbabeb8c76a1897ec881f2478ed16e0e8d446",
+    "outputs\\q2_gurobi\\campaign01\\selected\\H3\\selection.json": "0b0d735a481a8cd3fc20ca7fe5da14f7360c7f245142bf74aa160f8a7e72fc4b",
+    "outputs\\q2_gurobi\\campaign01\\selected\\H3\\simultaneous_area_services.json": "2e14098e48b34eb4e49248d0ed447011b45e771432f07ffd60b4452bf5518f26",
+    "outputs\\q2_gurobi\\campaign01\\selected\\H4\\best.json": "2364d450a5990f5a82aee0f9031bdf84a052cb6f80137b6f562e5205f966f28b",
+    "outputs\\q2_gurobi\\campaign01\\selected\\H4\\selection.json": "0291e51c87f81a61784d8b88da9676f94545e226a6ca88f242ef3b1fd9f084cb",
+    "outputs\\q2_gurobi\\campaign01\\selected\\H4\\simultaneous_area_services.json": "76d1d7ada940b3f0bcc51a9eb80685059b72f6f75f3fd8fcdb30af04e7655c4f"
+  },
+  "R1_resources": [
+    [
+      "A",
+      "4/6",
+      "11",
+      "94.99",
+      "63.33",
+      "26.32",
+      "57.12"
+    ],
+    [
+      "B",
+      "2/4",
+      "6",
+      "92.98",
+      "46.49",
+      "29.49",
+      "31.22"
+    ],
+    [
+      "C",
+      "2/4",
+      "6",
+      "98.31",
+      "49.15",
+      "29.52",
+      "36.79"
+    ]
+  ]
+}

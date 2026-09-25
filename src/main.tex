@@ -2,6 +2,7 @@
 \documentclass[bwprint]{gmcmthesis}
 \usepackage{float,placeins,tikz,longtable,needspace}
 \usetikzlibrary{arrows.meta,shapes.geometric}
+\input{figures/flow_style.tex}
 \geometry{footskip=20bp}
 \hypersetup{hidelinks,pdftitle={山区无人机运输与通信协同优化}}
 \graphicspath{{../figures/}{../template/}}
@@ -19,8 +20,10 @@
 \begin{document}
 \maketitle
 \input{abstract.tex}
+\setcounter{tocdepth}{2}
 \begingroup
-\setlength{\cftbeforesecskip}{1pt}
+\linespread{0.88}\selectfont
+\setlength{\cftbeforesecskip}{0pt}
 \setlength{\cftbeforesubsecskip}{0pt}
 \maketoc
 \thispagestyle{empty}
@@ -37,6 +40,7 @@
 \input{section7.tex}
 
 \input{section9.tex}
+\input{ai_use.tex}
 \input{reference.tex}
 \input{appendix.tex}
 \end{document}

@@ -1,0 +1,59 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device" version="24.7.17">
+  <diagram id="q1-dp-reuse" name="问题一｜相同剩余箱组的结果复用">
+    <mxGraphModel dx="1100" dy="950" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="950" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="问题一｜相同剩余箱组的结果复用" style="whiteSpace=wrap;html=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#263442;strokeColor=#506070;strokeWidth=1.3;text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=22;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="15" width="1040" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="示意批次均假定可行；合运与分运是否同时保留，取决于指标是否互不支配。" style="whiteSpace=wrap;html=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#263442;strokeColor=#506070;strokeWidth=1.3;text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="30" y="62" width="1040" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="start" value="初始任务：剩余 A、B、C、D、E" style="whiteSpace=wrap;html=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#263442;strokeColor=#506070;strokeWidth=1.3;rounded=1;arcSize=10;fillColor=#F2F6F8;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="305" y="130" width="490" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="a" value="路径甲：一批送走 [ABC]&#10;此前累计1架次" style="whiteSpace=wrap;html=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#263442;strokeColor=#506070;strokeWidth=1.3;rounded=1;arcSize=10;fillColor=#F2F6F8;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="65" y="255" width="430" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="b" value="路径乙：先送 [AB]，再送 [C]&#10;此前累计2架次" style="whiteSpace=wrap;html=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#263442;strokeColor=#506070;strokeWidth=1.3;rounded=1;arcSize=10;fillColor=#F2F6F8;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="605" y="255" width="430" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="shared" value="共同状态：剩余 D、E&#10;后续可选分法相同，只需计算一次" style="whiteSpace=wrap;html=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#263442;strokeColor=#506070;strokeWidth=1.3;rounded=1;arcSize=10;fillColor=#F2F6F8;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="300" y="420" width="500" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="one" value="候选后续一：[DE] 合运&#10;1架次，计算能耗与时间" style="whiteSpace=wrap;html=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#263442;strokeColor=#506070;strokeWidth=1.3;rounded=1;arcSize=10;fillColor=#F2F6F8;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="65" y="590" width="430" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="two" value="候选后续二：[D]＋[E] 分运&#10;2架次，计算能耗与时间" style="whiteSpace=wrap;html=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#263442;strokeColor=#506070;strokeWidth=1.3;rounded=1;arcSize=10;fillColor=#F2F6F8;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="605" y="590" width="430" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="cache" value="比较三项指标；若互不支配，则同时缓存两个结果" style="whiteSpace=wrap;html=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#263442;strokeColor=#506070;strokeWidth=1.3;text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="210" y="740" width="680" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="sum" value="复用缓存结果，分别加上甲、乙此前的累计代价&#10;同一剩余任务可以保留多个答案，完整方案的总代价仍可不同" style="whiteSpace=wrap;html=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#263442;strokeColor=#506070;strokeWidth=1.3;text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontColor=#245779;" vertex="1" parent="1">
+          <mxGeometry x="105" y="840" width="890" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="" style="whiteSpace=wrap;html=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#263442;strokeColor=#506070;strokeWidth=1.3;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="start" target="a">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="" style="whiteSpace=wrap;html=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#263442;strokeColor=#506070;strokeWidth=1.3;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="start" target="b">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="" style="whiteSpace=wrap;html=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#263442;strokeColor=#506070;strokeWidth=1.3;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="a" target="shared">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="" style="whiteSpace=wrap;html=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#263442;strokeColor=#506070;strokeWidth=1.3;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="b" target="shared">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="" style="whiteSpace=wrap;html=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#263442;strokeColor=#506070;strokeWidth=1.3;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="shared" target="one">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="" style="whiteSpace=wrap;html=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#263442;strokeColor=#506070;strokeWidth=1.3;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="shared" target="two">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

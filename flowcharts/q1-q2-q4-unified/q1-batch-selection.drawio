@@ -1,0 +1,58 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device" version="24.7.17">
+  <diagram id="q1-batch-selection" name="问题一｜从可行箱组到完整运输方案">
+    <mxGraphModel dx="1100" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="800" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="问题一｜从可行箱组到完整运输方案" style="text;whiteSpace=wrap;html=0;fontFamily=SimSun;fontSize=22;fontColor=#000000;strokeColor=none;strokeWidth=1.3;fillColor=none;align=center;verticalAlign=middle;fontStyle=1;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="30" y="15" width="1040" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="A—E为示意货箱；图中列出的候选批次均假定可行。" style="text;whiteSpace=wrap;html=0;fontFamily=SimSun;fontSize=14;fontColor=#000000;strokeColor=none;strokeWidth=1.3;fillColor=none;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="30" y="62" width="1040" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="boxes" value="同一区的完整货箱&#10;A   B   C   D   E" style="whiteSpace=wrap;html=0;fontFamily=SimSun;fontSize=16;fontColor=#000000;strokeColor=#595959;strokeWidth=1.3;rounded=1;arcSize=7;fillColor=#F5F5FF;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="45" y="145" width="290" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="check" value="组合货箱，并匹配机型&#10;检查质量、体积与返航电量" style="whiteSpace=wrap;html=0;fontFamily=SimSun;fontSize=16;fontColor=#000000;strokeColor=#595959;strokeWidth=1.3;rounded=1;arcSize=7;fillColor=#F5F5FF;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="460" y="145" width="560" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="reject" value="未通过检查的组合&#10;不进入候选集合" style="whiteSpace=wrap;html=0;fontFamily=SimSun;fontSize=16;fontColor=#000000;strokeColor=#595959;strokeWidth=1.3;rounded=1;arcSize=7;fillColor=#FFF5EB;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="45" y="330" width="290" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="candidate" value="可行候选：一批箱子＋一种机型&#10;如 [ABC]、[AB]、[C]、[DE]、[D]、[E]" style="whiteSpace=wrap;html=0;fontFamily=SimSun;fontSize=16;fontColor=#000000;strokeColor=#595959;strokeWidth=1.3;rounded=1;arcSize=7;fillColor=#F5F5FF;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="460" y="330" width="560" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="difference" value="一个可行箱组&#10;≠&#10;一套完整方案" style="text;whiteSpace=wrap;html=0;fontFamily=SimSun;fontSize=16;fontColor=#000000;strokeColor=none;strokeWidth=1.3;fillColor=none;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="45" y="500" width="290" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="complete" value="完整分批：每箱恰好出现一次&#10;如 [ABC]＋[DE]；[AB]＋[C]＋[DE]&#10;累计架次、能耗、时间，保留非支配结果" style="whiteSpace=wrap;html=0;fontFamily=SimSun;fontSize=16;fontColor=#000000;strokeColor=#595959;strokeWidth=1.3;rounded=1;arcSize=7;fillColor=#F5F5FF;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="460" y="510" width="560" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="choose" value="合并各区结果后选择：架次优先方案／能耗优先方案" style="whiteSpace=wrap;html=0;fontFamily=SimSun;fontSize=16;fontColor=#000000;strokeColor=#595959;strokeWidth=1.3;rounded=1;arcSize=7;fillColor=#F5F5FF;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="120" y="705" width="900" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="" style="whiteSpace=wrap;html=0;fontFamily=SimSun;fontSize=15;fontColor=#000000;strokeColor=#595959;strokeWidth=1.3;edgeStyle=none;rounded=0;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;endSize=8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="boxes" target="check">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="通过" style="whiteSpace=wrap;html=0;fontFamily=SimSun;fontSize=15;fontColor=#000000;strokeColor=#595959;strokeWidth=1.3;edgeStyle=none;rounded=0;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;endSize=8;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="check" target="candidate">
+          <mxGeometry relative="1" as="geometry" y="-14" />
+        </mxCell>
+        <mxCell id="e3" value="未通过" style="whiteSpace=wrap;html=0;fontFamily=SimSun;fontSize=15;fontColor=#000000;strokeColor=#595959;strokeWidth=1.3;edgeStyle=none;rounded=0;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;endSize=8;exitX=0.12;exitY=1;entryX=0.5;entryY=0;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="check" target="reject">
+          <mxGeometry relative="1" as="geometry" y="-14">
+            <Array as="points">
+              <mxPoint x="527" y="280" />
+              <mxPoint x="190" y="280" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" value="" style="whiteSpace=wrap;html=0;fontFamily=SimSun;fontSize=15;fontColor=#000000;strokeColor=#595959;strokeWidth=1.3;edgeStyle=none;rounded=0;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;endSize=8;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="candidate" target="complete">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="" style="whiteSpace=wrap;html=0;fontFamily=SimSun;fontSize=15;fontColor=#000000;strokeColor=#595959;strokeWidth=1.3;edgeStyle=none;rounded=0;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;endSize=8;exitX=0.5;exitY=1;entryX=0.6888888888888889;entryY=0;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="complete" target="choose">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

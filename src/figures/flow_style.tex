@@ -1,0 +1,10 @@
+% Shared style for the seven Q1/Q2/Q4 flow and mechanism diagrams.
+\tikzset{
+  paperflow/.style={>=Latex,font=\small\linespread{1}\selectfont},
+  flowbox/.style={draw=black!65,line width=.65pt,rounded corners=2pt,
+    fill=blue!4,text=black,align=center,inner sep=5pt},
+  flowdecision/.style={draw=black!65,line width=.65pt,diamond,aspect=4,
+    fill=orange!8,text=black,align=center,inner sep=2pt},
+  flowdrop/.style={flowbox,dashed,fill=black!4,text=black!65},
+  flowarrow/.style={-{Latex[length=2mm]},draw=black!65,line width=.65pt}
+}

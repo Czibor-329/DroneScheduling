@@ -50,7 +50,7 @@
         <mxCell id="q2_method_head" value="采用方法" style="whiteSpace=wrap;html=1;strokeColor=none;fillColor=none;fontFamily=Microsoft YaHei;fontColor=#475569;fontStyle=1;fontSize=19;align=left;verticalAlign=middle;" vertex="1" parent="1">
           <mxGeometry x="498" y="382" width="315" height="28" as="geometry" />
         </mxCell>
-        <mxCell id="q2_method_body" value="路线邻域搜索&lt;br&gt;束搜索排程与资源复算" style="whiteSpace=wrap;html=1;strokeColor=none;fillColor=none;fontFamily=Microsoft YaHei;fontColor=#172B4D;fontSize=24;align=left;verticalAlign=middle;" vertex="1" parent="1">
+        <mxCell id="q2_method_body" value="候选路线与混合整数优化&lt;br&gt;机体、电池双任务链" style="whiteSpace=wrap;html=1;strokeColor=none;fillColor=none;fontFamily=Microsoft YaHei;fontColor=#172B4D;fontSize=24;align=left;verticalAlign=middle;" vertex="1" parent="1">
           <mxGeometry x="498" y="413" width="315" height="72" as="geometry" />
         </mxCell>
         <mxCell id="q2_output_head" value="输出与核验" style="whiteSpace=wrap;html=1;strokeColor=none;fillColor=none;fontFamily=Microsoft YaHei;fontColor=#475569;fontStyle=1;fontSize=19;align=left;verticalAlign=middle;" vertex="1" parent="1">
@@ -116,7 +116,7 @@
         <mxCell id="edge3" value="安全载荷与组批基础" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;endArrow=block;endFill=1;strokeColor=#475569;strokeWidth=2;fontFamily=Microsoft YaHei;fontSize=18;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="q1" target="q2">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="edge4" value="货箱组合、机型与访问顺序；重排时刻" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;endArrow=block;endFill=1;strokeColor=#475569;strokeWidth=2;fontFamily=Microsoft YaHei;fontSize=18;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="q2" target="q3">
+        <mxCell id="edge4" value="后续沿用归档运输基准，联合重排时刻" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;endArrow=block;endFill=1;strokeColor=#475569;strokeWidth=2;fontFamily=Microsoft YaHei;fontSize=18;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="q2" target="q3">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="edge5" value="固定运输与通信任务" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;endArrow=block;endFill=1;strokeColor=#475569;strokeWidth=2;fontFamily=Microsoft YaHei;fontSize=18;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="q3" target="q4">

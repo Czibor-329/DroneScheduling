@@ -1,0 +1,115 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device" version="24.7.17">
+  <diagram id="q2-joint-search" name="问题二｜路线与排程联合搜索">
+    <mxGraphModel dx="1200" dy="1350" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="1350" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="问题二｜路线与排程联合搜索" style="text;whiteSpace=wrap;html=0;fontFamily=SimSun;fontSize=22;fontColor=#000000;strokeColor=none;strokeWidth=1.3;fillColor=none;align=center;verticalAlign=middle;fontStyle=1;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="30" y="15" width="1140" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="start" value="设定时限政策与目标&#10;读入可行方案" style="whiteSpace=wrap;html=0;fontFamily=SimSun;fontSize=16;fontColor=#000000;strokeColor=#595959;strokeWidth=1.3;rounded=1;arcSize=7;fillColor=#F5F5FF;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="370" y="105" width="460" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="move" value="调整当前方案&#10;改箱组、机型或访问顺序" style="whiteSpace=wrap;html=0;fontFamily=SimSun;fontSize=16;fontColor=#000000;strokeColor=#595959;strokeWidth=1.3;rounded=1;arcSize=7;fillColor=#F5F5FF;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="370" y="240" width="460" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="physical" value="路线物理检查通过？" style="rhombus;whiteSpace=wrap;html=0;fontFamily=SimSun;fontSize=16;fontColor=#000000;strokeColor=#595959;strokeWidth=1.3;fillColor=#FFF5EB;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="390" y="365" width="420" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="schedule" value="按机型安排任务&#10;跟踪机体、电池与交付时刻" style="whiteSpace=wrap;html=0;fontFamily=SimSun;fontSize=16;fontColor=#000000;strokeColor=#595959;strokeWidth=1.3;rounded=1;arcSize=7;fillColor=#F5F5FF;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="370" y="510" width="460" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="check" value="完整排程满足硬约束？" style="rhombus;whiteSpace=wrap;html=0;fontFamily=SimSun;fontSize=16;fontColor=#000000;strokeColor=#595959;strokeWidth=1.3;fillColor=#FFF5EB;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="375" y="650" width="450" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="accept" value="更新搜索起点&#10;较优接受，较差概率接受&#10;否则沿用原方案" style="whiteSpace=wrap;html=0;fontFamily=SimSun;fontSize=16;fontColor=#000000;strokeColor=#595959;strokeWidth=1.3;rounded=1;arcSize=7;fillColor=#F5F5FF;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="155" y="855" width="410" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="archive" value="独立维护候选集&#10;保存非支配方案&#10;删除被新方案支配的旧方案" style="whiteSpace=wrap;html=0;fontFamily=SimSun;fontSize=16;fontColor=#000000;strokeColor=#595959;strokeWidth=1.3;rounded=1;arcSize=7;fillColor=#F5F5FF;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="650" y="855" width="410" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="budget" value="达到搜索轮数预算？" style="rhombus;whiteSpace=wrap;html=0;fontFamily=SimSun;fontSize=16;fontColor=#000000;strokeColor=#595959;strokeWidth=1.3;fillColor=#FFF5EB;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="390" y="1050" width="420" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="select" value="汇总完整存档&#10;按规则选取 R1—R8" style="whiteSpace=wrap;html=0;fontFamily=SimSun;fontSize=16;fontColor=#000000;strokeColor=#595959;strokeWidth=1.3;rounded=1;arcSize=7;fillColor=#F5F5FF;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="370" y="1210" width="460" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="" style="whiteSpace=wrap;html=0;fontFamily=SimSun;fontSize=15;fontColor=#000000;strokeColor=#595959;strokeWidth=1.3;edgeStyle=none;rounded=0;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;endSize=8;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="start" target="move">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="" style="whiteSpace=wrap;html=0;fontFamily=SimSun;fontSize=15;fontColor=#000000;strokeColor=#595959;strokeWidth=1.3;edgeStyle=none;rounded=0;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;endSize=8;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="move" target="physical">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="" style="whiteSpace=wrap;html=0;fontFamily=SimSun;fontSize=15;fontColor=#000000;strokeColor=#595959;strokeWidth=1.3;edgeStyle=none;rounded=0;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;endSize=8;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="schedule" target="check">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="是" style="whiteSpace=wrap;html=0;fontFamily=SimSun;fontSize=15;fontColor=#000000;strokeColor=#595959;strokeWidth=1.3;edgeStyle=none;rounded=0;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;endSize=8;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="physical" target="schedule">
+          <mxGeometry relative="1" as="geometry" y="-14" />
+        </mxCell>
+        <mxCell id="e5" value="是" style="whiteSpace=wrap;html=0;fontFamily=SimSun;fontSize=15;fontColor=#000000;strokeColor=#595959;strokeWidth=1.3;edgeStyle=none;rounded=0;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;endSize=8;exitX=0.35;exitY=1;entryX=0.5;entryY=0;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="check" target="accept">
+          <mxGeometry relative="1" as="geometry" y="-14">
+            <Array as="points">
+              <mxPoint x="532.5" y="800" />
+              <mxPoint x="360" y="800" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" value="独立判断" style="whiteSpace=wrap;html=0;fontFamily=SimSun;fontSize=15;fontColor=#000000;strokeColor=#595959;strokeWidth=1.3;edgeStyle=none;rounded=0;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;endSize=8;exitX=0.65;exitY=1;entryX=0.5;entryY=0;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="check" target="archive">
+          <mxGeometry relative="1" as="geometry" y="-14">
+            <Array as="points">
+              <mxPoint x="667.5" y="800" />
+              <mxPoint x="855" y="800" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" value="" style="whiteSpace=wrap;html=0;fontFamily=SimSun;fontSize=15;fontColor=#000000;strokeColor=#595959;strokeWidth=1.3;edgeStyle=none;rounded=0;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;endSize=8;exitX=0.5;exitY=1;entryX=0.25;entryY=0;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="accept" target="budget">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="360" y="1005" />
+              <mxPoint x="495" y="1005" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" value="" style="whiteSpace=wrap;html=0;fontFamily=SimSun;fontSize=15;fontColor=#000000;strokeColor=#595959;strokeWidth=1.3;edgeStyle=none;rounded=0;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;endSize=8;exitX=0.5;exitY=1;entryX=0.75;entryY=0;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="archive" target="budget">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="855" y="1005" />
+              <mxPoint x="705" y="1005" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" value="是" style="whiteSpace=wrap;html=0;fontFamily=SimSun;fontSize=15;fontColor=#000000;strokeColor=#595959;strokeWidth=1.3;edgeStyle=none;rounded=0;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;endSize=8;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="budget" target="select">
+          <mxGeometry relative="1" as="geometry" y="-14" />
+        </mxCell>
+        <mxCell id="e10" value="否：继续搜索" style="whiteSpace=wrap;html=0;fontFamily=SimSun;fontSize=15;fontColor=#000000;strokeColor=#595959;strokeWidth=1.3;edgeStyle=none;rounded=0;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;dashed=1;exitX=0;exitY=0.5;entryX=0;entryY=0.5;endSize=8;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="budget" target="move">
+          <mxGeometry relative="1" as="geometry" y="-14">
+            <Array as="points">
+              <mxPoint x="70" y="1100" />
+              <mxPoint x="70" y="280" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" value="否" style="whiteSpace=wrap;html=0;fontFamily=SimSun;fontSize=15;fontColor=#000000;strokeColor=#595959;strokeWidth=1.3;edgeStyle=none;rounded=0;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=1;entryY=0.65;endSize=8;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="physical" target="budget">
+          <mxGeometry relative="1" as="geometry" y="-14">
+            <Array as="points">
+              <mxPoint x="1160" y="412.5" />
+              <mxPoint x="1160" y="1115" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" value="否" style="whiteSpace=wrap;html=0;fontFamily=SimSun;fontSize=15;fontColor=#000000;strokeColor=#595959;strokeWidth=1.3;edgeStyle=none;rounded=0;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=1;entryY=0.35;endSize=8;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="check" target="budget">
+          <mxGeometry relative="1" as="geometry" y="-14">
+            <Array as="points">
+              <mxPoint x="1100" y="705" />
+              <mxPoint x="1100" y="1085" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="failure-note" value="丢弃候选&#10;保留原起点" style="text;html=0;whiteSpace=wrap;fontFamily=SimSun;fontSize=15;fontColor=#000000;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="880" y="745" width="190" height="65" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
