@@ -1,0 +1,55 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device" version="24.7.17">
+  <diagram id="q4-flow" name="问题四｜均衡分组求解流程">
+    <mxGraphModel dx="1100" dy="980" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="980" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="问题四｜均衡分组求解流程" style="whiteSpace=wrap;html=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#263442;strokeColor=#506070;strokeWidth=1.3;text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=22;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="15" width="1040" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="a" value="读取R4/R2归档：冻结时刻、设备链与通信保障关系" style="whiteSpace=wrap;html=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#263442;strokeColor=#506070;strokeWidth=1.3;rounded=1;arcSize=10;fillColor=#F2F6F8;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="105" y="130" width="830" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="b" value="合并同架次服务区：得到10/11个不可拆分单元" style="whiteSpace=wrap;html=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#263442;strokeColor=#506070;strokeWidth=1.3;rounded=1;arcSize=10;fillColor=#F2F6F8;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="105" y="265" width="830" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="c" value="分别设定两组、三组：建立归属、资源复制与CV约束" style="whiteSpace=wrap;html=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#263442;strokeColor=#506070;strokeWidth=1.3;rounded=1;arcSize=10;fillColor=#F2F6F8;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="105" y="400" width="830" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="d" value="CP-SAT逐级优化：缺口D、配置N、CV、工作量极差" style="whiteSpace=wrap;html=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#263442;strokeColor=#506070;strokeWidth=1.3;rounded=1;arcSize=10;fillColor=#F2F6F8;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="105" y="535" width="830" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="e" value="按原浮点时长复核CV：不合格候选剔除后继续搜索" style="whiteSpace=wrap;html=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#263442;strokeColor=#506070;strokeWidth=1.3;rounded=1;arcSize=10;fillColor=#F2F6F8;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="105" y="670" width="830" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="f" value="完成最优性检查：导出分区、分型配置、缺口与能耗" style="whiteSpace=wrap;html=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#263442;strokeColor=#506070;strokeWidth=1.3;rounded=1;arcSize=10;fillColor=#F2F6F8;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="105" y="805" width="830" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="" style="whiteSpace=wrap;html=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#263442;strokeColor=#506070;strokeWidth=1.3;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="a" target="b">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="" style="whiteSpace=wrap;html=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#263442;strokeColor=#506070;strokeWidth=1.3;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="b" target="c">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="" style="whiteSpace=wrap;html=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#263442;strokeColor=#506070;strokeWidth=1.3;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c" target="d">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="" style="whiteSpace=wrap;html=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#263442;strokeColor=#506070;strokeWidth=1.3;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="d" target="e">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="" style="whiteSpace=wrap;html=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#263442;strokeColor=#506070;strokeWidth=1.3;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="e" target="f">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="不合格：继续搜索" style="whiteSpace=wrap;html=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#263442;strokeColor=#506070;strokeWidth=1.3;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="e" target="d">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1015" y="707" />
+              <mxPoint x="1015" y="572" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
