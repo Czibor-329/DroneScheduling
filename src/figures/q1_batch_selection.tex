@@ -1,12 +1,12 @@
 \begin{tikzpicture}[paperflow,
   box/.style={flowbox,text width=7.1cm,minimum height=1cm}]
-\node[box,text width=3.6cm] (boxes) at (0,0) {同一区的完整货箱\\A\quad B\quad C\quad D\quad E};
+\node[box,text width=3.6cm] (boxes) at (0,0) {同一区的完整货箱\\$b_1\quad b_2\quad b_3\quad b_4\quad b_5$};
 \node[box] (check) at (7,0) {组合货箱，并匹配机型\\检查质量、体积与返航电量};
 \node[box,text width=3.6cm,fill=orange!8] (reject) at (0,-2.05) {未通过检查的组合\\不进入候选集合};
-\node[box] (candidate) at (7,-2.05) {可行候选：一批箱子＋一种机型\\如 [ABC]、[AB]、[C]、[DE]、[D]、[E]};
+\node[box] (candidate) at (7,-2.05) {可行候选：一批箱子＋一种机型\\$[b_1,b_2,b_3]$、$[b_1,b_2]$、$[b_3]$\\$[b_4,b_5]$、$[b_4]$、$[b_5]$};
 \node[align=center,text width=3.6cm] at (0,-4.35) {一个可行箱组\\$\ne$\\一套完整方案};
-\node[box,minimum height=1.5cm] (complete) at (7,-4.35) {完整分批：每箱恰好出现一次\\如 [ABC]＋[DE]；[AB]＋[C]＋[DE]\\累计架次、能耗、时间，保留非支配结果};
-\node[box,text width=11.8cm] (choose) at (4,-6.65) {合并各区结果后选择：架次优先方案／能耗优先方案};
+\node[box,minimum height=1.5cm] (complete) at (7,-4.35) {完整分批：每箱恰好出现一次\\$[b_1,b_2,b_3]+[b_4,b_5]$\\或 $[b_1,b_2]+[b_3]+[b_4,b_5]$\\累计架次、能耗、时间，保留非支配结果};
+\node[box,text width=11.8cm] (choose) at (4,-6.65) {合并各区结果，比较架次、能耗、时间三类目标方案};
 \draw[flowarrow] (boxes)--(check);
 \draw[flowarrow] (check)--(candidate);
 \draw[flowarrow] (check.south west)--(reject.north);

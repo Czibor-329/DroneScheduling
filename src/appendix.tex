@@ -16,37 +16,6 @@
 \begin{table}[H]\centering\small\caption{问题三R4逐服务区的最后交付时刻与硬时限核对}\label{tab:delivery}\input{tables/table_delivery.tex}\end{table}
 
 \clearpage
-\section{问题一的递推与边界计算}\label{app:q1-details}
-\subsection*{分批动态规划}
-记$\mathcal P_i$为服务区$i$通过质量、体积和往返电量检查的候选架次集合，$S_p$为架次$p$的箱组，$E_p$、$T_p$分别为其能耗（kWh）和总作业时长（s）。令$U$为尚未配送的箱号集合，$\mathcal L_i(U)$保存送完这些箱子时的非支配指标向量，各分量依次为架次数、能耗和累计时间，则
-\begin{equation}\label{eq:dp}
-\mathcal L_i(U)=\operatorname{ND}\!\bigcup_{\substack{p\in\mathcal P_i\\S_p\subseteq U}}
-\{\boldsymbol\ell+(1,E_p,T_p):\boldsymbol\ell\in\mathcal L_i(U\setminus S_p)\},
-\qquad\mathcal L_i(\varnothing)=\{(0,0,0)\}.
-\end{equation}
-$\operatorname{ND}$表示删除被支配向量：若另一向量三项均不大且至少一项更小，则当前向量无需保留。各项指标可加，且剩余任务相同时后续可选箱组相同，因此这一筛选不会删除最终所需的非支配指标。实现时只枚举包含$U$中最小箱号的候选箱组，并缓存相同$U$的结果；各服务区独立求解后合并并再次筛选。
-
-\subsection*{安全余量与能耗扰动边界}
-维持18架次时，各服务区必须恰好达到正文给出的逐区下界。逐区比较可行分批后，S004是限制最紧的服务区；其6箱只能采用C型一次合运。因此，共同返航余量的上限为
-\begin{equation}\label{eq:q1-r18}
-\rho_{18}^{\max}=1-\frac{6.152871596}{8}=23.089105\%.
-\end{equation}
-分子为该架次能耗，分母为C型一组电池的可用能量，单位均为kWh。该余量下18架次仍可实现；超过后S004必须拆批。
-
-不限制架次数时，令$G_j$为满足箱$j$质量与体积要求的机型集合，$m_j$为其质量（kg），$i(j)$为目的地。每箱选择返航电量最多的机型，再取所有箱中的最小值，得到全部货箱仍可送达的最大共同余量：
-\begin{equation}\label{eq:q1-rall}
-\rho_{\rm all}^{\max}=\min_j\max_{g\in G_j}
-\left[1-\frac{F_{g,i(j)}(m_j)}{E_g^{\rm use}}\right]=35.268254\%.
-\end{equation}
-这里$F_{gi}(q)$为载货去程与空载返程的能耗之和，$E_g^{\rm use}$为机型$g$的电池可用能量。由于能耗随载荷单调增加，单箱最佳运输仍不满足余量时，合运也不可行；反之，每箱单独可送达即可构造完整方案。
-
-保持原箱组和机型不变，将各航段能耗统一放大$\kappa$倍。在20\%返航余量下，每架次的能耗不能超过其电池可用能量的80\%，故固定方案允许的最大倍数为
-\begin{equation}\label{eq:q1-kappa}
-\kappa_{\max}=\min_p\frac{0.8E_{g(p)}^{\rm use}}{E_p}=1.04016473.
-\end{equation}
-其中$g(p)$为架次$p$采用的机型。P1、P2均由S004架次决定这一边界；它表示原方案的适用范围，不能解释为重新组批后全任务的可行性上限。
-
-\clearpage
 \section{问题二的混合整数实验与执行记录}\label{app:q2-search}
 \subsection*{模型边界与阶段目标}
 路线模式生成规模114343，最多访问5个服务区，并未枚举所有原问题路线。模型内80箱精确覆盖且每架次非空，故最多80架次；固定资源先后关系后，压紧排程的返航不超过先后图最长路，可用$80\max_p(T_p+q_p)$构造保守时间范围。能耗、架次优先政策还依据初始可行值收紧范围，只有R4使用7200 s完工偏好。
