@@ -1,0 +1,335 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="518.740157pt" height="235.275591pt" viewBox="0 0 518.740157 235.275591" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-09-26T15:25:34.304531</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 235.275591 
+L 518.740157 235.275591 
+L 518.740157 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 116.210764 41.602606 
+L 402.529394 41.602606 
+Q 408.443031 41.602606 408.443031 38.976931 
+L 408.443031 16.877494 
+Q 408.443031 14.251819 402.529394 14.251819 
+L 116.210764 14.251819 
+Q 110.297126 14.251819 110.297126 16.877494 
+L 110.297126 38.976931 
+Q 110.297126 41.602606 116.210764 41.602606 
+z
+" clip-path="url(#p709a0bb6f7)" style="fill: #eef2f5; stroke: #44749d; stroke-width: 0.85; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 27.506197 97.398213 
+L 234.976323 97.398213 
+Q 240.889961 97.398213 240.889961 94.772537 
+L 240.889961 66.108912 
+Q 240.889961 63.483236 234.976323 63.483236 
+L 27.506197 63.483236 
+Q 21.592559 63.483236 21.592559 66.108912 
+L 21.592559 94.772537 
+Q 21.592559 97.398213 27.506197 97.398213 
+z
+" clip-path="url(#p709a0bb6f7)" style="fill: #eef2f5; stroke: #44749d; stroke-width: 0.85; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 283.763835 97.398213 
+L 491.233961 97.398213 
+Q 497.147598 97.398213 497.147598 94.772537 
+L 497.147598 66.108912 
+Q 497.147598 63.483236 491.233961 63.483236 
+L 283.763835 63.483236 
+Q 277.850197 63.483236 277.850197 66.108912 
+L 277.850197 94.772537 
+Q 277.850197 97.398213 283.763835 97.398213 
+z
+" clip-path="url(#p709a0bb6f7)" style="fill: #eef2f5; stroke: #44749d; stroke-width: 0.85; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 198.30929 43.79294 
+Q 165.735203 53.090587 134.074947 62.127399 
+" clip-path="url(#p709a0bb6f7)" style="fill: none; stroke: #737b83; stroke-width: 0.85; stroke-linecap: round"/>
+    <path d="M 138.030737 62.870183 
+L 134.074947 62.127399 
+L 137.042648 59.408437 
+z
+" clip-path="url(#p709a0bb6f7)" style="fill: #737b83; stroke: #737b83; stroke-width: 0.85; stroke-linecap: round"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 320.430867 43.79294 
+Q 353.004955 53.090587 384.66521 62.127399 
+" clip-path="url(#p709a0bb6f7)" style="fill: none; stroke: #737b83; stroke-width: 0.85; stroke-linecap: round"/>
+    <path d="M 381.697509 59.408437 
+L 384.66521 62.127399 
+L 380.70942 62.870183 
+z
+" clip-path="url(#p709a0bb6f7)" style="fill: #737b83; stroke: #737b83; stroke-width: 0.85; stroke-linecap: round"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 86.642575 157.569945 
+L 432.097583 157.569945 
+Q 438.01122 157.569945 438.01122 154.944269 
+L 438.01122 124.092581 
+Q 438.01122 121.466906 432.097583 121.466906 
+L 86.642575 121.466906 
+Q 80.728937 121.466906 80.728937 124.092581 
+L 80.728937 154.944269 
+Q 80.728937 157.569945 86.642575 157.569945 
+z
+" clip-path="url(#p709a0bb6f7)" style="fill: #eef2f5; stroke: #468b8a; stroke-width: 0.85; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 133.158753 98.512811 
+Q 168.199998 108.8851 202.329996 118.987658 
+" clip-path="url(#p709a0bb6f7)" style="fill: none; stroke: #737b83; stroke-width: 0.85; stroke-linecap: round"/>
+    <path d="M 199.388939 116.239898 
+L 202.329996 118.987658 
+L 198.367154 119.691848 
+z
+" clip-path="url(#p709a0bb6f7)" style="fill: #737b83; stroke: #737b83; stroke-width: 0.85; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 385.581405 98.512811 
+Q 350.54016 108.8851 316.410161 118.987658 
+" clip-path="url(#p709a0bb6f7)" style="fill: none; stroke: #737b83; stroke-width: 0.85; stroke-linecap: round"/>
+    <path d="M 320.373003 119.691848 
+L 316.410161 118.987658 
+L 319.351218 116.239898 
+z
+" clip-path="url(#p709a0bb6f7)" style="fill: #737b83; stroke: #737b83; stroke-width: 0.85; stroke-linecap: round"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 29.970213 215.553614 
+L 232.512307 215.553614 
+Q 238.425945 215.553614 238.425945 212.927939 
+L 238.425945 188.640439 
+Q 238.425945 186.014764 232.512307 186.014764 
+L 29.970213 186.014764 
+Q 24.056575 186.014764 24.056575 188.640439 
+L 24.056575 212.927939 
+Q 24.056575 215.553614 29.970213 215.553614 
+z
+" clip-path="url(#p709a0bb6f7)" style="fill: #eef2f5; stroke: #44749d; stroke-width: 0.85; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 286.22785 215.553614 
+L 488.769945 215.553614 
+Q 494.683583 215.553614 494.683583 212.927939 
+L 494.683583 188.640439 
+Q 494.683583 186.014764 488.769945 186.014764 
+L 286.22785 186.014764 
+Q 280.314213 186.014764 280.314213 188.640439 
+L 280.314213 212.927939 
+Q 280.314213 215.553614 286.22785 215.553614 
+z
+" clip-path="url(#p709a0bb6f7)" style="fill: #eef2f5; stroke: #44749d; stroke-width: 0.85; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 203.262287 159.829456 
+Q 168.203467 171.244697 134.048283 182.365711 
+" clip-path="url(#p709a0bb6f7)" style="fill: none; stroke: #737b83; stroke-width: 0.85; stroke-linecap: round"/>
+    <path d="M 138.028686 182.962694 
+L 134.048283 182.365711 
+L 136.914111 179.539578 
+z
+" clip-path="url(#p709a0bb6f7)" style="fill: #737b83; stroke: #737b83; stroke-width: 0.85; stroke-linecap: round"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 315.477871 159.829456 
+Q 350.53669 171.244697 384.691875 182.365711 
+" clip-path="url(#p709a0bb6f7)" style="fill: none; stroke: #737b83; stroke-width: 0.85; stroke-linecap: round"/>
+    <path d="M 381.826047 179.539578 
+L 384.691875 182.365711 
+L 380.711471 182.962694 
+z
+" clip-path="url(#p709a0bb6f7)" style="fill: #737b83; stroke: #737b83; stroke-width: 0.85; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <!-- 初始剩余集合 $S=\{b_1,b_2,b_3,b_4,b_5\}$ -->
+    <g style="fill: #263444" transform="translate(196.330079 30.567213)">
+     <text>
+      <tspan x="0" y="-0.296875" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">初</tspan>
+      <tspan x="8" y="-0.296875" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">始</tspan>
+      <tspan x="16" y="-0.296875" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">剩</tspan>
+      <tspan x="24" y="-0.296875" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">余</tspan>
+      <tspan x="32" y="-0.296875" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">集</tspan>
+      <tspan x="40" y="-0.296875" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">合</tspan>
+      <tspan x="48" y="-0.296875" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444"> </tspan>
+      <tspan x="50.367188" y="-0.296875" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">S</tspan>
+      <tspan x="56.483594" y="-0.296875" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">=</tspan>
+      <tspan x="63.916406" y="-0.296875" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">{</tspan>
+      <tspan x="66.588281" y="-0.296875" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">b</tspan>
+      <tspan x="75.198047" y="-0.296875" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">,</tspan>
+      <tspan x="78.623047" y="-0.296875" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">b</tspan>
+      <tspan x="87.232812" y="-0.296875" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">,</tspan>
+      <tspan x="90.657812" y="-0.296875" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">b</tspan>
+      <tspan x="99.267578" y="-0.296875" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">,</tspan>
+      <tspan x="102.692578" y="-0.296875" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">b</tspan>
+      <tspan x="111.302344" y="-0.296875" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">,</tspan>
+      <tspan x="114.727344" y="-0.296875" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">b</tspan>
+      <tspan x="123.337109" y="-0.296875" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">}</tspan>
+      <tspan x="71.697656" y="1.001563" style="font-size: 5.6px; font-family: 'Microsoft YaHei'; fill: #263444">1</tspan>
+      <tspan x="83.732422" y="1.001563" style="font-size: 5.6px; font-family: 'Microsoft YaHei'; fill: #263444">2</tspan>
+      <tspan x="95.767187" y="1.001563" style="font-size: 5.6px; font-family: 'Microsoft YaHei'; fill: #263444">3</tspan>
+      <tspan x="107.801953" y="1.001563" style="font-size: 5.6px; font-family: 'Microsoft YaHei'; fill: #263444">4</tspan>
+      <tspan x="119.836719" y="1.001563" style="font-size: 5.6px; font-family: 'Microsoft YaHei'; fill: #263444">5</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_2">
+    <!-- 前缀 A：送走 $\{b_1,b_2,b_3\}$ -->
+    <g style="fill: #263444" transform="translate(87.04126 76.261974)">
+     <text>
+      <tspan x="0" y="-0.296875" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">前</tspan>
+      <tspan x="8" y="-0.296875" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">缀</tspan>
+      <tspan x="16" y="-0.296875" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444"> </tspan>
+      <tspan x="18.367188" y="-0.296875" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">A</tspan>
+      <tspan x="23.996094" y="-0.296875" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">：</tspan>
+      <tspan x="31.996094" y="-0.296875" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">送</tspan>
+      <tspan x="39.996094" y="-0.296875" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">走</tspan>
+      <tspan x="47.996094" y="-0.296875" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444"> </tspan>
+      <tspan x="50.363281" y="-0.296875" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">{</tspan>
+      <tspan x="53.035156" y="-0.296875" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">b</tspan>
+      <tspan x="61.644922" y="-0.296875" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">,</tspan>
+      <tspan x="65.069922" y="-0.296875" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">b</tspan>
+      <tspan x="73.679688" y="-0.296875" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">,</tspan>
+      <tspan x="77.104687" y="-0.296875" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">b</tspan>
+      <tspan x="85.714453" y="-0.296875" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">}</tspan>
+      <tspan x="58.144531" y="1.001563" style="font-size: 5.6px; font-family: 'Microsoft YaHei'; fill: #263444">1</tspan>
+      <tspan x="70.179297" y="1.001563" style="font-size: 5.6px; font-family: 'Microsoft YaHei'; fill: #263444">2</tspan>
+      <tspan x="82.214062" y="1.001563" style="font-size: 5.6px; font-family: 'Microsoft YaHei'; fill: #263444">3</tspan>
+     </text>
+    </g>
+    <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; fill: #263444" transform="translate(108.895635 90.060099)">已执行1架次</text>
+   </g>
+   <g id="text_3">
+    <!-- 前缀 B：先送 $\{b_1,b_2\}$，再送 $\{b_3\}$ -->
+    <g style="fill: #263444" transform="translate(332.360898 76.470912)">
+     <text>
+      <tspan x="0" y="-0.640625" style="font-size: 7.6px; font-family: 'Microsoft YaHei'; fill: #263444">前</tspan>
+      <tspan x="7.59375" y="-0.640625" style="font-size: 7.6px; font-family: 'Microsoft YaHei'; fill: #263444">缀</tspan>
+      <tspan x="15.1875" y="-0.640625" style="font-size: 7.6px; font-family: 'Microsoft YaHei'; fill: #263444"> </tspan>
+      <tspan x="17.434479" y="-0.640625" style="font-size: 7.6px; font-family: 'Microsoft YaHei'; fill: #263444">B</tspan>
+      <tspan x="22.199112" y="-0.640625" style="font-size: 7.6px; font-family: 'Microsoft YaHei'; fill: #263444">：</tspan>
+      <tspan x="29.792862" y="-0.640625" style="font-size: 7.6px; font-family: 'Microsoft YaHei'; fill: #263444">先</tspan>
+      <tspan x="37.386612" y="-0.640625" style="font-size: 7.6px; font-family: 'Microsoft YaHei'; fill: #263444">送</tspan>
+      <tspan x="44.980362" y="-0.640625" style="font-size: 7.6px; font-family: 'Microsoft YaHei'; fill: #263444"> </tspan>
+      <tspan x="47.227341" y="-0.640625" style="font-size: 7.6px; font-family: 'Microsoft YaHei'; fill: #263444">{</tspan>
+      <tspan x="49.763535" y="-0.640625" style="font-size: 7.6px; font-family: 'Microsoft YaHei'; fill: #263444">b</tspan>
+      <tspan x="57.935356" y="-0.640625" style="font-size: 7.6px; font-family: 'Microsoft YaHei'; fill: #263444">,</tspan>
+      <tspan x="61.18643" y="-0.640625" style="font-size: 7.6px; font-family: 'Microsoft YaHei'; fill: #263444">b</tspan>
+      <tspan x="69.358252" y="-0.640625" style="font-size: 7.6px; font-family: 'Microsoft YaHei'; fill: #263444">}</tspan>
+      <tspan x="71.894446" y="-0.640625" style="font-size: 7.6px; font-family: 'Microsoft YaHei'; fill: #263444">，</tspan>
+      <tspan x="79.488196" y="-0.640625" style="font-size: 7.6px; font-family: 'Microsoft YaHei'; fill: #263444">再</tspan>
+      <tspan x="87.081946" y="-0.640625" style="font-size: 7.6px; font-family: 'Microsoft YaHei'; fill: #263444">送</tspan>
+      <tspan x="94.675696" y="-0.640625" style="font-size: 7.6px; font-family: 'Microsoft YaHei'; fill: #263444"> </tspan>
+      <tspan x="96.922675" y="-0.640625" style="font-size: 7.6px; font-family: 'Microsoft YaHei'; fill: #263444">{</tspan>
+      <tspan x="99.458868" y="-0.640625" style="font-size: 7.6px; font-family: 'Microsoft YaHei'; fill: #263444">b</tspan>
+      <tspan x="107.63069" y="-0.640625" style="font-size: 7.6px; font-family: 'Microsoft YaHei'; fill: #263444">}</tspan>
+      <tspan x="54.613449" y="0.5875" style="font-size: 5.32px; font-family: 'Microsoft YaHei'; fill: #263444">1</tspan>
+      <tspan x="66.036345" y="0.5875" style="font-size: 5.32px; font-family: 'Microsoft YaHei'; fill: #263444">2</tspan>
+      <tspan x="104.308783" y="0.5875" style="font-size: 5.32px; font-family: 'Microsoft YaHei'; fill: #263444">3</tspan>
+     </text>
+    </g>
+    <text style="font-size: 7.6px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; fill: #263444" transform="translate(366.270554 89.579131)">已执行2架次</text>
+   </g>
+   <g id="text_4">
+    <!-- 共同状态 $S^{\prime}=\{b_4,b_5\}$ -->
+    <g style="fill: #263444" transform="translate(221.290079 135.619675)">
+     <text>
+      <tspan x="0" y="-0.726563" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">共</tspan>
+      <tspan x="8" y="-0.726563" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">同</tspan>
+      <tspan x="16" y="-0.726563" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">状</tspan>
+      <tspan x="24" y="-0.726563" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">态</tspan>
+      <tspan x="32" y="-0.726563" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444"> </tspan>
+      <tspan x="34.367188" y="-0.726563" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">S</tspan>
+      <tspan x="42.739479" y="-0.726563" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">=</tspan>
+      <tspan x="50.172292" y="-0.726563" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">{</tspan>
+      <tspan x="52.844167" y="-0.726563" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">b</tspan>
+      <tspan x="61.453932" y="-0.726563" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">,</tspan>
+      <tspan x="64.878932" y="-0.726563" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">b</tspan>
+      <tspan x="73.488698" y="-0.726563" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">}</tspan>
+      <tspan x="39.593776" y="-3.75625" style="font-size: 5.6px; font-family: 'Microsoft YaHei'; fill: #263444">′</tspan>
+      <tspan x="57.953542" y="0.571875" style="font-size: 5.6px; font-family: 'Microsoft YaHei'; fill: #263444">4</tspan>
+      <tspan x="69.988307" y="0.571875" style="font-size: 5.6px; font-family: 'Microsoft YaHei'; fill: #263444">5</tspan>
+     </text>
+    </g>
+    <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; fill: #263444" transform="translate(167.110079 149.12655)">仅计算一次后续Pareto集合；不同前缀成本各自相加</text>
+   </g>
+   <g id="text_5">
+    <!-- 后续一：$\{b_4,b_5\}$ 合运 -->
+    <g style="fill: #263444" transform="translate(95.90626 196.881845)">
+     <text>
+      <tspan x="0" y="-0.875" style="font-size: 7.4px; font-family: 'Microsoft YaHei'; fill: #263444">后</tspan>
+      <tspan x="7.390625" y="-0.875" style="font-size: 7.4px; font-family: 'Microsoft YaHei'; fill: #263444">续</tspan>
+      <tspan x="14.78125" y="-0.875" style="font-size: 7.4px; font-family: 'Microsoft YaHei'; fill: #263444">一</tspan>
+      <tspan x="22.171875" y="-0.875" style="font-size: 7.4px; font-family: 'Microsoft YaHei'; fill: #263444">：</tspan>
+      <tspan x="29.5625" y="-0.875" style="font-size: 7.4px; font-family: 'Microsoft YaHei'; fill: #263444">{</tspan>
+      <tspan x="32.030853" y="-0.875" style="font-size: 7.4px; font-family: 'Microsoft YaHei'; fill: #263444">b</tspan>
+      <tspan x="39.984099" y="-0.875" style="font-size: 7.4px; font-family: 'Microsoft YaHei'; fill: #263444">,</tspan>
+      <tspan x="43.148219" y="-0.875" style="font-size: 7.4px; font-family: 'Microsoft YaHei'; fill: #263444">b</tspan>
+      <tspan x="51.101465" y="-0.875" style="font-size: 7.4px; font-family: 'Microsoft YaHei'; fill: #263444">}</tspan>
+      <tspan x="53.569818" y="-0.875" style="font-size: 7.4px; font-family: 'Microsoft YaHei'; fill: #263444"> </tspan>
+      <tspan x="55.756693" y="-0.875" style="font-size: 7.4px; font-family: 'Microsoft YaHei'; fill: #263444">合</tspan>
+      <tspan x="63.147318" y="-0.875" style="font-size: 7.4px; font-family: 'Microsoft YaHei'; fill: #263444">运</tspan>
+      <tspan x="36.751038" y="0.320312" style="font-size: 5.18px; font-family: 'Microsoft YaHei'; fill: #263444">4</tspan>
+      <tspan x="47.868404" y="0.320312" style="font-size: 5.18px; font-family: 'Microsoft YaHei'; fill: #263444">5</tspan>
+     </text>
+    </g>
+    <text style="font-size: 7.4px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; fill: #263444" transform="translate(83.43726 209.711017)">1架次 + 对应能耗与作业时长</text>
+   </g>
+   <g id="text_6">
+    <!-- 后续二：$\{b_4\}+\{b_5\}$ 分运 -->
+    <g style="fill: #263444" transform="translate(347.131898 196.918845)">
+     <text>
+      <tspan x="0" y="-0.8125" style="font-size: 7.4px; font-family: 'Microsoft YaHei'; fill: #263444">后</tspan>
+      <tspan x="7.390625" y="-0.8125" style="font-size: 7.4px; font-family: 'Microsoft YaHei'; fill: #263444">续</tspan>
+      <tspan x="14.78125" y="-0.8125" style="font-size: 7.4px; font-family: 'Microsoft YaHei'; fill: #263444">二</tspan>
+      <tspan x="22.171875" y="-0.8125" style="font-size: 7.4px; font-family: 'Microsoft YaHei'; fill: #263444">：</tspan>
+      <tspan x="29.5625" y="-0.8125" style="font-size: 7.4px; font-family: 'Microsoft YaHei'; fill: #263444">{</tspan>
+      <tspan x="32.030853" y="-0.8125" style="font-size: 7.4px; font-family: 'Microsoft YaHei'; fill: #263444">b</tspan>
+      <tspan x="39.984099" y="-0.8125" style="font-size: 7.4px; font-family: 'Microsoft YaHei'; fill: #263444">}</tspan>
+      <tspan x="43.837474" y="-0.8125" style="font-size: 7.4px; font-family: 'Microsoft YaHei'; fill: #263444">+</tspan>
+      <tspan x="50.704124" y="-0.8125" style="font-size: 7.4px; font-family: 'Microsoft YaHei'; fill: #263444">{</tspan>
+      <tspan x="53.172478" y="-0.8125" style="font-size: 7.4px; font-family: 'Microsoft YaHei'; fill: #263444">b</tspan>
+      <tspan x="61.125723" y="-0.8125" style="font-size: 7.4px; font-family: 'Microsoft YaHei'; fill: #263444">}</tspan>
+      <tspan x="63.594077" y="-0.8125" style="font-size: 7.4px; font-family: 'Microsoft YaHei'; fill: #263444"> </tspan>
+      <tspan x="65.780951" y="-0.8125" style="font-size: 7.4px; font-family: 'Microsoft YaHei'; fill: #263444">分</tspan>
+      <tspan x="73.171576" y="-0.8125" style="font-size: 7.4px; font-family: 'Microsoft YaHei'; fill: #263444">运</tspan>
+      <tspan x="36.751038" y="0.382812" style="font-size: 5.18px; font-family: 'Microsoft YaHei'; fill: #263444">4</tspan>
+      <tspan x="57.892662" y="0.382812" style="font-size: 5.18px; font-family: 'Microsoft YaHei'; fill: #263444">5</tspan>
+     </text>
+    </g>
+    <text style="font-size: 7.4px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; fill: #263444" transform="translate(339.694898 209.711017)">2架次 + 对应能耗与作业时长</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p709a0bb6f7">
+   <rect x="12.968504" y="8.234646" width="492.80315" height="218.806299"/>
+  </clipPath>
+ </defs>
+</svg>

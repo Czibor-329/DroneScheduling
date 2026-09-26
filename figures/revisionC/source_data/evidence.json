@@ -1,0 +1,581 @@
+{
+  "source_workbook_sha256": "e781d300f14bf8911c4ea53e35be8c7583a09042d74c98bcbd9c3037587aa1d5",
+  "metrics": {
+    "R1": {
+      "H": 2693.736453134644,
+      "Dmax": 5347.813076416129,
+      "Cmax": 5744.454338874566,
+      "energy": 66.85875819214581,
+      "N": 23,
+      "medical_mean": 2449.215886109326,
+      "minimum_soc": 0.20098638046651218,
+      "all_deadline_slack": 420.51473026321037
+    },
+    "R1plus": {
+      "H": 2666.822318503878,
+      "Dmax": 5340.145430456716,
+      "Cmax": 5744.454338874566,
+      "energy": 66.85875819214581,
+      "N": 23,
+      "medical_mean": 2426.76063040436,
+      "minimum_soc": 0.20098638046651218,
+      "all_deadline_slack": 420.51473026321037
+    }
+  },
+  "validation_errors": {
+    "R1": [],
+    "R1plus": []
+  },
+  "first_batch_categories": 30,
+  "headroom": 0.0012344976886478065,
+  "improvement_seconds": {
+    "H": 26.914134630766057,
+    "Dmax": 7.667645959412766,
+    "Cmax": 0.0,
+    "medical_mean": 22.45525570496602
+  },
+  "fixed_route_solver": {
+    "mode": "H",
+    "status": "FEASIBLE",
+    "elapsed": 2430.1173338999943,
+    "bound": 2054.809788702929,
+    "D": 5347.914,
+    "starts": {
+      "1": 0.0,
+      "2": 0.0,
+      "3": 0.0,
+      "4": 0.0,
+      "5": 0.0,
+      "6": 1510.473,
+      "7": 0.0,
+      "8": 0.0,
+      "9": 1250.9,
+      "10": 1362.17,
+      "11": 0.0,
+      "12": 1692.17,
+      "13": 2275.815,
+      "14": 1555.38,
+      "15": 1727.425,
+      "16": 2796.785,
+      "17": 2923.724,
+      "18": 3380.23,
+      "19": 3644.01,
+      "20": 3478.121,
+      "21": 3799.983,
+      "22": 4055.842,
+      "23": 4446.948
+    },
+    "weighted_H": 2666.8232803347278
+  },
+  "model_size": {
+    "integer_variables": 24,
+    "intervals": 46,
+    "cumulative_constraints": 6,
+    "linear_constraints": 185,
+    "seed": 20260926,
+    "workers": 4,
+    "millisecond_grid": true
+  },
+  "stress": [
+    {
+      "scheme": "R1",
+      "energy_increase": 0.0,
+      "fixed_metrics": {
+        "H": 2693.736453134644,
+        "Dmax": 5347.813076416129,
+        "Cmax": 5744.454338874566,
+        "energy": 66.85875819214581,
+        "N": 23,
+        "medical_mean": 2449.215886109326,
+        "minimum_soc": 0.20098638046651218,
+        "all_deadline_slack": 420.51473026321037
+      },
+      "fixed_errors": [],
+      "repaired_metrics": {
+        "H": 2693.736453134644,
+        "Dmax": 5347.813076416129,
+        "Cmax": 5744.454338874566,
+        "energy": 66.85875819214581,
+        "N": 23,
+        "medical_mean": 2449.215886109326,
+        "minimum_soc": 0.20098638046651218,
+        "all_deadline_slack": 420.51473026321037
+      },
+      "repaired_errors": [],
+      "max_start_delay": 0.0
+    },
+    {
+      "scheme": "R1plus",
+      "energy_increase": 0.0,
+      "fixed_metrics": {
+        "H": 2666.822318503878,
+        "Dmax": 5340.145430456716,
+        "Cmax": 5744.454338874566,
+        "energy": 66.85875819214581,
+        "N": 23,
+        "medical_mean": 2426.76063040436,
+        "minimum_soc": 0.20098638046651218,
+        "all_deadline_slack": 420.51473026321037
+      },
+      "fixed_errors": [],
+      "repaired_metrics": {
+        "H": 2666.822318503878,
+        "Dmax": 5340.145430456716,
+        "Cmax": 5744.454338874566,
+        "energy": 66.85875819214581,
+        "N": 23,
+        "medical_mean": 2426.76063040436,
+        "minimum_soc": 0.20098638046651218,
+        "all_deadline_slack": 420.51473026321037
+      },
+      "repaired_errors": [],
+      "max_start_delay": 4.547473508864641e-13
+    },
+    {
+      "scheme": "R1",
+      "energy_increase": 0.0001,
+      "fixed_metrics": {
+        "H": 2693.736453134644,
+        "Dmax": 5347.813076416129,
+        "Cmax": 5744.454338874566,
+        "energy": 66.86544406796503,
+        "N": 23,
+        "medical_mean": 2449.215886109326,
+        "minimum_soc": 0.20090647910455894,
+        "all_deadline_slack": 420.51473026321037
+      },
+      "fixed_errors": [
+        {
+          "kind": "battery",
+          "resource": "BAT-A-02",
+          "predecessor": 2,
+          "successor": 16,
+          "shortfall_s": 0.05693601083680733
+        },
+        {
+          "kind": "battery",
+          "resource": "BAT-A-04",
+          "predecessor": 4,
+          "successor": 22,
+          "shortfall_s": 0.0952508690202194
+        },
+        {
+          "kind": "battery",
+          "resource": "BAT-B-02",
+          "predecessor": 6,
+          "successor": 18,
+          "shortfall_s": 0.09274695037765923
+        },
+        {
+          "kind": "battery",
+          "resource": "BAT-A-03",
+          "predecessor": 3,
+          "successor": 19,
+          "shortfall_s": 0.08681944508794004
+        }
+      ],
+      "repaired_metrics": {
+        "H": 2693.743799347932,
+        "Dmax": 5347.813076416129,
+        "Cmax": 5744.549589743585,
+        "energy": 66.86544406796503,
+        "N": 23,
+        "medical_mean": 2449.223003110681,
+        "minimum_soc": 0.20090647910455894,
+        "all_deadline_slack": 420.51473026321037
+      },
+      "repaired_errors": [],
+      "max_start_delay": 0.0952508690202194
+    },
+    {
+      "scheme": "R1plus",
+      "energy_increase": 0.0001,
+      "fixed_metrics": {
+        "H": 2666.822318503878,
+        "Dmax": 5340.145430456716,
+        "Cmax": 5744.454338874566,
+        "energy": 66.86544406796503,
+        "N": 23,
+        "medical_mean": 2426.76063040436,
+        "minimum_soc": 0.20090647910455894,
+        "all_deadline_slack": 420.51473026321037
+      },
+      "fixed_errors": [
+        {
+          "kind": "battery",
+          "resource": "BAT-A-02",
+          "predecessor": 2,
+          "successor": 16,
+          "shortfall_s": 0.05693601083680733
+        },
+        {
+          "kind": "battery",
+          "resource": "BAT-A-04",
+          "predecessor": 4,
+          "successor": 22,
+          "shortfall_s": 0.0952508690202194
+        },
+        {
+          "kind": "battery",
+          "resource": "BAT-A-03",
+          "predecessor": 3,
+          "successor": 19,
+          "shortfall_s": 0.08681944508794004
+        }
+      ],
+      "repaired_metrics": {
+        "H": 2666.827724404397,
+        "Dmax": 5340.145430456716,
+        "Cmax": 5744.549589743585,
+        "energy": 66.86544406796503,
+        "N": 23,
+        "medical_mean": 2426.767747405715,
+        "minimum_soc": 0.20090647910455894,
+        "all_deadline_slack": 420.51473026321037
+      },
+      "repaired_errors": [],
+      "max_start_delay": 0.0952508690202194
+    },
+    {
+      "scheme": "R1",
+      "energy_increase": 0.001,
+      "fixed_metrics": {
+        "H": 2693.736453134644,
+        "Dmax": 5347.813076416129,
+        "Cmax": 5744.454338874566,
+        "energy": 66.92561695033795,
+        "N": 23,
+        "medical_mean": 2449.215886109326,
+        "minimum_soc": 0.2001873668469788,
+        "all_deadline_slack": 420.51473026321037
+      },
+      "fixed_errors": [
+        {
+          "kind": "battery",
+          "resource": "BAT-A-02",
+          "predecessor": 2,
+          "successor": 16,
+          "shortfall_s": 0.569360108366709
+        },
+        {
+          "kind": "battery",
+          "resource": "BAT-A-04",
+          "predecessor": 4,
+          "successor": 22,
+          "shortfall_s": 0.9525086902001476
+        },
+        {
+          "kind": "battery",
+          "resource": "BAT-B-02",
+          "predecessor": 6,
+          "successor": 18,
+          "shortfall_s": 0.9274695037765923
+        },
+        {
+          "kind": "battery",
+          "resource": "BAT-A-03",
+          "predecessor": 3,
+          "successor": 19,
+          "shortfall_s": 0.8681944508764445
+        }
+      ],
+      "repaired_metrics": {
+        "H": 2693.809915267526,
+        "Dmax": 5347.813076416129,
+        "Cmax": 5745.4068475647655,
+        "energy": 66.92561695033795,
+        "N": 23,
+        "medical_mean": 2449.287056122872,
+        "minimum_soc": 0.2001873668469788,
+        "all_deadline_slack": 420.51473026321037
+      },
+      "repaired_errors": [],
+      "max_start_delay": 0.952508690200375
+    },
+    {
+      "scheme": "R1plus",
+      "energy_increase": 0.001,
+      "fixed_metrics": {
+        "H": 2666.822318503878,
+        "Dmax": 5340.145430456716,
+        "Cmax": 5744.454338874566,
+        "energy": 66.92561695033795,
+        "N": 23,
+        "medical_mean": 2426.76063040436,
+        "minimum_soc": 0.2001873668469788,
+        "all_deadline_slack": 420.51473026321037
+      },
+      "fixed_errors": [
+        {
+          "kind": "battery",
+          "resource": "BAT-A-02",
+          "predecessor": 2,
+          "successor": 16,
+          "shortfall_s": 0.569360108366709
+        },
+        {
+          "kind": "battery",
+          "resource": "BAT-A-04",
+          "predecessor": 4,
+          "successor": 22,
+          "shortfall_s": 0.9525086902001476
+        },
+        {
+          "kind": "battery",
+          "resource": "BAT-A-03",
+          "predecessor": 3,
+          "successor": 19,
+          "shortfall_s": 0.8681944508764445
+        }
+      ],
+      "repaired_metrics": {
+        "H": 2666.876377509066,
+        "Dmax": 5340.145430456716,
+        "Cmax": 5745.4068475647655,
+        "energy": 66.92561695033795,
+        "N": 23,
+        "medical_mean": 2426.831800417906,
+        "minimum_soc": 0.2001873668469788,
+        "all_deadline_slack": 420.51473026321037
+      },
+      "repaired_errors": [],
+      "max_start_delay": 0.952508690200375
+    },
+    {
+      "scheme": "R1",
+      "energy_increase": 0.0012,
+      "fixed_metrics": {
+        "H": 2693.736453134644,
+        "Dmax": 5347.813076416129,
+        "Cmax": 5744.454338874566,
+        "energy": 66.9389887019764,
+        "N": 23,
+        "medical_mean": 2449.215886109326,
+        "minimum_soc": 0.200027564123072,
+        "all_deadline_slack": 420.51473026321037
+      },
+      "fixed_errors": [
+        {
+          "kind": "battery",
+          "resource": "BAT-A-02",
+          "predecessor": 2,
+          "successor": 16,
+          "shortfall_s": 0.6832321300400963
+        },
+        {
+          "kind": "battery",
+          "resource": "BAT-A-04",
+          "predecessor": 4,
+          "successor": 22,
+          "shortfall_s": 1.1430104282408138
+        },
+        {
+          "kind": "battery",
+          "resource": "BAT-B-02",
+          "predecessor": 6,
+          "successor": 18,
+          "shortfall_s": 1.1129634045316834
+        },
+        {
+          "kind": "battery",
+          "resource": "BAT-A-03",
+          "predecessor": 3,
+          "successor": 19,
+          "shortfall_s": 1.0418333410518699
+        }
+      ],
+      "repaired_metrics": {
+        "H": 2693.8246076941027,
+        "Dmax": 5347.813076416129,
+        "Cmax": 5745.597349302807,
+        "energy": 66.9389887019764,
+        "N": 23,
+        "medical_mean": 2449.301290125581,
+        "minimum_soc": 0.200027564123072,
+        "all_deadline_slack": 420.51473026321037
+      },
+      "repaired_errors": [],
+      "max_start_delay": 1.1430104282408138
+    },
+    {
+      "scheme": "R1plus",
+      "energy_increase": 0.0012,
+      "fixed_metrics": {
+        "H": 2666.822318503878,
+        "Dmax": 5340.145430456716,
+        "Cmax": 5744.454338874566,
+        "energy": 66.9389887019764,
+        "N": 23,
+        "medical_mean": 2426.76063040436,
+        "minimum_soc": 0.200027564123072,
+        "all_deadline_slack": 420.51473026321037
+      },
+      "fixed_errors": [
+        {
+          "kind": "battery",
+          "resource": "BAT-A-02",
+          "predecessor": 2,
+          "successor": 16,
+          "shortfall_s": 0.6832321300400963
+        },
+        {
+          "kind": "battery",
+          "resource": "BAT-A-04",
+          "predecessor": 4,
+          "successor": 22,
+          "shortfall_s": 1.1430104282408138
+        },
+        {
+          "kind": "battery",
+          "resource": "BAT-A-03",
+          "predecessor": 3,
+          "successor": 19,
+          "shortfall_s": 1.0418333410518699
+        }
+      ],
+      "repaired_metrics": {
+        "H": 2666.8871893101036,
+        "Dmax": 5340.145430456716,
+        "Cmax": 5745.597349302807,
+        "energy": 66.9389887019764,
+        "N": 23,
+        "medical_mean": 2426.846034420615,
+        "minimum_soc": 0.200027564123072,
+        "all_deadline_slack": 420.51473026321037
+      },
+      "repaired_errors": [],
+      "max_start_delay": 1.1430104282408138
+    },
+    {
+      "scheme": "R1",
+      "energy_increase": 0.0013,
+      "fixed_metrics": {
+        "H": 2693.736453134644,
+        "Dmax": 5347.813076416129,
+        "Cmax": 5744.454338874566,
+        "energy": 66.94567457779561,
+        "N": 23,
+        "medical_mean": 2449.215886109326,
+        "minimum_soc": 0.19994766276111853,
+        "all_deadline_slack": 420.51473026321037
+      },
+      "fixed_errors": [
+        {
+          "kind": "energy",
+          "trip": 17,
+          "value": 6.400418697911052,
+          "cap": 6.4
+        },
+        {
+          "kind": "battery",
+          "resource": "BAT-A-02",
+          "predecessor": 2,
+          "successor": 16,
+          "shortfall_s": 0.7401681408766763
+        },
+        {
+          "kind": "battery",
+          "resource": "BAT-A-04",
+          "predecessor": 4,
+          "successor": 22,
+          "shortfall_s": 1.2382612972608058
+        },
+        {
+          "kind": "battery",
+          "resource": "BAT-B-02",
+          "predecessor": 6,
+          "successor": 18,
+          "shortfall_s": 1.20571035490957
+        },
+        {
+          "kind": "battery",
+          "resource": "BAT-A-03",
+          "predecessor": 3,
+          "successor": 19,
+          "shortfall_s": 1.1286527861395825
+        }
+      ],
+      "repaired_metrics": {
+        "H": 2693.831953907391,
+        "Dmax": 5347.813076416129,
+        "Cmax": 5745.692600171826,
+        "energy": 66.94567457779561,
+        "N": 23,
+        "medical_mean": 2449.308407126936,
+        "minimum_soc": 0.19994766276111853,
+        "all_deadline_slack": 420.51473026321037
+      },
+      "repaired_errors": [
+        {
+          "kind": "energy",
+          "trip": 17,
+          "value": 6.400418697911052,
+          "cap": 6.4
+        }
+      ],
+      "max_start_delay": 1.2382612972605784
+    },
+    {
+      "scheme": "R1plus",
+      "energy_increase": 0.0013,
+      "fixed_metrics": {
+        "H": 2666.822318503878,
+        "Dmax": 5340.145430456716,
+        "Cmax": 5744.454338874566,
+        "energy": 66.94567457779561,
+        "N": 23,
+        "medical_mean": 2426.76063040436,
+        "minimum_soc": 0.19994766276111853,
+        "all_deadline_slack": 420.51473026321037
+      },
+      "fixed_errors": [
+        {
+          "kind": "energy",
+          "trip": 17,
+          "value": 6.400418697911052,
+          "cap": 6.4
+        },
+        {
+          "kind": "battery",
+          "resource": "BAT-A-02",
+          "predecessor": 2,
+          "successor": 16,
+          "shortfall_s": 0.7401681408766763
+        },
+        {
+          "kind": "battery",
+          "resource": "BAT-A-04",
+          "predecessor": 4,
+          "successor": 22,
+          "shortfall_s": 1.2382612972608058
+        },
+        {
+          "kind": "battery",
+          "resource": "BAT-A-03",
+          "predecessor": 3,
+          "successor": 19,
+          "shortfall_s": 1.1286527861395825
+        }
+      ],
+      "repaired_metrics": {
+        "H": 2666.8925952106224,
+        "Dmax": 5340.145430456716,
+        "Cmax": 5745.692600171826,
+        "energy": 66.94567457779561,
+        "N": 23,
+        "medical_mean": 2426.85315142197,
+        "minimum_soc": 0.19994766276111853,
+        "all_deadline_slack": 420.51473026321037
+      },
+      "repaired_errors": [
+        {
+          "kind": "energy",
+          "trip": 17,
+          "value": 6.400418697911052,
+          "cap": 6.4
+        }
+      ],
+      "max_start_delay": 1.2382612972605784
+    }
+  ]
+}

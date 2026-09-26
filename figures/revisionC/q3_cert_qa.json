@@ -1,0 +1,13 @@
+{
+  "name": "q3_cert",
+  "size_mm": [
+    150.0,
+    74.0
+  ],
+  "removed_redundant_headers_and_footnotes": [],
+  "text_outside_canvas": [],
+  "missing_glyphs": [],
+  "forbidden_visible_terms": [],
+  "svg_editable_text": true,
+  "pdf_sha256": "49559bed19d2f9ec195cdc9c6be6799b4c75938aec175538c894b24181664866"
+}

@@ -1,0 +1,199 @@
+{
+  "figures": [
+    {
+      "name": "q2_delivery_improvement",
+      "size_mm": [
+        165.0,
+        112.0
+      ],
+      "removed_redundant_headers_and_footnotes": [
+        "交付择优：总体等待缩短，个别货箱延后",
+        "固定23架次；加权平均交付时间缩短26.91 s。",
+        "提前量＝择优前交付时刻－择优后交付时刻；显示完整货箱编号。",
+        "能耗与最后返航时刻不变；医疗物资平均交付提前22.46 s。"
+      ],
+      "text_outside_canvas": [],
+      "missing_glyphs": [],
+      "forbidden_visible_terms": [],
+      "svg_editable_text": true,
+      "pdf_sha256": "79e0e4d608a1dfefc41263aeaa6b6847583ea063b8363041a2976d1dbbebe92b",
+      "numerical_checks": {
+        "boxes": 80,
+        "earlier": 14,
+        "later": 5,
+        "unchanged": 61,
+        "sign": "pre-selection minus post-selection",
+        "weighted_mean_gain_s": 26.914134630766057,
+        "empirical_cumulative_steps": true
+      },
+      "visual_review": "pending"
+    },
+    {
+      "name": "q2_robustness",
+      "size_mm": [
+        165.0,
+        80.0
+      ],
+      "removed_redundant_headers_and_footnotes": [
+        "R1择优前：能量余量与电池接续的限制",
+        "能耗统一上调；排程修复仅沿原机体与电池任务链推迟。",
+        "能耗增加0.10%时，原排程出现4处电池接续冲突；顺延后恢复可行。",
+        "0.13%：能量不可行，返航代价不定义；推迟起飞也无法修复。",
+        "圆点为离散试验；不连线或插值。左图×表示能量不可行。"
+      ],
+      "text_outside_canvas": [],
+      "missing_glyphs": [],
+      "forbidden_visible_terms": [],
+      "svg_editable_text": true,
+      "pdf_sha256": "e9f41e789cfcee10611982ad9b053e00a9d8c2caffddec20341a225c3c7e533e",
+      "numerical_checks": {
+        "increments_pct": [
+          0.0,
+          0.01,
+          0.1,
+          0.12,
+          0.13
+        ],
+        "repair_feasible": [
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "energy_headroom_pct": 0.12344976886478065,
+        "cost_for_energy_infeasible_case_excluded": true,
+        "interpolation": false,
+        "cost_s_at_0_10pct": 0.9525086901994655
+      },
+      "visual_review": "pending"
+    },
+    {
+      "name": "q2_R1_routes",
+      "size_mm": [
+        165.0,
+        106.0
+      ],
+      "removed_redundant_headers_and_footnotes": [
+        "R1择优前：三类机型的运输路径",
+        "23架次覆盖15个服务区；同机型的重复往返航段合并显示。",
+        "方形为调度中心O01，圆形为服务区；颜色与线型共同标识机型。",
+        "线路表示任务访问关系；航段高度由逐段地形包络与安全净空确定。"
+      ],
+      "text_outside_canvas": [],
+      "missing_glyphs": [],
+      "forbidden_visible_terms": [],
+      "svg_editable_text": true,
+      "pdf_sha256": "b9bd46abfb88528dacc0218406e773042c25331e6b5f3f59cec6ce7fb97dd8dc",
+      "numerical_checks": {
+        "unique_type_edges": 26,
+        "nodes": 16,
+        "trip_counts": {
+          "A": 11,
+          "B": 6,
+          "C": 6
+        },
+        "geographic_coordinates": "WGS84",
+        "terrain_visualization": "q2_route_terrain_visualization.npz",
+        "scale_m": 2000,
+        "duplicate_same_type_edges_merged": true,
+        "terrain_range_m": [
+          118.0,
+          746.0787353515625
+        ],
+        "terrain_color_range_m": [
+          0,
+          800
+        ],
+        "terrain_color_clipping_pixels": 0
+      },
+      "visual_review": "pending"
+    },
+    {
+      "name": "q2_R1_drone_gantt",
+      "size_mm": [
+        165.0,
+        82.99999999999999
+      ],
+      "removed_redundant_headers_and_footnotes": [
+        "R1择优前：机体返航后即可接续",
+        "8架机体承担23架次；任务条覆盖准备、装载、飞行与交接。",
+        "数字为架次编号；占用区间采用左闭右开口径。",
+        "同一机体的相邻任务不重叠；空白区间表示机体等待。"
+      ],
+      "text_outside_canvas": [],
+      "missing_glyphs": [],
+      "forbidden_visible_terms": [],
+      "svg_editable_text": true,
+      "pdf_sha256": "a7d8ede75d77c0f3dec02cc2b8b105da9484ea4b102d75d01e580560f837eb06",
+      "numerical_checks": {
+        "resources": 8,
+        "trips": 23,
+        "overlaps": [],
+        "Cmax_min": 95.74090564790943,
+        "last_available_min": 95.74090564790943,
+        "half_open_intervals": true,
+        "schedule": "pre-selection R1",
+        "axis_origin_min": 0,
+        "resource_type_counts": {
+          "A": 4,
+          "B": 2,
+          "C": 2
+        }
+      },
+      "visual_review": "pending"
+    },
+    {
+      "name": "q2_R1_battery_gantt",
+      "size_mm": [
+        165.0,
+        115.0
+      ],
+      "removed_redundant_headers_and_footnotes": [
+        "R1择优前：电池充满后才能接续",
+        "14块电池承担23架次；返航后的充电区间仍占用电池。",
+        "数字为架次编号；占用区间采用左闭右开口径。",
+        "机体释放与电池可复用时刻分开计算；充电延伸至全部运输返航之后。"
+      ],
+      "text_outside_canvas": [],
+      "missing_glyphs": [],
+      "forbidden_visible_terms": [],
+      "svg_editable_text": true,
+      "pdf_sha256": "48a8c817f5bf48a2438553191ed30c48bef694903aa9cc3400ea193cf7076c94",
+      "numerical_checks": {
+        "resources": 14,
+        "trips": 23,
+        "overlaps": [],
+        "Cmax_min": 95.74090564790943,
+        "last_available_min": 136.36408121120607,
+        "half_open_intervals": true,
+        "schedule": "pre-selection R1",
+        "axis_origin_min": 0,
+        "resource_type_counts": {
+          "A": 6,
+          "B": 4,
+          "C": 4
+        }
+      },
+      "visual_review": "pending"
+    }
+  ],
+  "inputs_sha256": {
+    "q2_delivery_improvement.csv": "3ed64a87beec5cebbee8e098ce999d044930d5210922bd5ac786f960ce7e5f2a",
+    "q2_robustness.csv": "1a30dd23dea6f51de9e308e280defeb112f3d89ffb972bb74b7cfda28a9aa182",
+    "q2_R1_routes.csv": "cffdd430556e2b3496465aa1f2e76c3fd3c8897b880da81939f91fa5933b7266",
+    "q2_R1_drone_gantt.csv": "d1f5d81b1f162855272069072119a09d09f1eb53622ef9ad537f9a864a9a3399",
+    "q2_R1_battery_gantt.csv": "482f841ccfe8d2f6a88870556c476f7fbfd4cac6fbfcdf41a57de058b1f73eb0",
+    "q2_evidence.json": "ddf108df701deeb3732c8bf3a3f36001648b2aafa5de8ed93912720a90ec7769",
+    "q2_route_terrain_visualization.npz": "a43ef918144531296c657af67b03b928f96ca3a73c99432b67e32e8ce302338c",
+    "q2_route_terrain_visualization.json": "be9843e424b5361b7b0a3f25be8a6f13db36336d03a172bcb2d6bc490641af15"
+  },
+  "font_sizes_pt": {
+    "title": 13,
+    "key_number": 12,
+    "body": 9,
+    "secondary": 8
+  },
+  "scope": "Five Q2 quantitative figures; no Q3 assets or manuscript source accessed",
+  "notes": "Offline rebuild uses source_data, including a cropped terrain visualization array. No Nature skill used."
+}

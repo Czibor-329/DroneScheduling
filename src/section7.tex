@@ -6,7 +6,7 @@
 \subsection{固定联合任务与分组边界}
 独立分组可以明确服务责任，但也会削弱设备跨区共享的能力。分层组织研究提供了责任分工的动机\cite{fema_groups}，通信受限环境下的多机器人研究强调预先确定协作关系\cite{bramblett2023}；这些动机不能替代本题对资源缺口和通信保持性的定量检验。本问将15个服务区划为两个或三个非空组，运输机、共享电池、中继机和中继能源组件均不得跨组调配。
 
-本问以第三问代表方案Q3-103的联合任务为固定输入：22个运输架次、5个中继架次完成80箱按期交付，联合完成时间103.183945~min，总能耗69.067947~kWh。分组保持每项任务的装箱、访问顺序、路线、起止时刻、中继站点和通信保障关系不变，只决定服务区的组别与独立资源配置。下文的最小缺口仅适用于这一固定任务集合。
+本问以第\ref{sec:q3-selected}节选定的第三问代表方案Q3-C4的联合任务为固定输入：22个运输架次、5个中继架次完成80箱按期交付，联合完成时间103.183945~min，总能耗69.067947~kWh。分组保持每项任务的装箱、访问顺序、路线、起止时刻、中继站点和通信保障关系不变，只决定服务区的组别与独立资源配置。下文的最小缺口仅适用于这一固定任务集合。
 
 同一运输架次访问的服务区必须同组。五条多点联系为S007$\to$S011、S009$\to$S002、S008$\to$S004、S007$\to$S003及S003$\to$S015；其传递闭包给出10个不可拆分单元。按最小服务区编号排序，单元1至10依次为
 \[
@@ -47,7 +47,7 @@
 \end{equation}
 充电和周转影响设备可用时刻，但不计入作业工作量。$W_k$是多架设备的累计作业时长，不能替代该组的最后返航时刻。两组运输任务先后使用同一架机，拆组后会多配设备，但不增加运输飞行；复制跨组中继则同时增加配置、工作量和能耗。图\ref{fig:q4-flow}说明两种代价的来源。
 \begin{figure}[H]\centering
-\includegraphics[width=\textwidth]{revisionB/q4_mechanism.pdf}
+\includegraphics[width=\textwidth]{revisionC/q4_mechanism.pdf}
 \caption{固定任务分组：不可拆分单元、占用峰值与中继复制。设备峰值按每组独立计算，再按设备类型求和。}\label{fig:q4-flow}\label{fig:q4-purpose}\label{fig:q4-copy}\label{fig:q4-units}
 \end{figure}
 
@@ -124,7 +124,7 @@ C型共享电池 &4&4&4&0&4&0\\
 
 图\ref{fig:partition}对照缺口优先方案与CV不超过0.35的方案：两组与三组的设备缺口分别增加5件和7件，均衡收益同时伴随中继复制能耗的上升。
 \begin{figure}[H]\centering
-\includegraphics[width=\textwidth]{revisionB/q4_results.pdf}
+\includegraphics[width=\textwidth]{revisionC/q4_results.pdf}
 \caption{均衡要求对设备缺口、工作量CV和总能耗的影响；设备缺口为各类型正缺口之和}\label{fig:partition}
 \end{figure}
 

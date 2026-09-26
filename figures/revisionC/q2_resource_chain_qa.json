@@ -1,0 +1,17 @@
+{
+  "name": "q2_resource_chain",
+  "size_mm": [
+    165.0,
+    74.0
+  ],
+  "removed_redundant_headers": [
+    "时间仅为示意；半开区间允许端点相接，机体与电池分别计数。",
+    "机体返航即可接续，电池须等充满",
+    "同一架次 p 有两种释放时刻；后继任务 r 与 s 可以不同"
+  ],
+  "text_outside_canvas": [],
+  "missing_glyphs": [],
+  "forbidden_visible_terms": [],
+  "svg_editable_text": true,
+  "pdf_sha256": "992aab66ec855b0629d8d85a3a159d99e2ff1d2f1b0e4fa6e6c8d8d520bdc78a"
+}

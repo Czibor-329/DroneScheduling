@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="518.740157pt" height="206.929134pt" viewBox="0 0 518.740157 206.929134" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-09-26T15:25:36.829163</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 206.929134 
+L 518.740157 206.929134 
+L 518.740157 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 64.466433 90.474591 
+L 198.016087 90.474591 
+Q 203.929724 90.474591 203.929724 88.165261 
+L 203.929724 61.030644 
+Q 203.929724 58.721315 198.016087 58.721315 
+L 64.466433 58.721315 
+Q 58.552795 58.721315 58.552795 61.030644 
+L 58.552795 88.165261 
+Q 58.552795 90.474591 64.466433 90.474591 
+z
+" clip-path="url(#pc194129a5f)" style="fill: #eef2f5; stroke: #44749d; stroke-width: 0.85; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 283.763835 90.474591 
+L 422.24152 90.474591 
+Q 428.155157 90.474591 428.155157 88.165261 
+L 428.155157 61.030644 
+Q 428.155157 58.721315 422.24152 58.721315 
+L 283.763835 58.721315 
+Q 277.850197 58.721315 277.850197 61.030644 
+L 277.850197 88.165261 
+Q 277.850197 90.474591 283.763835 90.474591 
+z
+" clip-path="url(#pc194129a5f)" style="fill: #eef2f5; stroke: #44749d; stroke-width: 0.85; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 207.16194 74.597953 
+Q 239.658325 74.597953 271.204381 74.597953 
+" clip-path="url(#pc194129a5f)" style="fill: none; stroke: #44749d; stroke-width: 0.85; stroke-linecap: round"/>
+    <path d="M 267.604381 72.797953 
+L 271.204381 74.597953 
+L 267.604381 76.397953 
+z
+" clip-path="url(#pc194129a5f)" style="fill: #44749d; stroke: #44749d; stroke-width: 0.85; stroke-linecap: round"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 64.466433 161.678906 
+L 198.016087 161.678906 
+Q 203.929724 161.678906 203.929724 159.369576 
+L 203.929724 132.234959 
+Q 203.929724 129.92563 198.016087 129.92563 
+L 64.466433 129.92563 
+Q 58.552795 129.92563 58.552795 132.234959 
+L 58.552795 159.369576 
+Q 58.552795 161.678906 64.466433 161.678906 
+z
+" clip-path="url(#pc194129a5f)" style="fill: #eef2f5; stroke: #7d6b9c; stroke-width: 0.85; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 236.947535 161.678906 
+L 350.785063 161.678906 
+Q 356.698701 161.678906 356.698701 159.369576 
+L 356.698701 132.234959 
+Q 356.698701 129.92563 350.785063 129.92563 
+L 236.947535 129.92563 
+Q 231.033898 129.92563 231.033898 132.234959 
+L 231.033898 159.369576 
+Q 231.033898 161.678906 236.947535 161.678906 
+z
+" clip-path="url(#pc194129a5f)" style="fill: #eef2f5; stroke: #7d6b9c; stroke-width: 0.85; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 382.324465 161.678906 
+L 491.233961 161.678906 
+Q 497.147598 161.678906 497.147598 159.369576 
+L 497.147598 132.234959 
+Q 497.147598 129.92563 491.233961 129.92563 
+L 382.324465 129.92563 
+Q 376.410827 129.92563 376.410827 132.234959 
+L 376.410827 159.369576 
+Q 376.410827 161.678906 382.324465 161.678906 
+z
+" clip-path="url(#pc194129a5f)" style="fill: #eef2f5; stroke: #7d6b9c; stroke-width: 0.85; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 207.16194 145.802268 
+Q 217.48285 145.802268 226.853431 145.802268 
+" clip-path="url(#pc194129a5f)" style="fill: none; stroke: #7d6b9c; stroke-width: 0.85; stroke-linecap: round"/>
+    <path d="M 223.253431 144.002268 
+L 226.853431 145.802268 
+L 223.253431 147.602268 
+z
+" clip-path="url(#pc194129a5f)" style="fill: #7d6b9c; stroke: #7d6b9c; stroke-width: 0.85; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 359.927909 145.802268 
+Q 367.78415 145.802268 374.690062 145.802268 
+" clip-path="url(#pc194129a5f)" style="fill: none; stroke: #7d6b9c; stroke-width: 0.85; stroke-linecap: round"/>
+    <path d="M 371.090062 144.002268 
+L 374.690062 145.802268 
+L 371.090062 147.602268 
+z
+" clip-path="url(#pc194129a5f)" style="fill: #7d6b9c; stroke: #7d6b9c; stroke-width: 0.85; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 205.161732 174.668882 
+L 205.161732 49.58022 
+" clip-path="url(#pc194129a5f)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #c8cfd6; stroke-width: 0.7"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 9px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #263444" x="27.752598" y="28.41137" transform="rotate(-0 27.752598 28.41137)">同一架次 p，在同一返航时刻分成两条资源链</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #263444" x="131.24126" y="76.945453" transform="rotate(-0 131.24126 76.945453)">机体：执行 p</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #263444" x="353.002677" y="77.406703" transform="rotate(-0 353.002677 77.406703)">换满电电池 → 执行 r</text>
+   </g>
+   <g id="text_4">
+    <g id="patch_10">
+     <path d="M 221.177953 62.08276 
+L 258.137953 62.08276 
+L 258.137953 52.473209 
+L 221.177953 52.473209 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 7px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #737b83" x="239.657953" y="59.328834" transform="rotate(-0 239.657953 59.328834)">返航即释放</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #263444" x="131.24126" y="148.149768" transform="rotate(-0 131.24126 148.149768)">电池：执行 p</text>
+   </g>
+   <g id="text_6">
+    <!-- 原电池充电 $q_p$ -->
+    <g style="fill: #263444" transform="translate(268.226299 147.802268)">
+     <text>
+      <tspan x="0" y="-0.328125" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">原</tspan>
+      <tspan x="8" y="-0.328125" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">电</tspan>
+      <tspan x="16" y="-0.328125" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">池</tspan>
+      <tspan x="24" y="-0.328125" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">充</tspan>
+      <tspan x="32" y="-0.328125" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">电</tspan>
+      <tspan x="40" y="-0.328125" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444"> </tspan>
+      <tspan x="42.367188" y="-0.328125" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">q</tspan>
+      <tspan x="47.484375" y="0.970313" style="font-size: 5.6px; font-family: 'Microsoft YaHei'; fill: #263444">p</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #263444" x="436.779213" y="148.614768" transform="rotate(-0 436.779213 148.614768)">满电 → 执行 s</text>
+   </g>
+   <g id="text_8">
+    <!-- $a_p+T_p$ -->
+    <g transform="translate(192.361732 186.215528)">
+     <text>
+      <tspan x="0" y="-0.953125" style="font-size: 8px; font-family: 'Microsoft YaHei'">a</tspan>
+      <tspan x="9.714063" y="-0.953125" style="font-size: 8px; font-family: 'Microsoft YaHei'">+</tspan>
+      <tspan x="17.146875" y="-0.953125" style="font-size: 8px; font-family: 'Microsoft YaHei'">T</tspan>
+      <tspan x="4.421875" y="0.345313" style="font-size: 5.6px; font-family: 'Microsoft YaHei'">p</tspan>
+      <tspan x="21.732813" y="0.345313" style="font-size: 5.6px; font-family: 'Microsoft YaHei'">p</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_9">
+    <!-- $a_p+T_p+q_p$ -->
+    <g transform="translate(336.210709 186.215528)">
+     <text>
+      <tspan x="0" y="-0.953125" style="font-size: 8px; font-family: 'Microsoft YaHei'">a</tspan>
+      <tspan x="9.714063" y="-0.953125" style="font-size: 8px; font-family: 'Microsoft YaHei'">+</tspan>
+      <tspan x="17.146875" y="-0.953125" style="font-size: 8px; font-family: 'Microsoft YaHei'">T</tspan>
+      <tspan x="27.025" y="-0.953125" style="font-size: 8px; font-family: 'Microsoft YaHei'">+</tspan>
+      <tspan x="34.457813" y="-0.953125" style="font-size: 8px; font-family: 'Microsoft YaHei'">q</tspan>
+      <tspan x="4.421875" y="0.345313" style="font-size: 5.6px; font-family: 'Microsoft YaHei'">p</tspan>
+      <tspan x="21.732813" y="0.345313" style="font-size: 5.6px; font-family: 'Microsoft YaHei'">p</tspan>
+      <tspan x="39.575" y="0.345313" style="font-size: 5.6px; font-family: 'Microsoft YaHei'">p</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 7.6px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #737b83" x="22.824567" y="111.162331" transform="rotate(-0 22.824567 111.162331)">任务 r 与 s 可以不同；左闭右开区间允许同一时刻释放后接续</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pc194129a5f">
+   <rect x="12.968504" y="7.24252" width="492.80315" height="192.444094"/>
+  </clipPath>
+ </defs>
+</svg>

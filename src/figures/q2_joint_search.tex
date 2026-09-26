@@ -11,7 +11,7 @@
 \node[side] (accept) at (-3.05,-8.65) {更新搜索起点\\较优接受，较差概率接受\\否则沿用原方案};
 \node[side] (save) at (3.05,-8.65) {独立维护候选集\\保存非支配方案\\删除被新方案支配的旧方案};
 \node[decision] (budget) at (0,-10.9) {达到搜索轮数预算？};
-\node[box] (select) at (0,-12.65) {汇总完整存档\\按规则选取R1--R8};
+\node[box] (select) at (0,-12.65) {汇总完整存档\\按规则选取Q2-C1--Q2-C8};
 \draw[arrow] (start)--(move);
 \draw[arrow] (move)--(route);
 \draw[arrow] (route)--node[right,fill=white,inner sep=1pt]{是}(schedule);

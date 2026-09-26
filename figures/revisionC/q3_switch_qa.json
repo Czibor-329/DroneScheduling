@@ -1,0 +1,13 @@
+{
+  "name": "q3_switch",
+  "size_mm": [
+    165.0,
+    82.0
+  ],
+  "removed_redundant_headers_and_footnotes": [],
+  "text_outside_canvas": [],
+  "missing_glyphs": [],
+  "forbidden_visible_terms": [],
+  "svg_editable_text": true,
+  "pdf_sha256": "a1d2f3954d04572679d79cc76a99e3d895959b3b405fe2fe355522ba603a1169"
+}

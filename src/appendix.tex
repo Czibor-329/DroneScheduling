@@ -3,11 +3,13 @@
 \renewcommand{\theHsection}{appendix.\arabic{section}}
 \renewcommand{\theHsubsection}{appendix.\arabic{section}.\arabic{subsection}}
 \renewcommand{\thesubsection}{\Alph{section}.\arabic{subsection}}
-\section{问题一组批求解关键程序}\label{app:q1-code}
-以下代码节选自\texttt{src/task1\_analysis.py}的\texttt{solve\_catalog}函数，仅调整长行的换行方式。它对每个剩余箱组枚举包含最小未送箱号的候选批次，并缓存三目标非支配标签；候选箱组的质量、体积和返航电量检查见同一文件的\texttt{service\_catalog}。节选依赖同文件的导入、数据结构与辅助函数；完整复算入口随补充材料提供。
 
 \renewcommand{\lstlistingname}{代码}
 \lstset{language=Python,basicstyle=\small\ttfamily,breaklines=true,breakindent=1em,frame=none,columns=flexible,keepspaces=true,showspaces=false,showstringspaces=false,showtabs=false,tabsize=4,xleftmargin=1em}
+
+\clearpage
+\section{问题一组批求解关键程序}\label{app:q1-code}
+
 \begin{lstlisting}[caption={问题一剩余集合动态规划},label={lst:q1-dp}]
 PRIORITIES = {
     'sorties': (0, 1, 2),
@@ -53,8 +55,6 @@ def solve_catalog(catalog, count, objective=None):
 
 \clearpage
 \section{问题二联合求解关键程序}\label{app:q2-code}
-源文件为\nolinkurl{research/q2_gurobi_campaign/model.py}。\par
-以下节选\texttt{solve\_policy}中的双资源链与目标冻结，省略日志写出并调整长行；依赖候选生成、数据读取和辅助函数，不能单独运行。其最优性范围限于给定候选集。
 
 \begin{lstlisting}[caption={问题二机体与电池资源链},label={lst:q2-resources}]
 sources, sinks, edges = {}, {}, {}
@@ -105,7 +105,6 @@ for family in ('air', 'battery'):
     edges[family] = arc
 \end{lstlisting}
 
-\clearpage
 \begin{lstlisting}[caption={问题二逐阶段优化与目标冻结},label={lst:q2-stages}]
 inject(best)
 for position, key in enumerate(policy['order']):
@@ -132,15 +131,8 @@ for position, key in enumerate(policy['order']):
     inject(best)
 \end{lstlisting}
 
-\subsection*{补充数据交付索引与复算顺序}
-结果表的“Q2\_运输架次”“Q2\_逐箱交付”给出R1交付择优后的23条任务与80箱交付；“Q2择优前\_运输架次”“Q2择优前\_逐箱交付”保留第三问邻域搜索采用的初始排程。二者属于同一R1政策的不同求解阶段，通信安排不能随运输开始时刻直接平移。
-
-补充包提供三个独立入口：\texttt{q1/independent\_q1.py}以同类箱计数状态复算安全载荷、前沿与扰动；\texttt{q2/prepare\_evidence.py}检查R1择优前后排程及能耗扰动；\texttt{q4/recompute\_q4.py}读取固定任务、枚举分区并生成峰值见证与设备编号。输入哈希、依赖版本和命令见随附说明，输出JSON与CSV直接支撑正文表图。
-
-第二问的逐架次排程和逐箱交付记录用于确定性检查，不必重复搜索即可核验23条任务与80箱交付。另附搜索种子、时限、可行值和网格下界；四线程限时搜索可能返回不同可行解。第四问完整枚举表包含两组511行、三组9330行，峰值时刻和同时占用任务另列。下文程序节选解释算法，完整入口负责数据读取与运行。
 \clearpage
 \section{问题三连续通信与联合调度关键程序}\label{app:q3-code}
-源文件：\texttt{src/task3\_flexible.py}。\par 运行入口：\texttt{scripts/optimize\_third\_joint\_routes.py}。\par 以下代码对应新增的联合路线搜索过程。先对运输架次与中继站点逐一进行连续区间认证，再在有限候选上联合排定运输和中继任务。代码保留了认证、共享站点候选扩展及阶段目标的关键语句；航段物理计算、数据读取和完整结果核验见源程序。节选依赖该函数上下文，不能单独运行。
 
 \begin{lstlisting}[caption={问题三中继站点的连续区间认证},label={lst:q3-cert-code}]
 def certify_edge(i, j):
@@ -177,7 +169,6 @@ def certify_edge(i, j):
     return True
 \end{lstlisting}
 
-\clearpage
 \begin{lstlisting}[caption={问题三共享候选与联合完工目标},label={lst:q3-stages-code}]
 if propagate_fastest_sites:
     for i in needs:
@@ -227,18 +218,8 @@ if refine_energy:
 \end{lstlisting}
 
 \clearpage
-\section{问题四固定任务分区与复算输入}\label{app:q4-code}
-本问冻结的输入为Q3-103的22个运输任务、5个中继任务及既定保障关联。表\ref{tab:q4-baseline}列出全部任务的时间与能耗；服务区只显示编号末三位，访问次序从左至右。运输机占用至返航，中继机占用至返航后300 s；电池或能源组件均占用至充满。时间显示三位小数仅便于阅读，资源接续与并发计算采用随补充材料提供的未舍入CSV。正文中的中继保障关联表与本表一起决定全部分组输入。
+\section{问题四固定任务分区关键程序}\label{app:q4-code}
 
-\begin{table}[htbp]\centering\small\setlength{\tabcolsep}{4pt}
-\caption{第四问冻结任务的完整时间与能耗记录}\label{tab:q4-baseline}
-\input{tables/table_q4_baseline.tex}
-\end{table}
-\FloatBarrier
-
-以下核心函数来自\texttt{q4/recompute\_q4.py}，直接读取固定任务，不调用原分区求解器。输入区间\texttt{(task, start, end)}具有唯一任务标识、正持续时间，采用左闭右开口径；同一时刻先释放再占用。峰值同时返回占用任务集合，构成资源下界的见证。
-
-\clearpage
 \begin{lstlisting}[caption={固定区间的峰值与见证},label={lst:q4-resource-code}]
 def peak(intervals):
     events=sorted((t,d,i) for i,s,e in intervals
@@ -253,7 +234,6 @@ def peak(intervals):
     return maximum,witness
 \end{lstlisting}
 
-按开始时刻优先复用已释放设备；仅当全部编号仍被占用时增设编号，此时新任务恰使并发峰值提高。因此构造值达到峰值下界。完整脚本导入\texttt{heapq}，并逐一检验两者相等。
 \begin{lstlisting}[caption={达到峰值下界的设备编号构造},label={lst:q4-color}]
 def color_intervals(intervals):
     """Earliest finishing resource greedy; returns a constructive peak certificate."""
@@ -271,7 +251,6 @@ def color_intervals(intervals):
     return assignment
 \end{lstlisting}
 
-限制增长串消除组号置换重复：首标签为0，每步最多引入一个新标签，终点恰用$K$个标签。遍历每种非空分区后，依次比较正缺口、总件数、CV和极差；没有限时或启发式截断。
 \begin{lstlisting}[caption={不重复的完整分区枚举},label={lst:q4-rank-code}]
 def partitions(n,k):
     """Restricted growth strings enumerate each unlabelled nonempty partition once."""
@@ -285,4 +264,3 @@ def partitions(n,k):
             yield from visit(i+1,max(maximum,label))
     yield from visit(1,0)
 \end{lstlisting}
-

@@ -1,0 +1,18 @@
+{
+  "name": "q2_R1_battery_gantt",
+  "size_mm": [
+    165.0,
+    115.0
+  ],
+  "removed_redundant_headers_and_footnotes": [
+    "R1择优前：电池充满后才能接续",
+    "14块电池承担23架次；返航后的充电区间仍占用电池。",
+    "数字为架次编号；占用区间采用左闭右开口径。",
+    "机体释放与电池可复用时刻分开计算；充电延伸至全部运输返航之后。"
+  ],
+  "text_outside_canvas": [],
+  "missing_glyphs": [],
+  "forbidden_visible_terms": [],
+  "svg_editable_text": true,
+  "pdf_sha256": "48a8c817f5bf48a2438553191ed30c48bef694903aa9cc3400ea193cf7076c94"
+}

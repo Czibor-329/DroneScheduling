@@ -1,0 +1,13 @@
+{
+  "name": "q3_flow",
+  "size_mm": [
+    140.0,
+    49.0
+  ],
+  "removed_redundant_headers_and_footnotes": [],
+  "text_outside_canvas": [],
+  "missing_glyphs": [],
+  "forbidden_visible_terms": [],
+  "svg_editable_text": true,
+  "pdf_sha256": "50b9c5539ddd9469eebc5ccbaefebce254346e9bdf53655e0f0d878a54d7acd2"
+}

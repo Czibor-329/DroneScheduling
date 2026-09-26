@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="340.15748pt" height="99.212598pt" viewBox="0 0 340.15748 99.212598" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-09-26T17:35:21.538623</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 99.212598 
+L 340.15748 99.212598 
+L 340.15748 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 68.314961 34.866142 
+L 118.771654 34.866142 
+Q 122.740157 34.866142 122.740157 30.897638 
+L 122.740157 11.622047 
+Q 122.740157 7.653543 118.771654 7.653543 
+L 68.314961 7.653543 
+Q 64.346457 7.653543 64.346457 11.622047 
+L 64.346457 30.897638 
+Q 64.346457 34.866142 68.314961 34.866142 
+z
+" clip-path="url(#p523316c319)" style="fill: #285880; fill-opacity: 0.070588; stroke: #285880; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 275.244094 34.866142 
+L 331.370079 34.866142 
+Q 335.338583 34.866142 335.338583 30.897638 
+L 335.338583 11.622047 
+Q 335.338583 7.653543 331.370079 7.653543 
+L 275.244094 7.653543 
+Q 271.275591 7.653543 271.275591 11.622047 
+L 271.275591 30.897638 
+Q 271.275591 34.866142 275.244094 34.866142 
+z
+" clip-path="url(#p523316c319)" style="fill: #187b80; fill-opacity: 0.070588; stroke: #187b80; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 68.314961 91.559055 
+L 118.771654 91.559055 
+Q 122.740157 91.559055 122.740157 87.590551 
+L 122.740157 68.314961 
+Q 122.740157 64.346457 118.771654 64.346457 
+L 68.314961 64.346457 
+Q 64.346457 64.346457 64.346457 68.314961 
+L 64.346457 87.590551 
+Q 64.346457 91.559055 68.314961 91.559055 
+z
+" clip-path="url(#p523316c319)" style="fill: #285880; fill-opacity: 0.070588; stroke: #285880; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 275.244094 91.559055 
+L 331.370079 91.559055 
+Q 335.338583 91.559055 335.338583 87.590551 
+L 335.338583 68.314961 
+Q 335.338583 64.346457 331.370079 64.346457 
+L 275.244094 64.346457 
+Q 271.275591 64.346457 271.275591 68.314961 
+L 271.275591 87.590551 
+Q 271.275591 91.559055 275.244094 91.559055 
+z
+" clip-path="url(#p523316c319)" style="fill: #187b80; fill-opacity: 0.070588; stroke: #187b80; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 127.673298 21.259843 
+Q 197.008636 21.259843 266.343974 21.259843 
+" clip-path="url(#p523316c319)" style="fill: none; stroke: #187b80; stroke-width: 0.85; stroke-linecap: round"/>
+    <path d="M 130.473298 22.659843 
+L 127.673298 21.259843 
+L 130.473298 19.859843 
+" clip-path="url(#p523316c319)" style="fill: none; stroke: #187b80; stroke-width: 0.85; stroke-linecap: round"/>
+    <path d="M 263.543974 19.859843 
+L 266.343974 21.259843 
+L 263.543974 22.659843 
+" clip-path="url(#p523316c319)" style="fill: none; stroke: #187b80; stroke-width: 0.85; stroke-linecap: round"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 173.19685 91.559055 
+L 223.653543 91.559055 
+Q 227.622047 91.559055 227.622047 87.590551 
+L 227.622047 68.314961 
+Q 227.622047 64.346457 223.653543 64.346457 
+L 173.19685 64.346457 
+Q 169.228346 64.346457 169.228346 68.314961 
+L 169.228346 87.590551 
+Q 169.228346 91.559055 173.19685 91.559055 
+z
+" clip-path="url(#p523316c319)" style="fill: #7862a3; fill-opacity: 0.070588; stroke: #7862a3; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 127.675634 77.952756 
+Q 145.983106 77.952756 164.290578 77.952756 
+" clip-path="url(#p523316c319)" style="fill: none; stroke: #7862a3; stroke-width: 0.85; stroke-linecap: round"/>
+    <path d="M 130.475634 79.352756 
+L 127.675634 77.952756 
+L 130.475634 76.552756 
+" clip-path="url(#p523316c319)" style="fill: none; stroke: #7862a3; stroke-width: 0.85; stroke-linecap: round"/>
+    <path d="M 161.490578 76.552756 
+L 164.290578 77.952756 
+L 161.490578 79.352756 
+" clip-path="url(#p523316c319)" style="fill: none; stroke: #7862a3; stroke-width: 0.85; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 232.557351 77.952756 
+Q 249.448651 77.952756 266.33995 77.952756 
+" clip-path="url(#p523316c319)" style="fill: none; stroke: #7862a3; stroke-width: 0.85; stroke-linecap: round"/>
+    <path d="M 235.357351 79.352756 
+L 232.557351 77.952756 
+L 235.357351 76.552756 
+" clip-path="url(#p523316c319)" style="fill: none; stroke: #7862a3; stroke-width: 0.85; stroke-linecap: round"/>
+    <path d="M 263.53995 76.552756 
+L 266.33995 77.952756 
+L 263.53995 79.352756 
+" clip-path="url(#p523316c319)" style="fill: none; stroke: #7862a3; stroke-width: 0.85; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #187b80" x="5.669291" y="23.88329" transform="rotate(-0 5.669291 23.88329)">直连</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 9px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #26323f" x="93.543307" y="24.375389" transform="rotate(-0 93.543307 24.375389)">运输机</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 9px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #26323f" x="303.307087" y="24.406327" transform="rotate(-0 303.307087 24.406327)">网关 G01</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #7862a3" x="5.669291" y="80.576203" transform="rotate(-0 5.669291 80.576203)">单跳中继</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 9px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #26323f" x="93.543307" y="81.068303" transform="rotate(-0 93.543307 81.068303)">运输机</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 9px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #26323f" x="303.307087" y="81.09924" transform="rotate(-0 303.307087 81.09924)">网关 G01</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #187b80" x="197.007874" y="14.173228" transform="rotate(-0 197.007874 14.173228)">双向直连链路</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 9px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #26323f" x="198.425197" y="81.085881" transform="rotate(-0 198.425197 81.085881)">中继机</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #26323f" x="144.566929" y="59.527559" transform="rotate(-0 144.566929 59.527559)">接入</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #26323f" x="249.448819" y="59.527559" transform="rotate(-0 249.448819 59.527559)">回传</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p523316c319">
+   <rect x="2.834646" y="2.834646" width="334.488189" height="93.543307"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -1,0 +1,132 @@
+{
+  "figures": [
+    {
+      "name": "arc_geometry",
+      "size_mm": [
+        165.0,
+        85.0
+      ],
+      "removed_redundant_headers": [
+        "沿线最高地形决定巡航高度"
+      ],
+      "text_outside_canvas": [],
+      "missing_glyphs": [],
+      "forbidden_visible_terms": [],
+      "svg_editable_text": true,
+      "pdf_sha256": "352c10fdd1d78e3cc7aa28b61f9e7544ff7d52929de104b0fc3627a8794a78f7",
+      "conclusion": "地形净空与两端作业海拔共同确定巡航高度；爬升与下降分别由各端点决定。",
+      "interpretation_limits": "图形不是实际地形剖面；50 m为题设净空，任何几何长度均不可从图上读数。",
+      "text_intersections": [],
+      "minimum_text_pt": 8.0,
+      "visual_review": "pending"
+    },
+    {
+      "name": "common_model_uses",
+      "size_mm": [
+        165.0,
+        90.0
+      ],
+      "removed_redundant_headers": [
+        "问题四继承固定联合任务；重新分组不改变航线与任务时长。",
+        "公共物理量连接四问的不同决策",
+        "左侧按依赖顺序计算，右侧按各问所需调用"
+      ],
+      "text_outside_canvas": [],
+      "missing_glyphs": [],
+      "forbidden_visible_terms": [],
+      "svg_editable_text": true,
+      "pdf_sha256": "a96176a053e4bcc423d8becee4292bc12b8093c8f9a6d742733b8dfdc9ae8397",
+      "conclusion": "统一几何、航段、架次和资源计算按各问目标形成决策输入。",
+      "interpretation_limits": "中继的水平耗电关系与运输机分别使用；问题四仅继承固定区间，不重新计算任务。",
+      "text_intersections": [],
+      "minimum_text_pt": 8.0,
+      "visual_review": "pending"
+    },
+    {
+      "name": "q1_batch_selection",
+      "size_mm": [
+        165.0,
+        101.0
+      ],
+      "removed_redundant_headers": [
+        "示意批次均假定可行；对完整方案累加 $(N,E,T)$，保留非支配结果。",
+        "候选可重叠，完整方案须恰好覆盖"
+      ],
+      "text_outside_canvas": [],
+      "missing_glyphs": [],
+      "forbidden_visible_terms": [],
+      "svg_editable_text": true,
+      "pdf_sha256": "16ef2e1262e7177370f99d6a8fbdad3fd48c01dd6f36d85f3699992ac102ff20",
+      "conclusion": "可行候选可重叠，最终批次必须将全部箱子恰好覆盖一次。",
+      "interpretation_limits": "b1至b5及六个候选为概念示例；不对应实际80箱的指标，也不暗示A支配B。",
+      "text_intersections": [],
+      "minimum_text_pt": 8.0,
+      "visual_review": "pending"
+    },
+    {
+      "name": "q1_dp_reuse",
+      "size_mm": [
+        165.0,
+        96.0
+      ],
+      "removed_redundant_headers": [
+        "后续标签可复用；两条前缀的累计代价仍须分别相加。",
+        "相同剩余箱组，只需求解一次"
+      ],
+      "text_outside_canvas": [],
+      "missing_glyphs": [],
+      "forbidden_visible_terms": [],
+      "svg_editable_text": true,
+      "pdf_sha256": "2a9ddd097a2515e44b2c17a63f8fd60972e4a3fce91c0bee8b0a1b3032d3a394",
+      "conclusion": "相同剩余集合拥有相同后续选择，Pareto后续标签可以缓存而前缀成本分别保留。",
+      "interpretation_limits": "示意批次假定可行；1或2架次仅是图中批次数，不是运行统计或最优性结论。",
+      "text_intersections": [],
+      "minimum_text_pt": 8.0,
+      "visual_review": "pending"
+    },
+    {
+      "name": "q2_resource_chain",
+      "size_mm": [
+        165.0,
+        74.0
+      ],
+      "removed_redundant_headers": [
+        "时间仅为示意；半开区间允许端点相接，机体与电池分别计数。",
+        "机体返航即可接续，电池须等充满",
+        "同一架次 p 有两种释放时刻；后继任务 r 与 s 可以不同"
+      ],
+      "text_outside_canvas": [],
+      "missing_glyphs": [],
+      "forbidden_visible_terms": [],
+      "svg_editable_text": true,
+      "pdf_sha256": "992aab66ec855b0629d8d85a3a159d99e2ff1d2f1b0e4fa6e6c8d8d520bdc78a",
+      "conclusion": "返航释放机体而原电池仍充电，换电使两种资源可以有不同后继任务。",
+      "interpretation_limits": "时间轴没有刻度，各矩形长度不表示实测任务时长；q_p表示充电时长。",
+      "text_intersections": [],
+      "minimum_text_pt": 8.0,
+      "visual_review": "pending"
+    },
+    {
+      "name": "q2_flow",
+      "size_mm": [
+        165.0,
+        101.0
+      ],
+      "removed_redundant_headers": [
+        "最优性限于给定候选与阶段约束；限时可行解不等于全局最优。",
+        "路线、时限与资源在同一模型中决定"
+      ],
+      "text_outside_canvas": [],
+      "missing_glyphs": [],
+      "forbidden_visible_terms": [],
+      "svg_editable_text": true,
+      "pdf_sha256": "4da78f9f38d16cb9b9e008b10801dde7482829f64fbc3e9386a11ed34bac06f5",
+      "conclusion": "候选物理筛选、需求时限、机体电池接续在同一优化模型中联合决定排程。",
+      "interpretation_limits": "上下界仅适用于给定候选和阶段约束；固定任务交付择优不构成全路线最优证明。",
+      "text_intersections": [],
+      "minimum_text_pt": 8.0,
+      "visual_review": "pending"
+    }
+  ],
+  "data_kind": "conceptual; no fabricated numerical observations"
+}

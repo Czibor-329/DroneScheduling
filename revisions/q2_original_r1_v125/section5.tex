@@ -1,0 +1,286 @@
+\clearpage
+\section{问题二的分析及求解}
+\subsection{多点运输与联合排程思路}
+问题二允许一次架次访问多个服务区，同时受到机体、电池库存和交付时限约束。合并配送能够减少部分往返，但也会改变沿途载荷、能耗和交付次序，因此箱组、路线与排程须联合考虑。异构机队配送研究将载重续航与多架次路径作为关联决策\cite{tian2025}，需求优先级也会影响交付与整体时间的取舍\cite{li2025}。本文先生成物理可行的候选架次，再通过混合整数模型联合决定架次选择、设备接续和开始时刻。
+
+本问的关键是区分机体与电池的周转：机体返航后可换电继续执行，原电池则须充满才能复用。两类资源分别建链，才能保留合法的换电安排。同一服务区允许多个架次配送不同货箱，模型按逐区逐类需求精确覆盖，不设置服务区唯一指派。最终比较不同目标次序下的交付效果与执行代价，并还原为逐箱配送和实体设备时刻表。
+
+\subsection{路线选择与资源约束建模}\label{sec:q2-feasibility}
+\subsubsection{候选架次与交付时间}
+一个候选架次由机型、各区箱数和访问顺序共同确定。记候选$p$的机型为$g(p)$，访问序列为$(i_1,\ldots,i_{m_p})$，每点在同一架次内至多访问一次；$n_{pik}$为在$i$交付的$k$类箱数，$n_{pi}=\sum_k n_{pik}$，$n_p=\sum_i n_{pi}$。沿用第\ref{sec:time-energy-model}章的物理模型，每交付一处便扣除相应载荷，逐段核算飞行时间与能耗，最后空载返航。
+
+总作业时间还不足以判断各点是否按期，须按访问顺序累计至每次交接结束。令$i_0=O01$，以准备及装载时间$\delta_{p,i_0}=t_{g(p)}^{\rm prep}+n_pt_{g(p)}^{\rm load}$为起点，则
+\begin{equation}\label{eq:q2-route-recursion}
+\begin{aligned}
+\delta_{p,i_j}&=\delta_{p,i_{j-1}}+t_{g(p),i_{j-1},i_j}
++t_{g(p)}^{\rm hand}+n_{p i_j}t_{g(p)}^{\rm box},\quad j=1,\ldots,m_p,\\
+T_p&=\delta_{p,i_{m_p}}+t_{g(p),i_{m_p},O01}.
+\end{aligned}
+\end{equation}
+$\delta_{pi}$是从准备开始到$i$处整批交接结束的偏移。改变停靠顺序会改变偏移和部分航段载荷，即使箱数相同，也须重算能耗。候选通过初始质量、体积、逐段净空和20\%返航余量检查后，得到固定的$T_p,E_p,\delta_{pi}$，再由式\eqref{eq:charge}计算返航后的充电时长$q_p$。这些常数进入主模型，使路线内物理计算与路线间资源安排保持一致。
+
+\subsubsection{货箱覆盖与交付时限}
+记$\mathcal P$为包含必要副本的有限候选集合，$x_p\in\{0,1\}$表示是否执行$p$，$a_p\ge0$为准备开始时刻。，同一区域同类货箱的质量、体积、普通时限和优先系数一致，因此可先按整数箱数选择，再还原具体箱号。记需求为$d_{ik}$，则
+\begin{equation}\label{eq:cover}
+\sum_{p\in\mathcal P}n_{pik}x_p=d_{ik}\qquad(\forall i,k).
+\end{equation}
+整数箱数保证不拆箱，等式覆盖保证总量恰好满足需求。对模式所载的每个区域类别，副本数不超过$\lfloor d_{ik}/n_{pik}\rfloor$，取其中最小值作为复制上限。各副本独立选择，还原时将首批标记箱分配到最早交付的批次。若同类货箱的质量或时限不同，就须进一步细分，不能直接采用这一聚合。
+
+已选架次在$i$的交付时刻为$a_p+\delta_{pi}$。记期望时限为$\theta_{ik}$，$\mathcal K_\sigma$为政策$\sigma$下必须全部按期的区域类别集合：医疗始终纳入，全部按期政策再纳入普通类别。由最紧交付截止反推开始时刻上界，得到
+\begin{equation}\label{eq:q2-active}
+0\le a_p\le\bar a_px_p,\qquad
+\bar a_p=\min\!\left\{\bar t-T_p,\ \min_{(i,k)\in\mathcal K_\sigma:n_{pik}>0}(\theta_{ik}-\delta_{pi})\right\}.
+\end{equation}
+内层集合为空时取$+\infty$，$\bar a_p<0$的候选剔除。该约束同时保证未选架次$a_p=0$，已选架次满足所载货箱的硬时限。$\bar t$为计算所用的有限时间范围，其取值依据见第\ref{sec:q2-solve}节。
+
+首批保障只要求相应物资中至少一批及时到达，不能将其截止施加于全部普通货箱。本题有15个医疗与15个饮用水首批类别，故$|\mathcal F|=30$；$\mathcal F$包含所有有首批要求的“服务区—物资类别”，截止为$h_{ik}$，$\mathcal P_{ik}=\{p:n_{pik}>0\}$，令$y_{pik}$表示$p$是否承担首批保障，要求
+\begin{equation}\label{eq:q2-first}
+\begin{aligned}
+y_{pik}&\le x_p,\qquad \sum_{p\in\mathcal P_{ik}}y_{pik}\ge1
+&&((i,k)\in\mathcal F),\\
+a_p&\le h_{ik}-\delta_{pi}+M^{\rm first}_{pik}(1-y_{pik}),
+&M^{\rm first}_{pik}&=\max\{0,\bar a_p+\delta_{pi}-h_{ik}\}.
+\end{aligned}
+\end{equation}
+第二行仅用于$\delta_{pi}\le h_{ik}$的候选，其余令$y_{pik}=0$。当$y_{pik}=1$时恢复首批交付截止；取0时约束不额外限制$a_p$。至少一个已选架次按期交付，即可为该标记箱安排合格位置。还原箱号后，再按逐箱要求核验
+\begin{equation}\label{eq:q2-deadline}
+C_b\le d_b^{\rm hard}\qquad(d_b^{\rm hard}<+\infty),
+\end{equation}
+其中$C_b$为实际交付时刻，$d_b^{\rm hard}$包括医疗与首批硬截止。普通可逾期政策只放宽普通期望时间。特别是S012、S014的首批医疗截止均为3600 s，早于7200 s期望时间；交付择优后的R1分别在2826.680 s、2752.907 s交付。这两个类别各只有一箱，因此实现中也可将其医疗上界直接改为$\min(\theta_{ik},h_{ik})$，与式\eqref{eq:q2-first}等价。对有多箱且只有首箱需提前的类别，则仍须保留首批指派，不能给全部箱子施加首批截止。
+
+\subsubsection{机体与电池的独立接续}
+同型设备可以互换，因此先连接任务顺序，再为每条链分配实体编号。对同型不同架次$(p,r)$，令$z^f_{pr}$表示二者在资源$f$上相邻，$f\in\{\mathrm{air},\mathrm{bat}\}$分别指机体和电池；$\alpha_p^f,\beta_p^f$为链首、链尾指示。每个已选架次恰有一个前驱或成为链首，且恰有一个后继或成为链尾，故
+\begin{equation}\label{eq:q2-flow}
+\begin{aligned}
+\sum_r z^f_{rp}+\alpha_p^f&=x_p,&\sum_r z^f_{pr}+\beta_p^f&=x_p,\\
+\sum_{p:g(p)=g}\alpha_p^{\rm air}&\le U_g,&
+\sum_{p:g(p)=g}\alpha_p^{\rm bat}&\le B_g.
+\end{aligned}
+\end{equation}
+$U_g,B_g$为同型机体和电池库存，求和仅包含同型不同架次。每条链对应一台设备，所以链首数不超过库存。机体在$a_p+T_p$可再次使用，电池须等到$a_p+T_p+q_p$，相邻任务满足
+\begin{equation}\label{eq:q2-precedence}
+\begin{aligned}
+a_r&\ge a_p+T_p-M_p^{\rm air}(1-z^{\rm air}_{pr}),\\
+a_r&\ge a_p+T_p+q_p-M_p^{\rm bat}(1-z^{\rm bat}_{pr}),
+\end{aligned}
+\end{equation}
+可取$M_p^{\rm air}=\bar a_p+T_p$、$M_p^{\rm bat}=\bar a_p+T_p+q_p$。以机体为例，连接启用时执行真实先后约束；未启用时右侧为$a_p-\bar a_p\le0$，约束自动解除。
+
+资源链的有效性可由时间约束说明：若连接形成环，沿环累加不等式将得到零不小于一组正占用时长之和，矛盾。因此已选任务只能组成不分叉的有向路径，每条路径分配一个实体设备即可。反过来，可执行排程按设备的任务顺序连接也满足这些约束。这一对应关系保证模型能够还原为给定候选集内的真实设备安排。
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{revisionC/q2_resource_chain.pdf}
+\caption{机体与电池的独立接续}\label{fig:q2-resource-chain}
+\end{figure}
+
+图\ref{fig:q2-resource-chain}中$r,s$可以不同，表示机体换电后接续与原电池充满后接续分别安排。解码后还检查任意时刻的并发量：
+\begin{equation}\label{eq:q2-resources}
+\begin{aligned}
+\sum_{p:g(p)=g,x_p=1}\mathbf1\{a_p\le t<a_p+T_p\}&\le U_g,\\
+\sum_{p:g(p)=g,x_p=1}\mathbf1\{a_p\le t<a_p+T_p+q_p\}&\le B_g.
+\end{aligned}
+\end{equation}
+并发量只在开始、返航或充电结束时变化，按这些事件时刻及逐台设备区间核验即可。
+
+\subsection{交付指标与联合优化模型}
+\subsubsection{优化指标与线性表达}
+按期交付并不代表等待最短。例如同样要求60 min内送达，在10 min与59 min交付均无逾期，等待却相差49 min。因此本文同时记录平均等待、尾部交付和逾期，并用架次、能耗及最后返航说明执行代价。记优先系数为$w_b$、期望时刻为$d_b$，定义
+\begin{equation}\label{eq:q2-metrics}
+\begin{aligned}
+H&=\frac{\sum_b w_bC_b}{W},&W&=\sum_b w_b,&D_{\max}&=\max_b C_b,\\
+L&=\frac{\sum_b w_b(C_b-d_b)_+}{3600},&N&=\sum_p x_p,&E&=\sum_p E_px_p,\\
+C_{\max}&=\max_{p:x_p=1}(a_p+T_p),&&(u)_+=\max(0,u).
+\end{aligned}
+\end{equation}
+$H,D_{\max},C_{\max}$以s计，$E$以kWh计，$L$以加权h计。全部需求在零时刻存在时，每箱等待$C_b$秒，故$WH$等于累计未满足的加权需求。最小化$H$能减少整体等待，$D_{\max}$则保留对最晚交付的约束，$L$进一步衡量超过期望时限的损失。最后返航包含交付后的返程，反映运力回收，不能代替交付时效；架次与能耗分别反映作业规模和能源代价，各指标的取舍通过实验比较。
+
+同一区域类别的权重记为$w_{ik}$。架次$p$对$H$的贡献为$n_{pik}w_{ik}x_p(a_p+\delta_{pi})/W$。由未选时$a_p=0$可得$x_pa_p=a_p$，因此可将$H$写成线性形式。两个最大值分别用不小于各次交付和返航时刻的辅助变量表示；逾期则用$\ell_{pik}\ge0$表示，并取上界$\bar\ell_{pik}=\max\{0,\bar a_p+\delta_{pi}-\theta_{ik}\}$。完整表达见下节模型。
+
+逾期箱数与加权逾期量不是同一个指标。真实计数为$Q=\sum_b\mathbf1\{C_b>d_b\}$。为表达R7的预算，令$v_{pik}\in\{0,1\}$，对$n_{pik}>0$加入
+\begin{equation}\label{eq:q2-late-count}
+v_{pik}\le x_p,\qquad
+a_p+(\delta_{pi}-\theta_{ik})x_p\le\bar\ell_{pik}v_{pik},\qquad
+Q^{\uparrow}=\sum_{p,i,k}n_{pik}v_{pik}\le\overline Q_\sigma.
+\end{equation}
+R7取$\overline Q_\sigma=2$，其余政策可取80使该上限不起作用。若同一批三箱迟到，就必须计三箱。迟到强制$v_{pik}=1$，未迟到允许取0，因此存在满足式\eqref{eq:q2-late-count}的变量赋值，当且仅当真实逾期箱数不超过预算。恰在截止交付时也可取0，无须人为添加正的时间间隔。$Q^{\uparrow}$只用于上限约束；输出$Q$仍按逐箱实际时刻重算，避免把辅助变量的松弛误作真实迟到。
+
+这些辅助变量在相应目标最小化时取到实际指标值。给定真实排程，取其真实最大值与逾期即可满足约束；反过来，任何模型解还原后的指标均不超过辅助变量。因此线性表达适用于最小化及指标上限约束，输出时仍须从真实排程重算，不能直接使用尚有松弛的变量值。
+
+\Needspace{28\baselineskip}
+\subsubsection{完整联合优化模型}
+设目标顺序为$\pi=(\pi_1,\ldots,\pi_J)$，$F=(H,D_{\max},C_{\max},L,N,E)$，$F_{\pi_j}$表示第$j$项优化目标。字典序先保证前一目标，再依次优化后续指标，具体顺序见第\ref{sec:q2-experiments}节。令$\mathcal A=\{(p,r):p\ne r,\ g(p)=g(r)\}$，$b_p^{\rm air}=T_p$、$b_p^{\rm bat}=T_p+q_p$，完整模型为
+
+\begin{equation}\label{eq:q2-complete}
+\renewcommand{\arraystretch}{1.12}
+\begin{array}{ll}
+\displaystyle\mathop{\operatorname{lexmin}}& (F_{\pi_1},\ldots,F_{\pi_J})\\[2pt]
+\mathrm{s.t.}&\displaystyle\sum_p n_{pik}x_p=d_{ik}\quad(\forall i,k),\\
+&0\le a_p\le\bar a_p x_p\quad(\forall p),\\
+&y_{pik}\le x_p,\quad\displaystyle\sum_{p\in\mathcal P_{ik}}y_{pik}\ge1
+\quad((i,k)\in\mathcal F),\\
+&a_p\le h_{ik}-\delta_{pi}+M^{\rm first}_{pik}(1-y_{pik})
+\quad(\delta_{pi}\le h_{ik}),\\
+&y_{pik}=0\quad(\delta_{pi}>h_{ik}),\\
+&\displaystyle\sum_r z^f_{rp}+\alpha_p^f=x_p,
+\quad\sum_r z^f_{pr}+\beta_p^f=x_p\quad(\forall p,f),\\
+&\displaystyle\sum_{p:g(p)=g}\alpha_p^{\rm air}\le U_g,
+\quad\sum_{p:g(p)=g}\alpha_p^{\rm bat}\le B_g\quad(\forall g),\\
+&a_r\ge a_p+b_p^f-(\bar a_p+b_p^f)(1-z^f_{pr})
+\quad((p,r)\in\mathcal A,f),\\
+&D_{\max}\ge a_p+\delta_{pi}x_p\quad(i\in p),
+\quad C_{\max}\ge a_p+T_px_p\quad(\forall p),\\
+&0\le\ell_{pik}\le\bar\ell_{pik}x_p,
+\quad\ell_{pik}\ge a_p+(\delta_{pi}-\theta_{ik})x_p\quad(n_{pik}>0),\\
+&\displaystyle H=W^{-1}\sum_{p,i,k:n_{pik}>0}n_{pik}w_{ik}(a_p+\delta_{pi}x_p),\\
+&\displaystyle L=3600^{-1}\sum_{p,i,k:n_{pik}>0}n_{pik}w_{ik}\ell_{pik},
+\quad N=\sum_p x_p,\quad E=\sum_p E_px_p,\\
+&\text{式}\eqref{eq:q2-late-count}\text{及表}\ref{tab:q2-selection}\text{中的政策上限},\\
+&x_p,z^f_{pr},\alpha_p^f,\beta_p^f,y_{pik},v_{pik}\in\{0,1\},
+\quad a_p,\ell_{pik},H,D_{\max},C_{\max},L,N,E\ge0.
+\end{array}
+\end{equation}
+
+首批变量和相应时间约束仅对$(i,k)\in\mathcal F$、$p\in\mathcal P_{ik}$定义，$\bar a_p$按式\eqref{eq:q2-active}包含当前政策的交付时限。候选筛选保证单架次物理可行，覆盖与时限保证货物按要求送达，两类资源链保证设备可接续。三部分共同构成可执行方案的约束；目标函数在此基础上比较交付与执行代价。由于候选物理量固定，主模型为混合整数线性模型。
+
+\subsection{分阶段求解与方法分析}\label{sec:q2-solve}
+\subsubsection{候选筛选与求解范围}
+先枚举单点及双点箱数组合，再结合已有可行排程和路线扩展补充多点模式，逐条重算物理量。资源连接变量在最坏情况下随候选副本数$|\mathcal P|$呈二次增长，因此用需求覆盖与工作量松弛模型筛选，具体先解只含需求覆盖和同型工作量下界的连续松弛，分别采用主目标以及去重后的能耗、返航、加权交付目标排序；每次优先保留松弛用量不低于$10^{-7}$的模式，再按约减成本升序取主目标前100个、每个辅助目标前33个，取并集并补入可行初始解路线。不同政策及多轮求解的候选子集可以不同；筛选没有穷尽所有路线，最优性结论只能限定在相应候选池和阶段约束内。
+
+开始时刻采用保守范围$\bar t=80\max_{p\in\mathcal P}(T_p+q_p)$。其依据是每个架次非空，80箱最多对应80架次；固定可行方案的资源先后关系后，将任务向前压紧不会增加交付指标。两类资源连接的并图无环，最长路径不超过全部任务占用时长之和，因而上述范围不会排除所有同样好的排程。它用于限制无意义的过长等待，不是新增救援截止。
+
+\subsubsection{逐阶段求解与最优性判断}
+采用字典序求解时，后续目标须保留前面已取得的水平。记完整模型可行域为$\Omega_\sigma$，前阶段核验所得目标值为$\widehat v_h$，第$j$阶段求解
+\begin{equation}\label{eq:q2-stage}
+\min_{\xi\in\Omega_\sigma}F_{\pi_j}(\xi),\qquad
+F_{\pi_h}(\xi)\le\widehat v_h+\varepsilon_h\quad(h<j).
+\end{equation}
+$\xi$表示全部变量。架次取$\varepsilon_h=0$，其余指标在各自计算单位下取$10^{-6}$，仅作数值容差。每阶段将通过核验的较好排程作为下一阶段初始解，并以重算值固定上限。前阶段排程本身满足新增上限，因此下一阶段仍有可行起点，高优先目标的退化也被限制在容差内。
+
+若每阶段均求到最优且容差为零，可依次得到候选池内的字典序最优解；若前阶段限时停止，后续只是在其已取得可行值下继续改进，不能称为严格字典序最优。Gurobi通过分支定界和割平面求解，整数可行解提供上界，松弛问题提供下界。各阶段的停止状态和上下界分别反映计算进程与优化程度；目标接近零时还需比较绝对缺口。本问对固定任务的交付择优同时报告停止状态、可行值与下界；不同政策的候选池可能不同，不能将目标数值接近视为求解性能相当。目标值暂时不变并不能证明最优，下界也仅适用于对应候选池、政策和前阶段上限。
+
+\subsubsection{排程解码与可行性条件}
+图\ref{fig:q2-flow}展示求解过程。路线选择、两类资源接续和开始时刻在同一模型内联合决定。求解后从链首沿后继分配实体设备，按各区域类别的交付次序还原80个箱号，并将首批标记箱置于按时到达的批次。
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{revisionC/q2_flow.pdf}
+\caption{候选路线与资源联合求解流程}\label{fig:q2-flow}
+\end{figure}
+\FloatBarrier
+
+排程执行须同时满足逐段载荷、飞行能耗、返航SOC、充电时长、逐箱时限与逐台设备占用约束。满足这些约束说明当前排程可行，上下界则描述有限候选模型内的优化程度；作业时间或能耗改变后，原排程的可行性不必保持。
+
+\FloatBarrier
+\Needspace{10\baselineskip}
+\subsection{实验设计与比较规则}\label{sec:q2-experiments}
+本问列出参数明确的十种政策，统一编号为R1--R10，并在R1求解过程中加入固定运输任务的交付择优阶段。实验分为三类：R1--R3比较全部按期条件下的返航、能耗和架次优先；R4--R8考察返航上限、普通时限放宽与逾期预算；R9、R10考察平均交付优先。医疗、首批保障、机体与电池库存、返航安全要求在所有政策下保持不变。各政策的目标次序与附加条件见表\ref{tab:q2-selection}，编号仅用于识别政策及其代表结果，不表示推荐等级。
+
+\begin{table}[H]\centering\small
+\caption{十种政策初始求解阶段的优化目标}\label{tab:q2-selection}
+\begin{tabularx}{\textwidth}{@{}llXl@{}}\toprule
+政策 & 时限政策 & 额外条件 & 目标优先顺序\\\midrule
+R1 & 全部按期 & 无 & $C_{\max}\to E\to N$\\
+R2 & 全部按期 & 无 & $E\to C_{\max}\to N$\\
+R3 & 全部按期 & 无 & $N\to E\to C_{\max}$\\
+R4 & 全部按期 & $C_{\max}\le7200$ s & $E\to C_{\max}\to N$\\
+R5 & 普通可逾期 & 无 & $E\to L\to C_{\max}\to N$\\
+R6 & 普通可逾期 & 无 & $N\to E\to L\to C_{\max}$\\
+R7 & 普通可逾期 & $Q\le2$ & $E\to L\to C_{\max}\to N$\\
+R8 & 普通可逾期 & $L\le20$加权h & $N\to E\to L\to C_{\max}$\\\midrule
+R9 & 全部按期 & 无 & $H\to D_{\max}\to E\to N\to C_{\max}$\\
+R10 & 普通可逾期 & 无 & $H\to D_{\max}\to L\to E\to N\to C_{\max}$\\\bottomrule
+\end{tabularx}
+\end{table}
+
+箭头表示先优化前一项目标，再在其已找到可行值上限内优化后一项，全部按期时省去恒为零的$L$。R2与R5、R3与R6、R9与R10分别比较相应目标取向下放宽普通时限的影响；R2与R4比较增加两小时返航上限的代价；R5与R7、R6与R8比较限制逾期箱数或加权逾期的作用。R1与R9则比较机队回收和平均交付两种不同取向，不将最后返航等同于物资送达。
+
+共生成114343个路线模式，每条最多访问5个服务区，再按政策目标相关的线性松弛筛选，并加入可行初始解的路线。基础Gurobi实验主目标每轮限时600 s，后续目标通常各60 s，另进行交付目标强化、固定模式重排和普通软时限返航优化。该数量是路线生成总量，不是每个主模型的候选数。由于不同政策的候选筛选与后续搜索可能不同，各行只表示相应政策下获得的可行方案，不能把数值差异全部归因于目标偏好，也不能将其作为同一候选池上的算法性能对照。下文固定同一组23个任务，消除筛选和路线变化后单独检验交付择优。
+
+表\ref{tab:q2-selection}给出代表记录应满足的时限条件、附加上限和目标顺序。全部按期排程也可参与普通可逾期政策的比较，但某一候选模型的下界不能直接转用于其他候选池或政策。不同政策可能选中同一排程；表\ref{tab:q2-representatives}保留十个参数明确的政策条目，以说明选择规则与记录结果的对应关系，并不要求存在十套不同路线。下文先比较各政策的初始排程，再对R1进行交付择优。限时搜索得到的可行结果不等于相应政策的全局最优。
+
+\FloatBarrier
+\subsection{配送时效与方案权衡}
+
+
+表\ref{tab:q2-representatives}按及时性、架次、能耗、返航顺序排列记录指标。R2与R3得到相同的指标组合。
+R1初始排程满足全部按期条件，最后返航为5744.454 s。该数值是可行方案的目标值，不视为全路线问题的最优值。第\ref{sec:q2-refine}节在相同任务和执行代价下继续优化交付表现。
+
+\begin{table}[htbp]\centering\small
+\caption{十种政策初始排程的交付表现与执行代价}\label{tab:q2-representatives}\input{tables/table_q2_representatives.tex}
+\par\smallskip\begin{minipage}{\textwidth}\footnotesize
+注：各指标均越小越好。粗体数值表示全部按期候选中的该列最小值（$Q,L$不重复加粗）；粗体方案名标出重点比较的R1与R9。逾期方案用星号标记，不与全部按期方案混作同一可行域排名。\end{minipage}
+\end{table}
+\FloatBarrier
+R1初始排程体现了对总体交付效率与尾部等待的兼顾：它全部按期，加权平均交付44.90 min，最后交付89.13 min，在本组十种记录结果中最后一箱最早送达；23架次、66.86 kWh和95.74 min返航用于进一步说明其执行代价。推荐首先来自交付效果，而非因为机体最早返回。89.13 min表示最后一箱送达，机队则在95.74 min完成返航。其及时性还需结合平均交付与医疗物资交付评价。
+
+与择优前R1相比，R9的加权平均交付为44.71 min，早约11 s；但其最后交付为98.72 min，比R1晚9.59 min。二者均全部按期，因此这是平均等待与尾部等待之间的取舍。只在这两份既有排程之间比较，平均加权等待优先时R9较好，尾部等待优先时R1较好；这一差别尚不能视为不可消除的权衡，因为R1未把$H$纳入原来的并列择优次序。两者均23架次，进一步比较能耗，R1少1.55 kWh；最后返航早11.37 min仅作为机队回收收益补充。R9医疗平均交付36.84 min，仍比R1的40.82 min早约3.98 min，医疗提前到达优先的情形应保留R9。因此，医疗物资优先的要求与机队快速回收可能导向不同方案。
+
+R4以116.82 min、63.61 kWh和21架次满足两小时偏好，相对R1节能4.86\%、减少2架次，返航推迟21.08 min。R2/R3降至60.76 kWh与18架次，但返航延至167.40 min，适用于更重视能源和作业次数的情形。
+
+普通可逾期方案必须同时报告交付代价。R5能耗最低，但10箱逾期、最长86.24 min；R6只需13架次，却有15箱逾期、最长135.93 min。R7仅2箱逾期，最长仍达21.55 min；R8有5箱逾期，最长13.93 min。R10有1箱逾期。箱数少不等于延迟短，不能忽略时限政策后直接按能耗排名。上述比较描述各政策的初始排程；R1在此基础上继续进行交付择优，结果见下节。
+
+
+\subsection{R1的交付择优}\label{sec:q2-refine}
+R1首先按$C_{\max}\to E\to N$求解，这三项相同的排程仍可能有不同的$H$。为检验这种自由度，固定R1的23个箱组、访问顺序及机型，只重排开始时刻和同型设备，保留全部期望时限、30类首批要求、机体与电池库存。记固定任务集合为$\mathcal P^0$，此时$E,N$已是常数，交付择优模型为
+\begin{equation}\label{eq:q2-fixed-refine}
+\min H,\qquad
+C_{\max}\le C^0_{\max},\quad
+D_{\max}\le D^0_{\max},\quad
+\text{满足式}\eqref{eq:q2-first},\eqref{eq:q2-resources},\eqref{eq:q2-deadline}.
+\end{equation}
+其中$C^0_{\max}$、$D^0_{\max}$采用R1初始排程的值，约为5744.454339 s、5347.813076 s。这里消除了路线筛选和箱组变化，改善只能来自资源接续与等待时间重新分配。每个架次建立一个机体区间$[a_p,a_p+T_p)$及一个电池区间$[a_p,a_p+T_p+q_p)$，用同型容量约束限制并发；分别对两类区间按开始时刻贪心分配已释放的设备，即可恢复实体编号。该分配不会额外要求机体和电池始终绑定。
+
+搜索采用1 ms网格，占用时长及交付偏移向上取整，交付硬截止向下取整。为避免原排程的精确相接被舍入切断，搜索时两个基线最大值允许0.101 s以内的数值包络；候选仅用于提取两类资源链。然后恢复原连续时长，按两类链并图的拓扑顺序取最早开始时刻，并重新检查式\eqref{eq:q2-fixed-refine}的原上限；超出原上限的候选一律不接受。因此数值包络不是最终方案的交付放宽。固定无环链后，这一前推给出该链序下分量最小的开始向量：对拓扑序归纳，每个开始时刻都不能早于任一前驱的释放，取这些释放时刻的最大值即达此下界。
+
+\begin{table}[htbp]\centering\small
+\caption{R1交付择优的求解设置与停止状态}\label{tab:q2-refine-evidence}
+\input{tables/table_q2_plus_evidence.tex}
+\end{table}
+表\ref{tab:q2-refine-evidence}中的下界只属于带舍入和数值包络的网格模型，不能作为原连续问题或全路线问题的下界；搜索限时停止也没有证明固定任务已全局最优。连续时长下得到的排程满足80箱完整配送、30类首批交付以及机体与电池接续约束。
+
+\begin{table}[htbp]\centering\small
+\caption{R1交付择优前后的指标比较}\label{tab:q2-refine-results}
+\input{tables/table_q2_plus_results.tex}
+\end{table}
+在相同运输任务下，R1经过交付择优后，$H$减少26.914 s、最后交付提前7.668 s、医疗平均交付提前22.455 s；架次、能耗、最后返航均不变。80箱中14箱提前、5箱推后，其余不变，所有箱子仍按期。因此改善的是加权总体指标，不是每个箱子同时提前。择优后R1的$H=44.447$ min也低于记录中的R9的44.71 min，说明原先R1与R9的均值差距并非必然的物理权衡；R9医疗平均交付仍更早，医疗单项优先时不能忽略该差别。
+
+图\ref{fig:q2-delivery-improvement}逐箱展示交付时刻的变化，正值表示提前、负值表示推后；零变化箱单列计数，避免只展示受益货箱。
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{revisionC/q2_delivery_improvement.pdf}
+\caption{R1交付择优前后的逐箱变化与总体指标；提前量为择优前交付时刻减去择优后交付时刻}\label{fig:q2-delivery-improvement}
+\end{figure}
+\FloatBarrier
+
+问题二采用交付择优后的R1作为运输方案。第三问以表\ref{tab:q2-representatives}的R1初始排程为邻域搜索起点，在加入通信约束后联合安排运输与中继；因此，交付择优后的时刻不能直接替换通信排程。以下先用择优前的资源安排说明机体与共享电池的运行机制。
+
+\subsection{R1的资源安排与能耗敏感性}
+图\ref{fig:q2-R1-routes}将运输航线叠加在灰度地形上，按机型区分航线。图为水平投影，高程净空仍按逐航段模型核验。重复执行的航段可能重合，任务先后可结合下方甘特图读取。
+\begin{figure}[H]\centering\includegraphics[width=\textwidth]{revisionC/q2_R1_routes.pdf}\caption{R1择优前的路线分配与灰度地形底图}\label{fig:q2-R1-routes}\end{figure}
+择优前后均使用A、B、C型实体机各4、2、2架，分别执行11、6、6架次，其中5架次访问多个服务区。S001在876.270至908.573 s之间由U01、U07、U08三架机同时服务，各运送不同箱组，不违反逐箱唯一交付。地图回答空间分配，以下甘特图进一步回答任务能否连续执行。
+\begin{figure}[H]\centering\includegraphics[width=\textwidth]{revisionC/q2_R1_drone_gantt.pdf}\caption{R1择优前的实体无人机任务甘特图}\label{fig:q2-R1-drone-gantt}\end{figure}
+实色矩形从准备开始至返航，内部数字为架次编号的后两位，行名与机型共同标识设备。电池图斜线段为充电，虚线95.74 min（5744.454 s）为运输最后返航；其后的充电尾段不计入运输完工。同一机体任务无重叠，同一电池从准备到充满的区间亦无重叠。机体换电后可继续执行，不必等待原电池充满。
+
+以U01为例，其依次执行001、009、019架次，对应电池A-01、A-05、A-03。001架次在20.85 min返航后，U01立即换用A-05开始009架次；原A-01至35.36 min才充满，若强制等待原电池，此处将多等待约14.51 min。该记录具体说明共享电池如何支持机体接续，也说明地图中的同一条机体任务链不能直接当作电池任务链。读图时应分别沿机号和电池号核对，而非只比较各任务的返航终点。
+
+\begin{figure}[H]\centering\includegraphics[width=\textwidth]{revisionC/q2_R1_battery_gantt.pdf}\caption{R1择优前的共享电池执行与充电甘特图}\label{fig:q2-R1-battery-gantt}\end{figure}
+\FloatBarrier
+
+
+表\ref{tab:q2-R1-resources}在$[0,5744.454]$ s统计资源。机体忙碌率为同型作业时长总和除以$U_gC_{\max}$；电池执行率以$B_gC_{\max}$为分母，充电率只计观察窗口内的充电时间。电池占满是同型全部库存同时执行或充电的累计时长。
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{3.5pt}\caption{R1择优前的资源利用率，观察窗口为95.74 min}\label{tab:q2-R1-resources}\input{tables/table_q2_R1_resources.tex}\end{table}
+A、B、C型机体忙碌率为94.99\%、92.98\%、98.31\%，均较高；电池使用6、4、4组，未超库存。23架次最低返航SOC为20.099\%，满足20\%要求但名义余量较小。最后一箱5347.813 s交付，早于5744.454 s返航终点。当前结果依赖确定性的作业时间和能耗。为区分单架次能源不足与充电等待，固定箱组、路线和任务时长，将每架次能耗统一乘以$1+\eta$，按新返航SOC重算充电。固定设备链时允许向后调整开始时刻，并按上述拓扑前推重新检查逐箱时限，结果见表\ref{tab:q2-stress}。
+
+\begin{table}[htbp]\centering\small
+\caption{R1择优前资源链的能耗扰动结果}\label{tab:q2-stress}
+\input{tables/table_q2_stress.tex}
+\end{table}
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{revisionC/q2_robustness.pdf}
+\caption{能耗扰动下的能源与充电接续：在同一资源链上前推可以修复等待冲突，但无法修复单架次能量不足}\label{fig:q2-robustness}
+\end{figure}
+图\ref{fig:q2-robustness}进一步区分两种失效机制。第17架次为能源瓶颈，$E_{17}=6.392108956$ kWh，其预算为$0.8\times8=6.4$ kWh，故路线不变时统一能耗增幅必须满足
+\begin{equation}\label{eq:q2-energy-margin}
+\eta\le\min_p\left\{\frac{0.8E^{\rm use}_{g(p)}}{E_p}-1\right\}=0.1234498\%.
+\end{equation}
+增幅0.10\%时单架次能源仍合格，但原时刻表有4处充电接续冲突，最大缺口0.952509 s；沿原链将受影响任务推后即可恢复全部约束，最后返航增加0.952509 s，最小逐箱交付余量仍超过420 s。增幅0.13\%时第17架次能源不足，改变等待时间无法补救，必须改变箱组、路线、机型或能源储备。择优后的R1在0.10\%能耗增幅下有3处充电接续冲突，同样可用不足1 s的返航代价修复。这一检验只改变能耗，不代表风场、飞行时间或作业误差的联合鲁棒保证；它定量指出了应优先留足的能源余量。
+
+\FloatBarrier

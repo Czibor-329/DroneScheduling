@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="518.740157pt" height="184.251969pt" viewBox="0 0 518.740157 184.251969" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-09-26T15:25:31.947176</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 184.251969 
+L 518.740157 184.251969 
+L 518.740157 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="FillBetweenPolyCollection_1">
+    <defs>
+     <path id="ma35b8c0b0a" d="M 52.392756 -40.719685 
+L 52.392756 -27.011339 
+L 86.888976 -27.011339 
+L 131.24126 -27.011339 
+L 180.521575 -27.011339 
+L 224.873858 -27.011339 
+L 269.226142 -27.011339 
+L 318.506457 -27.011339 
+L 372.714803 -27.011339 
+L 426.92315 -27.011339 
+L 461.41937 -27.011339 
+L 461.41937 -47.573858 
+L 461.41937 -47.573858 
+L 426.92315 -49.287402 
+L 372.714803 -81.844724 
+L 318.506457 -71.563465 
+L 269.226142 -102.407244 
+L 224.873858 -74.990551 
+L 180.521575 -59.568661 
+L 131.24126 -37.292598 
+L 86.888976 -47.573858 
+L 52.392756 -40.719685 
+z
+" style="stroke: #e4e7e9"/>
+    </defs>
+    <g clip-path="url(#p77d019c7b7)">
+     <use xlink:href="#ma35b8c0b0a" x="0" y="184.251969" style="fill: #e4e7e9; stroke: #e4e7e9"/>
+    </g>
+   </g>
+   <g id="line2d_1">
+    <path d="M 52.392756 143.532283 
+L 86.888976 136.67811 
+L 131.24126 146.95937 
+L 180.521575 124.683307 
+L 224.873858 109.261417 
+L 269.226142 81.844724 
+L 318.506457 112.688504 
+L 372.714803 102.407244 
+L 426.92315 134.964567 
+L 461.41937 136.67811 
+" clip-path="url(#p77d019c7b7)" style="fill: none; stroke: #737b83; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 62.248819 40.719685 
+L 451.563307 40.719685 
+" clip-path="url(#p77d019c7b7)" style="fill: none; stroke: #44749d; stroke-width: 1.3; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 62.248819 140.105197 
+L 62.248819 40.719685 
+" clip-path="url(#p77d019c7b7)" style="fill: none; stroke: #44749d; stroke-width: 1.3; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 451.563307 40.719685 
+L 451.563307 136.67811 
+" clip-path="url(#p77d019c7b7)" style="fill: none; stroke: #44749d; stroke-width: 1.3; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <!-- 起点 i；作业海拔 $z_i$ -->
+    <g transform="translate(62.248819 150.386457)">
+     <text>
+      <tspan x="0" y="-0.3125" style="font-size: 8px; font-family: 'Microsoft YaHei'">起</tspan>
+      <tspan x="8" y="-0.3125" style="font-size: 8px; font-family: 'Microsoft YaHei'">点</tspan>
+      <tspan x="16" y="-0.3125" style="font-size: 8px; font-family: 'Microsoft YaHei'"> </tspan>
+      <tspan x="18.367188" y="-0.3125" style="font-size: 8px; font-family: 'Microsoft YaHei'">i</tspan>
+      <tspan x="20.496094" y="-0.3125" style="font-size: 8px; font-family: 'Microsoft YaHei'">；</tspan>
+      <tspan x="28.496094" y="-0.3125" style="font-size: 8px; font-family: 'Microsoft YaHei'">作</tspan>
+      <tspan x="36.496094" y="-0.3125" style="font-size: 8px; font-family: 'Microsoft YaHei'">业</tspan>
+      <tspan x="44.496094" y="-0.3125" style="font-size: 8px; font-family: 'Microsoft YaHei'">海</tspan>
+      <tspan x="52.496094" y="-0.3125" style="font-size: 8px; font-family: 'Microsoft YaHei'">拔</tspan>
+      <tspan x="60.496094" y="-0.3125" style="font-size: 8px; font-family: 'Microsoft YaHei'"> </tspan>
+      <tspan x="62.863281" y="-0.3125" style="font-size: 8px; font-family: 'Microsoft YaHei'">z</tspan>
+      <tspan x="66.796875" y="0.985938" style="font-size: 5.6px; font-family: 'Microsoft YaHei'">i</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_2">
+    <!-- 终点 j；作业海拔 $z_j$ -->
+    <g transform="translate(383.003307 150.386457)">
+     <text>
+      <tspan x="0" y="-0.296875" style="font-size: 8px; font-family: 'Microsoft YaHei'">终</tspan>
+      <tspan x="8" y="-0.296875" style="font-size: 8px; font-family: 'Microsoft YaHei'">点</tspan>
+      <tspan x="16" y="-0.296875" style="font-size: 8px; font-family: 'Microsoft YaHei'"> </tspan>
+      <tspan x="18.367188" y="-0.296875" style="font-size: 8px; font-family: 'Microsoft YaHei'">j</tspan>
+      <tspan x="20.503906" y="-0.296875" style="font-size: 8px; font-family: 'Microsoft YaHei'">；</tspan>
+      <tspan x="28.503906" y="-0.296875" style="font-size: 8px; font-family: 'Microsoft YaHei'">作</tspan>
+      <tspan x="36.503906" y="-0.296875" style="font-size: 8px; font-family: 'Microsoft YaHei'">业</tspan>
+      <tspan x="44.503906" y="-0.296875" style="font-size: 8px; font-family: 'Microsoft YaHei'">海</tspan>
+      <tspan x="52.503906" y="-0.296875" style="font-size: 8px; font-family: 'Microsoft YaHei'">拔</tspan>
+      <tspan x="60.503906" y="-0.296875" style="font-size: 8px; font-family: 'Microsoft YaHei'"> </tspan>
+      <tspan x="62.871094" y="-0.296875" style="font-size: 8px; font-family: 'Microsoft YaHei'">z</tspan>
+      <tspan x="66.804688" y="1.001563" style="font-size: 5.6px; font-family: 'Microsoft YaHei'">j</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_3">
+    <!-- 巡航海拔 $H_{ij}=\max\{z_{\max}+50,\ z_i,\ z_j\}$ -->
+    <g transform="translate(184.580079 30.438425)">
+     <text>
+      <tspan x="0" y="-0.453125" style="font-size: 9px; font-family: 'Microsoft YaHei'">巡</tspan>
+      <tspan x="9" y="-0.453125" style="font-size: 9px; font-family: 'Microsoft YaHei'">航</tspan>
+      <tspan x="18" y="-0.453125" style="font-size: 9px; font-family: 'Microsoft YaHei'">海</tspan>
+      <tspan x="27" y="-0.453125" style="font-size: 9px; font-family: 'Microsoft YaHei'">拔</tspan>
+      <tspan x="36" y="-0.453125" style="font-size: 9px; font-family: 'Microsoft YaHei'"> </tspan>
+      <tspan x="38.663086" y="-0.453125" style="font-size: 9px; font-family: 'Microsoft YaHei'">H</tspan>
+      <tspan x="50.912793" y="-0.453125" style="font-size: 9px; font-family: 'Microsoft YaHei'">=</tspan>
+      <tspan x="59.274707" y="-0.453125" style="font-size: 9px; font-family: 'Microsoft YaHei'">m</tspan>
+      <tspan x="67.707813" y="-0.453125" style="font-size: 9px; font-family: 'Microsoft YaHei'">a</tspan>
+      <tspan x="72.682422" y="-0.453125" style="font-size: 9px; font-family: 'Microsoft YaHei'">x</tspan>
+      <tspan x="78.649491" y="-0.453125" style="font-size: 9px; font-family: 'Microsoft YaHei'">{</tspan>
+      <tspan x="81.65535" y="-0.453125" style="font-size: 9px; font-family: 'Microsoft YaHei'">z</tspan>
+      <tspan x="101.572582" y="-0.453125" style="font-size: 9px; font-family: 'Microsoft YaHei'">+</tspan>
+      <tspan x="109.934496" y="-0.453125" style="font-size: 9px; font-family: 'Microsoft YaHei'">5</tspan>
+      <tspan x="115.212328" y="-0.453125" style="font-size: 9px; font-family: 'Microsoft YaHei'">0</tspan>
+      <tspan x="120.49016" y="-0.453125" style="font-size: 9px; font-family: 'Microsoft YaHei'">,</tspan>
+      <tspan x="127.154292" y="-0.453125" style="font-size: 9px; font-family: 'Microsoft YaHei'">z</tspan>
+      <tspan x="133.499068" y="-0.453125" style="font-size: 9px; font-family: 'Microsoft YaHei'">,</tspan>
+      <tspan x="140.1632" y="-0.453125" style="font-size: 9px; font-family: 'Microsoft YaHei'">z</tspan>
+      <tspan x="146.514127" y="-0.453125" style="font-size: 9px; font-family: 'Microsoft YaHei'">}</tspan>
+      <tspan x="45.624023" y="1.004687" style="font-size: 6.3px; font-family: 'Microsoft YaHei'">i</tspan>
+      <tspan x="47.300537" y="1.004687" style="font-size: 6.3px; font-family: 'Microsoft YaHei'">j</tspan>
+      <tspan x="86.080643" y="1.004687" style="font-size: 6.3px; font-family: 'Microsoft YaHei'">m</tspan>
+      <tspan x="91.983817" y="1.004687" style="font-size: 6.3px; font-family: 'Microsoft YaHei'">a</tspan>
+      <tspan x="95.466044" y="1.004687" style="font-size: 6.3px; font-family: 'Microsoft YaHei'">x</tspan>
+      <tspan x="131.579585" y="1.004687" style="font-size: 6.3px; font-family: 'Microsoft YaHei'">i</tspan>
+      <tspan x="144.588493" y="1.004687" style="font-size: 6.3px; font-family: 'Microsoft YaHei'">j</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="patch_2">
+    <path d="M 42.536693 137.212019 
+Q 42.536693 90.413146 42.536693 43.614274 
+" style="fill: none; stroke: #737b83; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 44.136693 134.012019 
+L 42.536693 137.212019 
+L 40.936693 134.012019 
+" style="fill: none; stroke: #737b83; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 40.936693 46.814274 
+L 42.536693 43.614274 
+L 44.136693 46.814274 
+" style="fill: none; stroke: #737b83; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif" transform="translate(19.752598 87.163691)">爬升</text>
+    <!-- $h^+_{ij}$ -->
+    <g transform="translate(21.712598 95.866191)">
+     <text>
+      <tspan x="0" y="-0.3875" style="font-size: 8px; font-family: 'Microsoft YaHei'">h</tspan>
+      <tspan x="4.925781" y="2.579688" style="font-size: 5.6px; font-family: 'Microsoft YaHei'">i</tspan>
+      <tspan x="6.416016" y="2.579688" style="font-size: 5.6px; font-family: 'Microsoft YaHei'">j</tspan>
+      <tspan x="6.617448" y="-3.85" style="font-size: 5.6px; font-family: 'Microsoft YaHei'">+</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 476.203465 133.783573 
+Q 476.203465 88.698125 476.203465 43.612676 
+" style="fill: none; stroke: #737b83; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 477.803465 130.583573 
+L 476.203465 133.783573 
+L 474.603465 130.583573 
+" style="fill: none; stroke: #737b83; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 474.603465 46.812676 
+L 476.203465 43.612676 
+L 477.803465 46.812676 
+" style="fill: none; stroke: #737b83; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif" transform="translate(482.987559 87.251269)">下降</text>
+    <!-- $h^-_{ij}$ -->
+    <g transform="translate(484.947559 95.809863)">
+     <text>
+      <tspan x="0" y="-0.609375" style="font-size: 8px; font-family: 'Microsoft YaHei'">h</tspan>
+      <tspan x="4.925781" y="2.357812" style="font-size: 5.6px; font-family: 'Microsoft YaHei'">i</tspan>
+      <tspan x="6.416016" y="2.357812" style="font-size: 5.6px; font-family: 'Microsoft YaHei'">j</tspan>
+      <tspan x="6.617448" y="-4.071875" style="font-size: 5.6px; font-family: 'Microsoft YaHei'">−</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="patch_4">
+    <path d="M 269.226142 78.949769 
+Q 269.226142 61.2825 269.226142 43.615232 
+" style="fill: none; stroke: #737b83; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 270.826142 75.749769 
+L 269.226142 78.949769 
+L 267.626142 75.749769 
+" style="fill: none; stroke: #737b83; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 267.626142 46.815232 
+L 269.226142 43.615232 
+L 270.826142 46.815232 
+" style="fill: none; stroke: #737b83; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start" x="279.082205" y="65.335826" transform="rotate(-0 279.082205 65.335826)">净空 ≥ 50 m</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 7px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end" x="264.29811" y="93.839528" transform="rotate(-0 264.29811 93.839528)">沿线最高地形</text>
+   </g>
+   <g id="patch_5">
+    <path d="M 448.669913 165.808346 
+Q 256.906841 165.808346 65.14377 165.808346 
+" style="fill: none; stroke: #737b83; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 445.469913 164.208346 
+L 448.669913 165.808346 
+L 445.469913 167.408346 
+" style="fill: none; stroke: #737b83; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 68.34377 167.408346 
+L 65.14377 165.808346 
+L 68.34377 164.208346 
+" style="fill: none; stroke: #737b83; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_8">
+    <!-- 水平测地距离 $d_{ij}$；图形不按实际比例绘制 -->
+    <g transform="translate(195.180079 174.376063)">
+     <text>
+      <tspan x="0" y="-0.125" style="font-size: 7px; font-family: 'Microsoft YaHei'">水</tspan>
+      <tspan x="7" y="-0.125" style="font-size: 7px; font-family: 'Microsoft YaHei'">平</tspan>
+      <tspan x="14" y="-0.125" style="font-size: 7px; font-family: 'Microsoft YaHei'">测</tspan>
+      <tspan x="21" y="-0.125" style="font-size: 7px; font-family: 'Microsoft YaHei'">地</tspan>
+      <tspan x="28" y="-0.125" style="font-size: 7px; font-family: 'Microsoft YaHei'">距</tspan>
+      <tspan x="35" y="-0.125" style="font-size: 7px; font-family: 'Microsoft YaHei'">离</tspan>
+      <tspan x="42" y="-0.125" style="font-size: 7px; font-family: 'Microsoft YaHei'"> </tspan>
+      <tspan x="44.071289" y="-0.125" style="font-size: 7px; font-family: 'Microsoft YaHei'">d</tspan>
+      <tspan x="51.350586" y="-0.125" style="font-size: 7px; font-family: 'Microsoft YaHei'">；</tspan>
+      <tspan x="58.350586" y="-0.125" style="font-size: 7px; font-family: 'Microsoft YaHei'">图</tspan>
+      <tspan x="65.350586" y="-0.125" style="font-size: 7px; font-family: 'Microsoft YaHei'">形</tspan>
+      <tspan x="72.350586" y="-0.125" style="font-size: 7px; font-family: 'Microsoft YaHei'">不</tspan>
+      <tspan x="79.350586" y="-0.125" style="font-size: 7px; font-family: 'Microsoft YaHei'">按</tspan>
+      <tspan x="86.350586" y="-0.125" style="font-size: 7px; font-family: 'Microsoft YaHei'">实</tspan>
+      <tspan x="93.350586" y="-0.125" style="font-size: 7px; font-family: 'Microsoft YaHei'">际</tspan>
+      <tspan x="100.350586" y="-0.125" style="font-size: 7px; font-family: 'Microsoft YaHei'">比</tspan>
+      <tspan x="107.350586" y="-0.125" style="font-size: 7px; font-family: 'Microsoft YaHei'">例</tspan>
+      <tspan x="114.350586" y="-0.125" style="font-size: 7px; font-family: 'Microsoft YaHei'">绘</tspan>
+      <tspan x="121.350586" y="-0.125" style="font-size: 7px; font-family: 'Microsoft YaHei'">制</tspan>
+      <tspan x="48.548828" y="1.009375" style="font-size: 4.9px; font-family: 'Microsoft YaHei'">i</tspan>
+      <tspan x="49.852783" y="1.009375" style="font-size: 4.9px; font-family: 'Microsoft YaHei'">j</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="PathCollection_1">
+    <defs>
+     <path id="mc6141f38a6" d="M 0 2.061553 
+C 0.54673 2.061553 1.071141 1.844335 1.457738 1.457738 
+C 1.844335 1.071141 2.061553 0.54673 2.061553 0 
+C 2.061553 -0.54673 1.844335 -1.071141 1.457738 -1.457738 
+C 1.071141 -1.844335 0.54673 -2.061553 0 -2.061553 
+C -0.54673 -2.061553 -1.071141 -1.844335 -1.457738 -1.457738 
+C -1.844335 -1.071141 -2.061553 -0.54673 -2.061553 0 
+C -2.061553 0.54673 -1.844335 1.071141 -1.457738 1.457738 
+C -1.071141 1.844335 -0.54673 2.061553 0 2.061553 
+z
+" style="stroke: #263444"/>
+    </defs>
+    <g clip-path="url(#p77d019c7b7)">
+     <use xlink:href="#mc6141f38a6" x="62.248819" y="140.105197" style="fill: #263444; stroke: #263444"/>
+     <use xlink:href="#mc6141f38a6" x="451.563307" y="136.67811" style="fill: #263444; stroke: #263444"/>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p77d019c7b7">
+   <rect x="12.968504" y="6.448819" width="492.80315" height="171.354331"/>
+  </clipPath>
+ </defs>
+</svg>

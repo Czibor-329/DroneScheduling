@@ -1,0 +1,26 @@
+{
+  "selected_solution_sha256": "67c2821c1428b71a436a8513c1f6008aedbf09c24171d7f2049c0d738ca1e275",
+  "current_q4_tasks_identical_to_selected_q3": true,
+  "q3_id": "Q3-C4",
+  "transport_trips": 22,
+  "relay_trips": 5,
+  "makespan_s": 6191.036693316157,
+  "energy_kwh": 69.06794691222336,
+  "trace_records": 91,
+  "intervals": 1287,
+  "margin_bins": [
+    8,
+    39,
+    92,
+    497,
+    345,
+    127,
+    179
+  ],
+  "minimum_margin_db": 0.0014562006832079533,
+  "CP017_preparation_start_s": "3411.04",
+  "CP017_takeoff_s": 3921.04,
+  "grid_step_m": 120,
+  "grid_test_height_agl_m": 30,
+  "dem_sha256": "741fe6de0b2bcaffd0f4007f574ee698d46197094f52cc954b532c4f90fc7c03"
+}

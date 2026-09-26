@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="518.740157pt" height="286.299213pt" viewBox="0 0 518.740157 286.299213" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-09-26T15:25:37.500498</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 286.299213 
+L 518.740157 286.299213 
+L 518.740157 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 37.36226 47.962276 
+L 481.377898 47.962276 
+Q 487.291535 47.962276 487.291535 44.767176 
+L 487.291535 17.875091 
+Q 487.291535 14.679992 481.377898 14.679992 
+L 37.36226 14.679992 
+Q 31.448622 14.679992 31.448622 17.875091 
+L 31.448622 44.767176 
+Q 31.448622 47.962276 37.36226 47.962276 
+z
+" clip-path="url(#pa449349b62)" style="fill: #eef2f5; stroke: #44749d; stroke-width: 0.85; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 37.36226 95.888764 
+L 481.377898 95.888764 
+Q 487.291535 95.888764 487.291535 92.693665 
+L 487.291535 65.80158 
+Q 487.291535 62.60648 481.377898 62.60648 
+L 37.36226 62.60648 
+Q 31.448622 62.60648 31.448622 65.80158 
+L 31.448622 92.693665 
+Q 31.448622 95.888764 37.36226 95.888764 
+z
+" clip-path="url(#pa449349b62)" style="fill: #eef2f5; stroke: #44749d; stroke-width: 0.85; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 259.370079 51.95875 
+Q 259.370079 55.285166 259.370079 57.661253 
+" clip-path="url(#pa449349b62)" style="fill: none; stroke: #737b83; stroke-width: 0.85; stroke-linecap: round"/>
+    <path d="M 261.170079 54.061253 
+L 259.370079 57.661253 
+L 257.570079 54.061253 
+z
+" clip-path="url(#pa449349b62)" style="fill: #737b83; stroke: #737b83; stroke-width: 0.85; stroke-linecap: round"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 32.434228 167.778496 
+L 161.05585 167.778496 
+Q 166.969488 167.778496 166.969488 164.583397 
+L 166.969488 116.39065 
+Q 166.969488 113.195551 161.05585 113.195551 
+L 32.434228 113.195551 
+Q 26.520591 113.195551 26.520591 116.39065 
+L 26.520591 164.583397 
+Q 26.520591 167.778496 32.434228 167.778496 
+z
+" clip-path="url(#pa449349b62)" style="fill: #eef2f5; stroke: #44749d; stroke-width: 0.85; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 96.745039 99.884588 
+Q 96.745039 104.540299 96.745039 108.245681 
+" clip-path="url(#pa449349b62)" style="fill: none; stroke: #737b83; stroke-width: 0.85; stroke-linecap: round"/>
+    <path d="M 98.545039 104.645681 
+L 96.745039 108.245681 
+L 94.945039 104.645681 
+z
+" clip-path="url(#pa449349b62)" style="fill: #737b83; stroke: #737b83; stroke-width: 0.85; stroke-linecap: round"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 96.745039 171.77432 
+Q 96.745039 176.430031 96.745039 180.135413 
+" clip-path="url(#pa449349b62)" style="fill: none; stroke: #737b83; stroke-width: 0.85; stroke-linecap: round"/>
+    <path d="M 98.545039 176.535413 
+L 96.745039 180.135413 
+L 94.945039 176.535413 
+z
+" clip-path="url(#pa449349b62)" style="fill: #737b83; stroke: #737b83; stroke-width: 0.85; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 195.059268 167.778496 
+L 323.68089 167.778496 
+Q 329.594528 167.778496 329.594528 164.583397 
+L 329.594528 116.39065 
+Q 329.594528 113.195551 323.68089 113.195551 
+L 195.059268 113.195551 
+Q 189.14563 113.195551 189.14563 116.39065 
+L 189.14563 164.583397 
+Q 189.14563 167.778496 195.059268 167.778496 
+z
+" clip-path="url(#pa449349b62)" style="fill: #eef2f5; stroke: #44749d; stroke-width: 0.85; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 259.370079 99.884588 
+Q 259.370079 104.540299 259.370079 108.245681 
+" clip-path="url(#pa449349b62)" style="fill: none; stroke: #737b83; stroke-width: 0.85; stroke-linecap: round"/>
+    <path d="M 261.170079 104.645681 
+L 259.370079 108.245681 
+L 257.570079 104.645681 
+z
+" clip-path="url(#pa449349b62)" style="fill: #737b83; stroke: #737b83; stroke-width: 0.85; stroke-linecap: round"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 259.370079 171.77432 
+Q 259.370079 176.430031 259.370079 180.135413 
+" clip-path="url(#pa449349b62)" style="fill: none; stroke: #737b83; stroke-width: 0.85; stroke-linecap: round"/>
+    <path d="M 261.170079 176.535413 
+L 259.370079 180.135413 
+L 257.570079 176.535413 
+z
+" clip-path="url(#pa449349b62)" style="fill: #737b83; stroke: #737b83; stroke-width: 0.85; stroke-linecap: round"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 357.684307 167.778496 
+L 486.305929 167.778496 
+Q 492.219567 167.778496 492.219567 164.583397 
+L 492.219567 116.39065 
+Q 492.219567 113.195551 486.305929 113.195551 
+L 357.684307 113.195551 
+Q 351.770669 113.195551 351.770669 116.39065 
+L 351.770669 164.583397 
+Q 351.770669 167.778496 357.684307 167.778496 
+z
+" clip-path="url(#pa449349b62)" style="fill: #eef2f5; stroke: #44749d; stroke-width: 0.85; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 421.995118 99.884588 
+Q 421.995118 104.540299 421.995118 108.245681 
+" clip-path="url(#pa449349b62)" style="fill: none; stroke: #737b83; stroke-width: 0.85; stroke-linecap: round"/>
+    <path d="M 423.795118 104.645681 
+L 421.995118 108.245681 
+L 420.195118 104.645681 
+z
+" clip-path="url(#pa449349b62)" style="fill: #737b83; stroke: #737b83; stroke-width: 0.85; stroke-linecap: round"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 421.995118 171.77432 
+Q 421.995118 176.430031 421.995118 180.135413 
+" clip-path="url(#pa449349b62)" style="fill: none; stroke: #737b83; stroke-width: 0.85; stroke-linecap: round"/>
+    <path d="M 423.795118 176.535413 
+L 421.995118 180.135413 
+L 420.195118 176.535413 
+z
+" clip-path="url(#pa449349b62)" style="fill: #737b83; stroke: #737b83; stroke-width: 0.85; stroke-linecap: round"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 37.36226 219.698858 
+L 481.377898 219.698858 
+Q 487.291535 219.698858 487.291535 216.503759 
+L 487.291535 186.949091 
+Q 487.291535 183.753992 481.377898 183.753992 
+L 37.36226 183.753992 
+Q 31.448622 183.753992 31.448622 186.949091 
+L 31.448622 216.503759 
+Q 31.448622 219.698858 37.36226 219.698858 
+z
+" clip-path="url(#pa449349b62)" style="fill: #eef2f5; stroke: #468b8a; stroke-width: 0.85; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 37.36226 272.950512 
+L 481.377898 272.950512 
+Q 487.291535 272.950512 487.291535 269.755413 
+L 487.291535 240.200745 
+Q 487.291535 237.005646 481.377898 237.005646 
+L 37.36226 237.005646 
+Q 31.448622 237.005646 31.448622 240.200745 
+L 31.448622 269.755413 
+Q 31.448622 272.950512 37.36226 272.950512 
+z
+" clip-path="url(#pa449349b62)" style="fill: #eef2f5; stroke: #468b8a; stroke-width: 0.85; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 259.370079 222.365341 
+Q 259.370079 228.351313 259.370079 233.386955 
+" clip-path="url(#pa449349b62)" style="fill: none; stroke: #737b83; stroke-width: 0.85; stroke-linecap: round"/>
+    <path d="M 261.170079 229.786955 
+L 259.370079 233.386955 
+L 257.570079 229.786955 
+z
+" clip-path="url(#pa449349b62)" style="fill: #737b83; stroke: #737b83; stroke-width: 0.85; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <!-- 逐段剩余载荷 → 候选物理量 $(T_p,E_p,q_p,\delta_{pi})$ → 剔除物理不可行候选 -->
+    <g style="fill: #263444" transform="translate(139.690079 33.321134)">
+     <text>
+      <tspan x="0" y="-0.3125" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">逐</tspan>
+      <tspan x="8" y="-0.3125" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">段</tspan>
+      <tspan x="16" y="-0.3125" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">剩</tspan>
+      <tspan x="24" y="-0.3125" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">余</tspan>
+      <tspan x="32" y="-0.3125" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">载</tspan>
+      <tspan x="40" y="-0.3125" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">荷</tspan>
+      <tspan x="48" y="-0.3125" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444"> </tspan>
+      <tspan x="50.367188" y="-0.3125" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">→</tspan>
+      <tspan x="58.367188" y="-0.3125" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444"> </tspan>
+      <tspan x="60.734375" y="-0.3125" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">候</tspan>
+      <tspan x="68.734375" y="-0.3125" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">选</tspan>
+      <tspan x="76.734375" y="-0.3125" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">物</tspan>
+      <tspan x="84.734375" y="-0.3125" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">理</tspan>
+      <tspan x="92.734375" y="-0.3125" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">量</tspan>
+      <tspan x="100.734375" y="-0.3125" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444"> </tspan>
+      <tspan x="103.101562" y="-0.3125" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">(</tspan>
+      <tspan x="105.773438" y="-0.3125" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">T</tspan>
+      <tspan x="114.152344" y="-0.3125" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">,</tspan>
+      <tspan x="117.577344" y="-0.3125" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">E</tspan>
+      <tspan x="125.76875" y="-0.3125" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">,</tspan>
+      <tspan x="129.19375" y="-0.3125" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">q</tspan>
+      <tspan x="138.103906" y="-0.3125" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">,</tspan>
+      <tspan x="141.528906" y="-0.3125" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">δ</tspan>
+      <tspan x="151.886328" y="-0.3125" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">)</tspan>
+      <tspan x="154.558203" y="-0.3125" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444"> </tspan>
+      <tspan x="156.925391" y="-0.3125" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">→</tspan>
+      <tspan x="164.925391" y="-0.3125" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444"> </tspan>
+      <tspan x="167.292578" y="-0.3125" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">剔</tspan>
+      <tspan x="175.292578" y="-0.3125" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">除</tspan>
+      <tspan x="183.292578" y="-0.3125" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">物</tspan>
+      <tspan x="191.292578" y="-0.3125" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">理</tspan>
+      <tspan x="199.292578" y="-0.3125" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">不</tspan>
+      <tspan x="207.292578" y="-0.3125" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">可</tspan>
+      <tspan x="215.292578" y="-0.3125" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">行</tspan>
+      <tspan x="223.292578" y="-0.3125" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">候</tspan>
+      <tspan x="231.292578" y="-0.3125" style="font-size: 8px; font-family: 'Microsoft YaHei'; fill: #263444">选</tspan>
+      <tspan x="110.359375" y="0.985938" style="font-size: 5.6px; font-family: 'Microsoft YaHei'; fill: #263444">p</tspan>
+      <tspan x="121.975781" y="0.985938" style="font-size: 5.6px; font-family: 'Microsoft YaHei'; fill: #263444">p</tspan>
+      <tspan x="134.310937" y="0.985938" style="font-size: 5.6px; font-family: 'Microsoft YaHei'; fill: #263444">p</tspan>
+      <tspan x="146.603125" y="0.985938" style="font-size: 5.6px; font-family: 'Microsoft YaHei'; fill: #263444">p</tspan>
+      <tspan x="150.179688" y="0.985938" style="font-size: 5.6px; font-family: 'Microsoft YaHei'; fill: #263444">i</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #263444" x="259.370079" y="82.040122" transform="rotate(-0 259.370079 82.040122)">候选筛选与初始可行解补入；保留范围明确，最优性不外推至未枚举路线</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; fill: #263444" transform="translate(72.745039 136.465149)">需求精确覆盖</text>
+    <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; fill: #263444" transform="translate(68.745039 150.102649)">医疗与首批时限</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; fill: #263444" transform="translate(239.370079 136.477024)">机体任务链</text>
+    <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; fill: #263444" transform="translate(239.370079 150.098899)">返航后接续</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; fill: #263444" transform="translate(401.995118 136.477024)">电池任务链</text>
+    <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; fill: #263444" transform="translate(401.995118 150.083274)">充满后接续</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #263444" x="259.370079" y="204.535175" transform="rotate(-0 259.370079 204.535175)">按政策字典序分阶段优化；以上一阶段可行值冻结目标，上下界限定优化证据</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #263444" x="259.370079" y="257.790579" transform="rotate(-0 259.370079 257.790579)">还原80个箱号与实体设备 → 独立重算时限、能耗和占用区间 → 交付可执行排程</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pa449349b62">
+   <rect x="12.968504" y="10.020472" width="492.80315" height="266.258268"/>
+  </clipPath>
+ </defs>
+</svg>

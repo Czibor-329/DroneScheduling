@@ -1,0 +1,18 @@
+{
+  "name": "q4_results",
+  "size_mm": [
+    165.0,
+    92.0
+  ],
+  "removed_redundant_headers_and_footnotes": [
+    "均衡要求使设备缺口增加5件或7件",
+    "CV下降的同时，设备缺口与总能耗上升。",
+    "CV越小，各组累计工作量越接近。设备缺口按类型分别计算后求和。",
+    "比较均固定22个运输任务与5个中继任务；分组后按规则复制跨组保障任务。"
+  ],
+  "text_outside_canvas": [],
+  "missing_glyphs": [],
+  "forbidden_visible_terms": [],
+  "svg_editable_text": true,
+  "pdf_sha256": "981338349b62a8c9495e4f31848db0f159115b8be2cad42e9f90ff60ff845e01"
+}

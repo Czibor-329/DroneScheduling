@@ -1,0 +1,13 @@
+{
+  "name": "q3_blind_map",
+  "size_mm": [
+    165.0,
+    103.99999999999999
+  ],
+  "removed_redundant_headers_and_footnotes": [],
+  "text_outside_canvas": [],
+  "missing_glyphs": [],
+  "forbidden_visible_terms": [],
+  "svg_editable_text": true,
+  "pdf_sha256": "c5316aef028e388a37734e71f9aa47eb7674992f366600d878144a7d8099f927"
+}

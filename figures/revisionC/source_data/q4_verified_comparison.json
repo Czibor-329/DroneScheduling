@@ -1,0 +1,34 @@
+{
+  "2": {
+    "resource_priority": {
+      "deficit": 1,
+      "cv": 0.9419041894573777,
+      "energy": 69.06794691222336
+    },
+    "balanced": {
+      "deficit": 6,
+      "cv": 0.10556183992697843,
+      "energy": 70.83336712581453
+    }
+  },
+  "3": {
+    "resource_priority": {
+      "deficit": 3,
+      "cv": 1.1622267608945145,
+      "energy": 70.16018099502296
+    },
+    "balanced": {
+      "deficit": 10,
+      "cv": 0.32466424959136375,
+      "energy": 72.43195655962548
+    }
+  },
+  "criteria": {
+    "balanced_cv_cap": 0.35,
+    "deficit_definition": "sum of type-specific positive shortages",
+    "enumerated_partitions": {
+      "2": 511,
+      "3": 9330
+    }
+  }
+}

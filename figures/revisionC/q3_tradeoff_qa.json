@@ -1,0 +1,13 @@
+{
+  "name": "q3_tradeoff",
+  "size_mm": [
+    165.0,
+    78.0
+  ],
+  "removed_redundant_headers_and_footnotes": [],
+  "text_outside_canvas": [],
+  "missing_glyphs": [],
+  "forbidden_visible_terms": [],
+  "svg_editable_text": true,
+  "pdf_sha256": "3d02e3c9861a913370fc8e83df960180476f389876b887accc406b9fea150664"
+}
