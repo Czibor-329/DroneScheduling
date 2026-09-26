@@ -1,6 +1,6 @@
 """Rebuild Q2 figures/tables from immutable campaign01 selected solutions."""
 from pathlib import Path
-import json, csv, hashlib
+import json, csv, hashlib, sys
 import numpy as np
 import matplotlib
 matplotlib.use('Agg')
@@ -17,6 +17,7 @@ PAPER=ROOT/'paper'; DATA=ROOT/'outputs/q2_gurobi/campaign01'
 FIG=PAPER/'figures'; TAB=PAPER/'src/tables'
 plt.rcParams.update({'font.family':'Microsoft YaHei','font.size':10,'axes.unicode_minus':False,'pdf.fonttype':42})
 ids=[f'R{i}' for i in range(1,9)]+[f'H{i}' for i in range(1,5)]
+display_id={i:(f'R{8+int(i[1:])}' if i.startswith('H') else i) for i in ids}
 sel={i:json.loads((DATA/f'selected/{i}/selection.json').read_text(encoding='utf-8')) for i in ids}
 m={i:v['result'] for i,v in sel.items()}
 rows=list(csv.DictReader((DATA/'selected/R1/sorties.csv').open(encoding='utf-8-sig')))
@@ -35,7 +36,7 @@ header='方案 & '+' & '.join(r'\shortstack{'+name+r'\\'+sym+'}' for (_,_,name,_
 
 body=[]
 for i in ids:
-    label=(r'\textbf{'+i+'}' if i in ['R1','H1'] else i)+(r'$^{*}$' if m[i]['late_boxes'] else '')
+    label=(r'\textbf{'+display_id[i]+'}' if i in ['R1','H1'] else display_id[i])+(r'$^{*}$' if m[i]['late_boxes'] else '')
     cells=[label]
     for key,scale,_,_ in columns:
         value=m[i][key]/scale
@@ -49,7 +50,7 @@ values=np.array([[m[i]['H']/60,m[i]['D']/60,m[i]['L'],m[i]['N'],m[i]['E'],m[i]['
 score=(values.max(0)-values)/np.maximum(values.ptp(0) if hasattr(values,'ptp') else np.ptp(values,axis=0),1e-12)
 fig,ax=plt.subplots(figsize=(9,5.5));im=ax.imshow(score,cmap='Blues',vmin=0,vmax=1,aspect='auto')
 ax.set_xticks(range(6),['加权平均\n交付 / min','最后交付\n/ min','加权逾期\n/ 加权h','架次','能耗 / kWh','返航 / min']);ax.xaxis.tick_top()
-ax.set_yticks(range(12),[i+(' *' if m[i]['late_boxes'] else '') for i in ids])
+ax.set_yticks(range(12),[display_id[i]+(' *' if m[i]['late_boxes'] else '') for i in ids])
 for j in range(12):
     for k in range(6):ax.text(k,j,f'{values[j,k]:.0f}' if k==3 else f'{values[j,k]:.2f}',ha='center',va='center',color='white' if score[j,k]>.65 else '#111111',fontsize=10)
 ax.axhline(7.5,color='white',lw=3);fig.colorbar(im,ax=ax,pad=.025,label='列内相对表现（越深越好）',shrink=.8)
@@ -61,11 +62,15 @@ for i in ids:
     if i=='R3':continue
     r=m[i];c='#B3492C' if r['late_boxes'] else '#245D82'
     ax.scatter(r['T']/60,r['E'],s=65 if i!='R1' else 115,c=c,marker='s' if r['late_boxes'] else 'o',edgecolor='white',zorder=3)
-    label=('R2/R3' if i=='R2' else i)+f" ({r['N']})"
+    label=('R2/R3' if i=='R2' else display_id[i])+f" ({r['N']})"
     ax.annotate(label,(r['T']/60,r['E']),xytext=offset[i],textcoords='offset points',fontsize=9,arrowprops={'arrowstyle':'-','color':'#888','lw':.5})
 ax.set(xlabel='最后返航时间 / min',ylabel='运输能耗 / kWh',xlim=(88,232),ylim=(56.8,70.6));ax.grid(alpha=.2)
 ax.legend(handles=[Line2D([],[],marker='o',color='#245D82',ls='',label='全部按期'),Line2D([],[],marker='s',color='#B3492C',ls='',label='普通物资逾期')],loc='upper right');ax.set_title('标签括号内为架次；各指标取舍按政策解释',fontsize=10)
 save(fig,'q2_policy_tradeoff')
+
+if '--comparison-only' in sys.argv:
+    print('Updated comparison labels only; original campaign01 results retained.')
+    raise SystemExit(0)
 
 # Grey DEM under actual planar flight segments; coordinates in local kilometres.
 wb=load_workbook(ROOT/'dataset/无人机应急物资运输基础数据/调度中心与服务区.xlsx',data_only=True)
