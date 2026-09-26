@@ -1,0 +1,32 @@
+[
+  {
+    "name": "roadmap",
+    "approved_visual_pixels_identical": true,
+    "size": [
+      0.0,
+      0.0,
+      467.7165222167969,
+      354.3307189941406
+    ]
+  },
+  {
+    "name": "q1_reserve_boundaries",
+    "approved_visual_pixels_identical": true,
+    "size": [
+      0.0,
+      0.0,
+      467.7165222167969,
+      320.3149719238281
+    ]
+  },
+  {
+    "name": "q4_results",
+    "approved_visual_pixels_identical": true,
+    "size": [
+      0.0,
+      0.0,
+      467.7165222167969,
+      340.157470703125
+    ]
+  }
+]

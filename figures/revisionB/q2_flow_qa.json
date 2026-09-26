@@ -1,0 +1,12 @@
+{
+  "name": "q2_flow",
+  "size_mm": [
+    165.0,
+    110.0
+  ],
+  "text_outside_canvas": [],
+  "missing_glyphs": [],
+  "forbidden_visible_terms": [],
+  "svg_editable_text": true,
+  "pdf_sha256": "7022b736e4123635eb52bf4a1a32bd61c7eaf4a200e4ed0e5b2dc1f4e2c9f0cb"
+}

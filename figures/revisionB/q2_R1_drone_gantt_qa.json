@@ -1,0 +1,54 @@
+{
+  "name": "q2_R1_drone_gantt",
+  "size_mm": [
+    165.0,
+    115.99999999999999
+  ],
+  "text_outside_canvas": [],
+  "missing_glyphs": [],
+  "forbidden_visible_terms": [],
+  "svg_editable_text": true,
+  "pdf_sha256": "c02a8c6a534747c7a6acbfbbab17d96a01ae7adea1f619c544c7438573fc6472",
+  "numerical_checks": {
+    "resources": 8,
+    "trips": 23,
+    "overlaps": [],
+    "Cmax_min": 95.74090564790943,
+    "last_available_min": 95.74090564790943,
+    "half_open_intervals": true,
+    "schedule": "pre-selection R1",
+    "axis_origin_min": 0,
+    "resource_type_counts": {
+      "A": 4,
+      "B": 2,
+      "C": 2
+    }
+  },
+  "visual_review": {
+    "status": "passed",
+    "reviewer": "figures subagent and root",
+    "checks": [
+      "Full-size color PNG viewed",
+      "No label overlap or crop",
+      "True time axes and no fabricated uncertainty",
+      "Grayscale redundancy: line styles, marker shapes, entity IDs or hatching as applicable"
+    ],
+    "date": "2026-09-26"
+  },
+  "pdf_page_mm": [
+    164.99999533759222,
+    116.0000038994683
+  ],
+  "pdf_text_size_range_pt": [
+    8.0,
+    13.0
+  ],
+  "tiff_px": [
+    3897,
+    2740
+  ],
+  "tiff_dpi": [
+    600.0,
+    600.0
+  ]
+}

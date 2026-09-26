@@ -1,0 +1,12 @@
+{
+  "name": "q1_reserve_boundaries",
+  "size_mm": [
+    165.0,
+    113.0
+  ],
+  "text_outside_canvas": [],
+  "missing_glyphs": [],
+  "forbidden_visible_terms": [],
+  "svg_editable_text": true,
+  "pdf_sha256": "d710d70e8a31064a936f62b72da983fb2f8835ff688957fd079bbe5cdd0de70d"
+}

@@ -1,0 +1,318 @@
+{
+  "figures": [
+    {
+      "name": "q2_delivery_improvement",
+      "size_mm": [
+        165.0,
+        149.0
+      ],
+      "text_outside_canvas": [],
+      "missing_glyphs": [],
+      "forbidden_visible_terms": [],
+      "svg_editable_text": true,
+      "pdf_sha256": "eea18fec395987088ab1af18d6d17a585804a044737091b59e099d19066c3852",
+      "numerical_checks": {
+        "boxes": 80,
+        "earlier": 14,
+        "later": 5,
+        "unchanged": 61,
+        "sign": "pre-selection minus post-selection",
+        "weighted_mean_gain_s": 26.914134630766057,
+        "empirical_cumulative_steps": true
+      },
+      "visual_review": {
+        "status": "passed",
+        "reviewer": "figures subagent and root",
+        "checks": [
+          "Full-size color PNG viewed",
+          "No label overlap or crop",
+          "True time axes and no fabricated uncertainty",
+          "Grayscale redundancy: line styles, marker shapes, entity IDs or hatching as applicable"
+        ],
+        "date": "2026-09-26"
+      },
+      "pdf_page_mm": [
+        164.99999533759222,
+        149.00000296698676
+      ],
+      "pdf_text_size_range_pt": [
+        8.0,
+        13.0
+      ],
+      "tiff_px": [
+        3897,
+        3519
+      ],
+      "tiff_dpi": [
+        600.0,
+        600.0
+      ]
+    },
+    {
+      "name": "q2_robustness",
+      "size_mm": [
+        165.0,
+        114.0
+      ],
+      "text_outside_canvas": [],
+      "missing_glyphs": [],
+      "forbidden_visible_terms": [],
+      "svg_editable_text": true,
+      "pdf_sha256": "c08ba4268dddd83c6abc9cedc464089a161b77d156c13d825f6a0f5f94ac19fc",
+      "numerical_checks": {
+        "increments_pct": [
+          0.0,
+          0.01,
+          0.1,
+          0.12,
+          0.13
+        ],
+        "repair_feasible": [
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "energy_headroom_pct": 0.12344976886478065,
+        "cost_for_energy_infeasible_case_excluded": true,
+        "interpolation": false,
+        "cost_s_at_0_10pct": 0.9525086901994655
+      },
+      "visual_review": {
+        "status": "passed",
+        "reviewer": "figures subagent and root",
+        "checks": [
+          "Full-size color PNG viewed",
+          "No label overlap or crop",
+          "True time axes and no fabricated uncertainty",
+          "Grayscale redundancy: line styles, marker shapes, entity IDs or hatching as applicable"
+        ],
+        "date": "2026-09-26"
+      },
+      "pdf_page_mm": [
+        164.99999533759222,
+        113.99999677870008
+      ],
+      "pdf_text_size_range_pt": [
+        8.0,
+        13.0
+      ],
+      "tiff_px": [
+        3897,
+        2692
+      ],
+      "tiff_dpi": [
+        600.0,
+        600.0
+      ]
+    },
+    {
+      "name": "q2_R1_routes",
+      "size_mm": [
+        165.0,
+        139.0
+      ],
+      "text_outside_canvas": [],
+      "missing_glyphs": [],
+      "forbidden_visible_terms": [],
+      "svg_editable_text": true,
+      "pdf_sha256": "3de4a64c04c6e79258fc1fd84066a10c61ef02963ff28c85d41cc837d093b424",
+      "numerical_checks": {
+        "unique_type_edges": 26,
+        "nodes": 16,
+        "trip_counts": {
+          "A": 11,
+          "B": 6,
+          "C": 6
+        },
+        "geographic_coordinates": "WGS84",
+        "terrain_visualization": "q2_route_terrain_visualization.npz",
+        "scale_m": 2000,
+        "duplicate_same_type_edges_merged": true,
+        "terrain_range_m": [
+          118.0,
+          746.0787353515625
+        ],
+        "terrain_color_range_m": [
+          0,
+          800
+        ],
+        "terrain_color_clipping_pixels": 0
+      },
+      "visual_review": {
+        "status": "passed",
+        "reviewer": "figures subagent and root",
+        "checks": [
+          "Full-size color PNG viewed",
+          "No label overlap or crop",
+          "True time axes and no fabricated uncertainty",
+          "Grayscale redundancy: line styles, marker shapes, entity IDs or hatching as applicable"
+        ],
+        "date": "2026-09-26"
+      },
+      "pdf_page_mm": [
+        164.99999533759222,
+        138.9999996609158
+      ],
+      "pdf_text_size_range_pt": [
+        8.0,
+        13.0
+      ],
+      "tiff_px": [
+        3897,
+        3283
+      ],
+      "tiff_dpi": [
+        600.0,
+        600.0
+      ]
+    },
+    {
+      "name": "q2_R1_drone_gantt",
+      "size_mm": [
+        165.0,
+        115.99999999999999
+      ],
+      "text_outside_canvas": [],
+      "missing_glyphs": [],
+      "forbidden_visible_terms": [],
+      "svg_editable_text": true,
+      "pdf_sha256": "c02a8c6a534747c7a6acbfbbab17d96a01ae7adea1f619c544c7438573fc6472",
+      "numerical_checks": {
+        "resources": 8,
+        "trips": 23,
+        "overlaps": [],
+        "Cmax_min": 95.74090564790943,
+        "last_available_min": 95.74090564790943,
+        "half_open_intervals": true,
+        "schedule": "pre-selection R1",
+        "axis_origin_min": 0,
+        "resource_type_counts": {
+          "A": 4,
+          "B": 2,
+          "C": 2
+        }
+      },
+      "visual_review": {
+        "status": "passed",
+        "reviewer": "figures subagent and root",
+        "checks": [
+          "Full-size color PNG viewed",
+          "No label overlap or crop",
+          "True time axes and no fabricated uncertainty",
+          "Grayscale redundancy: line styles, marker shapes, entity IDs or hatching as applicable"
+        ],
+        "date": "2026-09-26"
+      },
+      "pdf_page_mm": [
+        164.99999533759222,
+        116.0000038994683
+      ],
+      "pdf_text_size_range_pt": [
+        8.0,
+        13.0
+      ],
+      "tiff_px": [
+        3897,
+        2740
+      ],
+      "tiff_dpi": [
+        600.0,
+        600.0
+      ]
+    },
+    {
+      "name": "q2_R1_battery_gantt",
+      "size_mm": [
+        165.0,
+        148.0
+      ],
+      "text_outside_canvas": [],
+      "missing_glyphs": [],
+      "forbidden_visible_terms": [],
+      "svg_editable_text": true,
+      "pdf_sha256": "6a4cb3970b968658dbbaae2b2b5650a00b901e9ebc0b26d0911af69df226748d",
+      "numerical_checks": {
+        "resources": 14,
+        "trips": 23,
+        "overlaps": [],
+        "Cmax_min": 95.74090564790943,
+        "last_available_min": 136.36408121120607,
+        "half_open_intervals": true,
+        "schedule": "pre-selection R1",
+        "axis_origin_min": 0,
+        "resource_type_counts": {
+          "A": 6,
+          "B": 4,
+          "C": 4
+        }
+      },
+      "visual_review": {
+        "status": "passed",
+        "reviewer": "figures subagent and root",
+        "checks": [
+          "Full-size color PNG viewed",
+          "No label overlap or crop",
+          "True time axes and no fabricated uncertainty",
+          "Grayscale redundancy: line styles, marker shapes, entity IDs or hatching as applicable"
+        ],
+        "date": "2026-09-26"
+      },
+      "pdf_page_mm": [
+        164.99999533759222,
+        147.99999940660265
+      ],
+      "pdf_text_size_range_pt": [
+        8.0,
+        13.0
+      ],
+      "tiff_px": [
+        3897,
+        3496
+      ],
+      "tiff_dpi": [
+        600.0,
+        600.0
+      ]
+    }
+  ],
+  "inputs_sha256": {
+    "q2_delivery_improvement.csv": "3ed64a87beec5cebbee8e098ce999d044930d5210922bd5ac786f960ce7e5f2a",
+    "q2_robustness.csv": "1a30dd23dea6f51de9e308e280defeb112f3d89ffb972bb74b7cfda28a9aa182",
+    "q2_R1_routes.csv": "cffdd430556e2b3496465aa1f2e76c3fd3c8897b880da81939f91fa5933b7266",
+    "q2_R1_drone_gantt.csv": "d1f5d81b1f162855272069072119a09d09f1eb53622ef9ad537f9a864a9a3399",
+    "q2_R1_battery_gantt.csv": "482f841ccfe8d2f6a88870556c476f7fbfd4cac6fbfcdf41a57de058b1f73eb0",
+    "q2_evidence.json": "ddf108df701deeb3732c8bf3a3f36001648b2aafa5de8ed93912720a90ec7769",
+    "q2_route_terrain_visualization.npz": "a43ef918144531296c657af67b03b928f96ca3a73c99432b67e32e8ce302338c",
+    "q2_route_terrain_visualization.json": "be9843e424b5361b7b0a3f25be8a6f13db36336d03a172bcb2d6bc490641af15"
+  },
+  "font_sizes_pt": {
+    "title": 13,
+    "key_number": 12,
+    "body": 9,
+    "secondary": 8
+  },
+  "scope": "Five Q2 quantitative figures; no Q3 assets or manuscript source accessed",
+  "notes": "Offline rebuild uses source_data, including a cropped terrain visualization array. No Nature skill used.",
+  "visual_iteration_notes": [
+    "Delivery direction labels moved above plot to avoid xlabel overlap",
+    "Energy-infeasible case removed from quantitative repair-cost axes",
+    "Terrain color scale expanded to 0–800 m; no terrain pixel saturates"
+  ],
+  "offline_rebuild": {
+    "command": "python scripts/figures_b_20260926/q2_charts.py",
+    "python_packages": [
+      "numpy",
+      "matplotlib",
+      "Pillow",
+      "pyproj"
+    ],
+    "local_dependencies": [
+      "scripts/figures_b_20260926/style_b.py",
+      "paper/figures/revisionB/source_data"
+    ],
+    "raw_dataset_required": false,
+    "terrain": "q2_route_terrain_visualization.npz is a visualization array with bounds and CRS metadata; it does not reconstruct the raw DEM"
+  }
+}
