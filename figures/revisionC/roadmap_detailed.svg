@@ -1,0 +1,389 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="467.716535pt" height="657.637795pt" viewBox="0 0 467.716535 657.637795" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-09-26T20:32:49.871683</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 657.637795 
+L 467.716535 657.637795 
+L 467.716535 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 2.834646 76.535433 
+L 464.88189 76.535433 
+L 464.88189 2.834646 
+L 2.834646 2.834646 
+z
+" clip-path="url(#p286ba33d18)" style="fill: #f0f3f5; stroke: #d7dde2; stroke-width: 0.65; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 233.858268 78.532004 
+Q 233.858268 83.61998 233.858268 87.589922 
+" clip-path="url(#p286ba33d18)" style="fill: none; stroke: #78818a; stroke-linecap: round"/>
+    <path d="M 235.258268 84.789922 
+L 233.858268 87.589922 
+L 232.458268 84.789922 
+z
+" clip-path="url(#p286ba33d18)" style="fill: #78818a; stroke: #78818a; stroke-linecap: round"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 2.834646 204.094488 
+L 464.88189 204.094488 
+L 464.88189 90.708661 
+L 2.834646 90.708661 
+z
+" clip-path="url(#p286ba33d18)" style="fill: #ffffff; stroke: #285880; stroke-width: 0.65; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 2.834646 113.385827 
+L 464.88189 113.385827 
+L 464.88189 90.708661 
+L 2.834646 90.708661 
+z
+" clip-path="url(#p286ba33d18)" style="fill: #285880; stroke: #285880; stroke-width: 0.65; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 146.564192 151.653543 
+Q 153.070867 151.653543 158.627213 151.653543 
+" clip-path="url(#p286ba33d18)" style="fill: none; stroke: #285880; stroke-width: 0.85; stroke-linecap: round"/>
+    <path d="M 155.827213 150.253543 
+L 158.627213 151.653543 
+L 155.827213 153.053543 
+z
+" clip-path="url(#p286ba33d18)" style="fill: #285880; stroke: #285880; stroke-width: 0.85; stroke-linecap: round"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 302.469703 151.653543 
+Q 308.976378 151.653543 314.532725 151.653543 
+" clip-path="url(#p286ba33d18)" style="fill: none; stroke: #285880; stroke-width: 0.85; stroke-linecap: round"/>
+    <path d="M 311.732725 150.253543 
+L 314.532725 151.653543 
+L 311.732725 153.053543 
+z
+" clip-path="url(#p286ba33d18)" style="fill: #285880; stroke: #285880; stroke-width: 0.85; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 2.834646 351.496063 
+L 464.88189 351.496063 
+L 464.88189 229.606299 
+L 2.834646 229.606299 
+z
+" clip-path="url(#p286ba33d18)" style="fill: #ffffff; stroke: #187b80; stroke-width: 0.65; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 2.834646 252.283465 
+L 464.88189 252.283465 
+L 464.88189 229.606299 
+L 2.834646 229.606299 
+z
+" clip-path="url(#p286ba33d18)" style="fill: #187b80; stroke: #187b80; stroke-width: 0.65; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 146.564192 294.80315 
+Q 153.070867 294.80315 158.627213 294.80315 
+" clip-path="url(#p286ba33d18)" style="fill: none; stroke: #187b80; stroke-width: 0.85; stroke-linecap: round"/>
+    <path d="M 155.827213 293.40315 
+L 158.627213 294.80315 
+L 155.827213 296.20315 
+z
+" clip-path="url(#p286ba33d18)" style="fill: #187b80; stroke: #187b80; stroke-width: 0.85; stroke-linecap: round"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 302.469703 294.80315 
+Q 308.976378 294.80315 314.532725 294.80315 
+" clip-path="url(#p286ba33d18)" style="fill: none; stroke: #187b80; stroke-width: 0.85; stroke-linecap: round"/>
+    <path d="M 311.732725 293.40315 
+L 314.532725 294.80315 
+L 311.732725 296.20315 
+z
+" clip-path="url(#p286ba33d18)" style="fill: #187b80; stroke: #187b80; stroke-width: 0.85; stroke-linecap: round"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 2.834646 513.070866 
+L 464.88189 513.070866 
+L 464.88189 379.84252 
+L 2.834646 379.84252 
+z
+" clip-path="url(#p286ba33d18)" style="fill: #ffffff; stroke: #b8783c; stroke-width: 0.65; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 2.834646 402.519685 
+L 464.88189 402.519685 
+L 464.88189 379.84252 
+L 2.834646 379.84252 
+z
+" clip-path="url(#p286ba33d18)" style="fill: #b8783c; stroke: #b8783c; stroke-width: 0.65; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 146.564192 450.708661 
+Q 153.070867 450.708661 158.627213 450.708661 
+" clip-path="url(#p286ba33d18)" style="fill: none; stroke: #b8783c; stroke-width: 0.85; stroke-linecap: round"/>
+    <path d="M 155.827213 449.308661 
+L 158.627213 450.708661 
+L 155.827213 452.108661 
+z
+" clip-path="url(#p286ba33d18)" style="fill: #b8783c; stroke: #b8783c; stroke-width: 0.85; stroke-linecap: round"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 302.469703 450.708661 
+Q 308.976378 450.708661 314.532725 450.708661 
+" clip-path="url(#p286ba33d18)" style="fill: none; stroke: #b8783c; stroke-width: 0.85; stroke-linecap: round"/>
+    <path d="M 311.732725 449.308661 
+L 314.532725 450.708661 
+L 311.732725 452.108661 
+z
+" clip-path="url(#p286ba33d18)" style="fill: #b8783c; stroke: #b8783c; stroke-width: 0.85; stroke-linecap: round"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 2.834646 654.80315 
+L 464.88189 654.80315 
+L 464.88189 541.417323 
+L 2.834646 541.417323 
+z
+" clip-path="url(#p286ba33d18)" style="fill: #ffffff; stroke: #7862a3; stroke-width: 0.65; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 2.834646 564.094488 
+L 464.88189 564.094488 
+L 464.88189 541.417323 
+L 2.834646 541.417323 
+z
+" clip-path="url(#p286ba33d18)" style="fill: #7862a3; stroke: #7862a3; stroke-width: 0.65; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 146.564192 602.362205 
+Q 153.070867 602.362205 158.627213 602.362205 
+" clip-path="url(#p286ba33d18)" style="fill: none; stroke: #7862a3; stroke-width: 0.85; stroke-linecap: round"/>
+    <path d="M 155.827213 600.962205 
+L 158.627213 602.362205 
+L 155.827213 603.762205 
+z
+" clip-path="url(#p286ba33d18)" style="fill: #7862a3; stroke: #7862a3; stroke-width: 0.85; stroke-linecap: round"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 302.469703 602.362205 
+Q 308.976378 602.362205 314.532725 602.362205 
+" clip-path="url(#p286ba33d18)" style="fill: none; stroke: #7862a3; stroke-width: 0.85; stroke-linecap: round"/>
+    <path d="M 311.732725 600.962205 
+L 314.532725 602.362205 
+L 311.732725 603.762205 
+z
+" clip-path="url(#p286ba33d18)" style="fill: #7862a3; stroke: #7862a3; stroke-width: 0.85; stroke-linecap: round"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 233.858268 206.096941 
+Q 233.858268 216.851497 233.858268 226.488018 
+" clip-path="url(#p286ba33d18)" style="fill: none; stroke: #78818a; stroke-linecap: round"/>
+    <path d="M 235.258268 223.688018 
+L 233.858268 226.488018 
+L 232.458268 223.688018 
+z
+" clip-path="url(#p286ba33d18)" style="fill: #78818a; stroke: #78818a; stroke-linecap: round"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 233.858268 353.492633 
+Q 233.858268 365.668841 233.858268 376.727015 
+" clip-path="url(#p286ba33d18)" style="fill: none; stroke: #78818a; stroke-linecap: round"/>
+    <path d="M 235.258268 373.927015 
+L 233.858268 376.727015 
+L 232.458268 373.927015 
+z
+" clip-path="url(#p286ba33d18)" style="fill: #78818a; stroke: #78818a; stroke-linecap: round"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 233.858268 515.067437 
+Q 233.858268 527.243644 233.858268 538.301818 
+" clip-path="url(#p286ba33d18)" style="fill: none; stroke: #78818a; stroke-linecap: round"/>
+    <path d="M 235.258268 535.501818 
+L 233.858268 538.301818 
+L 232.458268 535.501818 
+z
+" clip-path="url(#p286ba33d18)" style="fill: #78818a; stroke: #78818a; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 14.173228 181.417323 
+L 453.543307 181.417323 
+" clip-path="url(#p286ba33d18)" style="fill: none; stroke: #d7dde2; stroke-width: 0.6; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 14.173228 328.818898 
+L 453.543307 328.818898 
+" clip-path="url(#p286ba33d18)" style="fill: none; stroke: #d7dde2; stroke-width: 0.6; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 14.173228 490.393701 
+L 453.543307 490.393701 
+" clip-path="url(#p286ba33d18)" style="fill: none; stroke: #d7dde2; stroke-width: 0.6; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 14.173228 632.125984 
+L 453.543307 632.125984 
+" clip-path="url(#p286ba33d18)" style="fill: none; stroke: #d7dde2; stroke-width: 0.6; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #26323f" x="14.173228" y="20.484437" transform="rotate(-0 14.173228 20.484437)">共同输入与物理计算</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 8.3px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #26323f" x="14.173228" y="39.74437" transform="rotate(-0 14.173228 39.74437)">80箱需求与时限 · 15个服务区 · DEM · 三型运输机 · 电池 · 中继与链路参数</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 8.3px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #26323f" x="14.173228" y="62.441637" transform="rotate(-0 14.173228 62.441637)">穿越像元 → 地形净空与三阶段飞行 → 逐段剩余载荷与能耗 → SOC及充电占用</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #ffffff" x="14.173228" y="105.359627" transform="rotate(-0 14.173228 105.359627)">01  单点往返：安全载荷与整箱组批</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #285880" x="14.173228" y="129.288217" transform="rotate(-0 14.173228 129.288217)">可行批次</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 8.2px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; fill: #26323f" transform="translate(14.173228 144.719058)">往返能耗单调性</text>
+    <text style="font-size: 8.2px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; fill: #26323f" transform="translate(14.173228 157.374845)">二分安全载荷</text>
+    <text style="font-size: 8.2px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; fill: #26323f" transform="translate(14.173228 170.031273)">枚举机型与非空箱组</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #285880" x="170.07874" y="129.279076" transform="rotate(-0 170.07874 129.279076)">精确求解</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 8.2px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; fill: #26323f" transform="translate(170.07874 144.719058)">逐区状态压缩DP</text>
+    <text style="font-size: 8.2px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; fill: #26323f" transform="translate(170.07874 157.342814)">同状态非支配筛选</text>
+    <text style="font-size: 8.2px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; fill: #26323f" transform="translate(170.07874 170.026789)">跨区合并完整前沿</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #285880" x="325.984252" y="129.301576" transform="rotate(-0 325.984252 129.301576)">结果与核验</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 8.2px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; fill: #26323f" transform="translate(325.984252 144.65948)">质量／体积／SOC</text>
+    <text style="font-size: 8.2px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; fill: #26323f" transform="translate(325.984252 157.35883)">18架次下界与构造</text>
+    <text style="font-size: 8.2px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; fill: #26323f" transform="translate(325.984252 170.03896)">余量扫描及单箱边界</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 7.8px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #285880" x="14.173228" y="195.501749" transform="rotate(-0 14.173228 195.501749)">输出：Q1-C1／C2；架次、能耗、累计作业量及安全余量边界</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #ffffff" x="14.173228" y="244.252069" transform="rotate(-0 14.173228 244.252069)">02  多点运输：路线选择与共享资源排程</text>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #187b80" x="14.173228" y="272.424464" transform="rotate(-0 14.173228 272.424464)">候选与时限</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 8.2px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; fill: #26323f" transform="translate(14.173228 287.828946)">箱数组合＋访问顺序</text>
+    <text style="font-size: 8.2px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; fill: #26323f" transform="translate(14.173228 300.480248)">逐点交付偏移</text>
+    <text style="font-size: 8.2px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; fill: #26323f" transform="translate(14.173228 313.176395)">医疗／首批／普通时限</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #187b80" x="170.07874" y="272.433604" transform="rotate(-0 170.07874 272.433604)">联合求解</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 8.2px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; fill: #26323f" transform="translate(170.07874 287.864821)">机体、电池独立建链</text>
+    <text style="font-size: 8.2px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; fill: #26323f" transform="translate(170.07874 300.452702)">MILP逐阶段优化</text>
+    <text style="font-size: 8.2px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; fill: #26323f" transform="translate(170.07874 313.176395)">比较十种政策目标</text>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #187b80" x="325.984252" y="272.428682" transform="rotate(-0 325.984252 272.428682)">解码与核验</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 8.2px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; fill: #26323f" transform="translate(325.984252 287.872508)">还原80箱及设备编号</text>
+    <text style="font-size: 8.2px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; fill: #26323f" transform="translate(325.984252 300.484733)">核验充电接续与时限</text>
+    <text style="font-size: 8.2px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; fill: #26323f" transform="translate(325.984252 313.204582)">能耗扰动后再排程</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 7.8px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #187b80" x="14.173228" y="342.90698" transform="rotate(-0 14.173228 342.90698)">输出：交付与返航指标、能源代价、逐箱和逐台设备时刻表</text>
+   </g>
+   <g id="text_20">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #ffffff" x="14.173228" y="394.489032" transform="rotate(-0 14.173228 394.489032)">03  连续通信：运输与中继联合调度</text>
+   </g>
+   <g id="text_21">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #b8783c" x="14.173228" y="428.329975" transform="rotate(-0 14.173228 428.329975)">路线与站点</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 8.2px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; fill: #26323f" transform="translate(14.173228 443.722286)">Q2-C1运输邻域候选</text>
+    <text style="font-size: 8.2px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; fill: #26323f" transform="translate(14.173228 456.413948)">节点／中点／地形锚点</text>
+    <text style="font-size: 8.2px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; fill: #26323f" transform="translate(14.173228 469.110094)">300 m高度启发式初筛</text>
+   </g>
+   <g id="text_23">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #b8783c" x="170.07874" y="428.338413" transform="rotate(-0 170.07874 428.338413)">认证与排程</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 8.2px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; fill: #26323f" transform="translate(170.07874 443.726129)">双向预算＋区间上界</text>
+    <text style="font-size: 8.2px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; fill: #26323f" transform="translate(170.07874 456.418432)">地形包络／递归二分</text>
+    <text style="font-size: 8.2px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; fill: #26323f" transform="translate(170.07874 469.090235)">联合安排出动和服务</text>
+   </g>
+   <g id="text_25">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #b8783c" x="325.984252" y="428.339116" transform="rotate(-0 325.984252 428.339116)">全程复核</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 8.2px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; fill: #26323f" transform="translate(325.984252 443.762004)">运输与中继资源排他</text>
+    <text style="font-size: 8.2px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; fill: #26323f" transform="translate(325.984252 456.429963)">逐箱时限、SOC与能耗</text>
+    <text style="font-size: 8.2px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; fill: #26323f" transform="translate(325.984252 469.08575)">区间证书及最紧裕量</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 7.8px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #b8783c" x="14.173228" y="504.470815" transform="rotate(-0 14.173228 504.470815)">输出：Q3-C4，22个运输＋5个中继任务；1287个区间通过认证</text>
+   </g>
+   <g id="text_28">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #ffffff" x="14.173228" y="556.109851" transform="rotate(-0 14.173228 556.109851)">04  固定任务分区：最低独立配置与均衡代价</text>
+   </g>
+   <g id="text_29">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #7862a3" x="14.173228" y="579.987737" transform="rotate(-0 14.173228 579.987737)">分区与复制</text>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 8.2px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; fill: #26323f" transform="translate(14.173228 595.391204)">多点联系传递闭包</text>
+    <text style="font-size: 8.2px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; fill: #26323f" transform="translate(14.173228 608.079663)">形成10个不可拆单元</text>
+    <text style="font-size: 8.2px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; fill: #26323f" transform="translate(14.173228 620.739294)">跨组中继按需复制</text>
+   </g>
+   <g id="text_31">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #7862a3" x="170.07874" y="580.014456" transform="rotate(-0 170.07874 580.014456)">完整枚举</text>
+   </g>
+   <g id="text_32">
+    <text style="font-size: 8.2px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; fill: #26323f" transform="translate(170.07874 595.395688)">两组511／三组9330种</text>
+    <text style="font-size: 8.2px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; fill: #26323f" transform="translate(170.07874 608.05596)">各型占用区间峰值</text>
+    <text style="font-size: 8.2px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; fill: #26323f" transform="translate(170.07874 620.768122)">构造达到峰值的编号</text>
+   </g>
+   <g id="text_33">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #7862a3" x="325.984252" y="579.965941" transform="rotate(-0 325.984252 579.965941)">比较与选择</text>
+   </g>
+   <g id="text_34">
+    <text style="font-size: 8.2px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; fill: #26323f" transform="translate(325.984252 595.42772)">分型需求及库存缺口</text>
+    <text style="font-size: 8.2px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; fill: #26323f" transform="translate(325.984252 608.095679)">工作量CV与复制能耗</text>
+    <text style="font-size: 8.2px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; fill: #26323f" transform="translate(325.984252 620.731606)">均衡阈值敏感性</text>
+   </g>
+   <g id="text_35">
+    <text style="font-size: 7.8px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #7862a3" x="14.173228" y="646.195176" transform="rotate(-0 14.173228 646.195176)">输出：两组／三组配置、1／3件最低缺口及均衡要求下的增配代价</text>
+   </g>
+   <g id="text_36">
+    <text style="font-size: 7.7px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #78818a" x="246.614173" y="219.550206" transform="rotate(-0 246.614173 219.550206)">单点方案作为构造基础，允许重新组批</text>
+   </g>
+   <g id="text_37">
+    <text style="font-size: 7.7px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #78818a" x="246.614173" y="368.353463" transform="rotate(-0 246.614173 368.353463)">以Q2-C1生成运输邻域，再联合调整时刻</text>
+   </g>
+   <g id="text_38">
+    <text style="font-size: 7.7px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #78818a" x="246.614173" y="529.947516" transform="rotate(-0 246.614173 529.947516)">冻结Q3-C4的路线、任务时刻与通信关系</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p286ba33d18">
+   <rect x="0" y="-0" width="467.716535" height="657.637795"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -1,0 +1,124 @@
+\begingroup\small
+\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}p{0.29\textwidth}p{0.55\textwidth}p{0.10\textwidth}@{}}
+\caption{全文符号及含义}\label{tab:symbols}\\
+\toprule 符号 & 含义 & 单位\\\midrule\endfirsthead
+\multicolumn{3}{c}{表\thetable\quad 全文符号及含义（续）}\\
+\toprule 符号 & 含义 & 单位\\\midrule\endhead
+\midrule\multicolumn{3}{r}{续下页}\\\endfoot
+\bottomrule\endlastfoot
+\multicolumn{3}{l}{\textbf{公共索引、任务与物理模型}}\\*
+$B,b$ & 全部货箱集合及货箱索引 & —\\
+$i,j;\ g,p$ & 节点或服务区索引；运输机型、架次索引 & —\\
+$g(p)$ & 架次$p$使用的运输机型 & —\\
+$m_b,v_b$ & 货箱$b$的质量、体积 & kg；m$^3$\\
+$Q_g,V_g,M_g$ & 机型$g$的额定载荷、货舱容量、含电池空载质量 & kg；m$^3$；kg\\
+$d_{ij},\mathcal C_{ij}$ & 航段水平测地距离、穿越的DEM像元集合 & m；—\\
+$z_i,z_j,z_c$ & 起终点作业海拔、像元$c$的地形高程 & m\\
+$H_{ij},h^+_{ij},h^-_{ij}$ & 巡航海拔、起点爬升高度、终点下降高度 & m\\
+$v_g^\uparrow,v_g^c,v_g^\downarrow$ & 爬升、巡航、下降速度 & m/s\\
+$t_{gij}$ & 机型$g$飞行航段$i\to j$的时间 & s\\
+$q,q_{pij}$ & 当前载荷、架次$p$在航段$i\to j$的剩余载荷 & kg\\
+$L_g(q),L_g^0,L_g^F$ & 载荷$q$下等效航程、空载与满载标准航程 & m\\
+$E_g^{\rm use},\rho_g,\eta_g$ & 满电可用能量、返航余量比例、爬升效率 & kWh；—\\
+$E_{gij}(q)$ & 对应载荷下的航段总能耗 & kWh\\
+$E^{\rm hor}_{gij}(q),E^{\rm up}_{gij}(q)$ & 水平巡航能耗、爬升附加能耗 & kWh\\
+$n_p,m_p$ & 架次$p$运输的箱数、停靠服务区数 & 箱；个\\
+$t_g^{\rm prep},t_g^{\rm load}$ & 固定准备时间、每箱装载时间 & s\\
+$t_g^{\rm hand},t_g^{\rm box}$ & 每次停靠基础交接时间、每箱附加交接时间 & s\\
+$a_p,T_p,E_p,s_p$ & 准备开始时刻、总作业时长、总能耗、返航SOC & s；s；kWh；—\\
+$s,T_g^{\rm full},\tau_g(s)$ & 电量比例、等效完全充电时间、由$s$充满所需时间 & —；s\\
+\midrule\multicolumn{3}{l}{\textbf{问题一：单点安全载荷与完整组批}}\\*
+$F_{gi}(q)$ & 机型$g$向$i$运送$q$时的往返能耗 & kWh\\
+$q^{\max}_{gi},P^{\rm safe}_{i,g}$ & 同一机型与服务区的最大安全载荷（等价记法） & kg\\
+$\rho$ & 各机型共同采用的返航电量下限比例 & —\\
+$B_i,n_i,S_p$ & 服务区$i$的货箱集合、箱数；候选$p$的箱组 & —；箱\\
+$x_p$ & 是否选用候选架次$p$；问题二沿用 & 0/1\\
+$N,E,T;\ N_i,E_i,T_i$ & 总架次数、能耗、累计作业时间；对应单区指标 & 架次；kWh；s\\
+$\mathtt{mask},\mathtt{trip},\mathtt{full}$ & 已送集合、候选箱组、全箱集合的位掩码 & —\\
+$U,\mathrm{dp}[\mathtt{mask}]$ & 剩余货箱集合、单目标动态规划最小代价 & —\\
+$\mathcal L[\mathtt{mask}],\ell$ & 状态的非支配标签集合、其中的三指标标签 & —\\
+$\operatorname{ND},\mathrm{cost}(p)$ & 非支配筛选算子、架次在当前目标下的代价 & —\\
+$M_U$ & 状态$U$生成的候选标签数 & 个\\
+$M_i,V_i,Q_i^*,V^*$ & 单区需求质量、体积，单区最大安全载荷、最大货舱容量 & kg；m$^3$\\
+$\rho_{18}^{\max},\rho_{\rm all}^{\max}$ & 维持18架次、完成全部配送的最大共同返航余量 & —\\
+$G_j,m_j,i(j)$ & 能装下箱$j$的机型集合、该箱质量及目的地 & —；kg\\
+$\kappa,\kappa_{\max}$ & 统一能耗放大倍数、固定方案允许的最大倍数 & —\\
+\midrule\multicolumn{3}{l}{\textbf{问题二：路线、时限与双资源接续}}\\*
+$\mathcal P,\mathcal P_{ik}$ & 有限候选架次集、在$i$交付$k$类物资的候选子集 & —\\
+$k,\sigma$ & 物资类别索引、目标与时限政策索引 & —\\
+$i_0,i_1,\ldots,i_{m_p}$ & 中心与架次按顺序访问的服务区 & —\\
+$n_{pik},n_{pi},d_{ik}$ & 架次在区域类别的箱数、在该区总箱数、类别需求 & 箱\\
+$\delta_{pi},\delta_{p,i_0}$ & 从准备开始至该点交接结束、至准备装载结束的偏移 & s\\
+$q_p$ & 架次返航后的电池充电时长 & s\\
+$\theta_{ik},h_{ik}$ & 区域类别的期望时限、首批保障截止 & s\\
+$\mathcal K_\sigma,\mathcal F$ & 政策下须全部按期的区域类别集、首批保障类别集 & —\\
+$\bar t,\bar a_p$ & 模型有限时间范围、候选准备开始时刻上界 & s\\
+$y_{pik},M^{\rm first}_{pik}$ & 首批保障指派变量、解除未指派截止的充分大常数 & 0/1；s\\
+$C_b,d_b,d_b^{\rm hard}$ & 逐箱实际交付时刻、期望时限、硬截止 & s\\
+$f,\mathcal A$ & 资源族（机体或电池）、同型不同架次的连接集合 & —\\
+$z^f_{pr},\alpha_p^f,\beta_p^f$ & 资源$f$上相邻接续、链首、链尾指示 & 0/1\\
+$U_g,B_g$ & 同型运输机体库存、电池库存 & 架；组\\
+$b_p^f,M_p^{\rm air},M_p^{\rm bat}$ & 对应资源占用时长、机体和电池接续的充分大常数 & s\\
+$t,r$ & 时间变量、与$p$接续的另一架次索引 & s；—\\
+$w_b,w_{ik},W$ & 逐箱权重、区域类别权重、全部货箱权重和 & —\\
+$H,D_{\max},C_{\max}$ & 加权平均交付、最后交付、运输机最后返航时刻 & s\\
+$L$ & 加权逾期量（问题三沿用） & 加权h\\
+$\ell_{pik},\bar\ell_{pik}$ & 批次类别的逾期辅助变量及上界 & s\\
+$Q,Q^\uparrow,\overline Q_\sigma$ & 实际逾期箱数、辅助计数上界、政策允许的逾期箱数 & 箱\\
+$v_{pik}$ & 批次类别的逾期计数指示变量 & 0/1\\
+$F,\pi,J,F_{\pi_j}$ & 目标向量、优先次序、阶段数、第$j$阶段目标 & —\\
+$\xi,\Omega_\sigma$ & 全部决策变量、当前政策下的模型可行域 & —\\
+$\widehat v_h,\varepsilon_h$ & 前阶段核验目标值、该目标允许的数值容差 & 随目标\\
+$\eta$ & 问题二敏感性检验中的统一能耗增加比例 & —\\
+\midrule\multicolumn{3}{l}{\textbf{问题三：链路预算、站点与连续区间认证}}\\*
+$P_{\rm sens},P_{\rm th},M$ & 接收灵敏度、有效接收门限、预留衰落裕量 & dBm；dB\\
+$P_{t,i},P_{r,ij}(t),G_i,G_j$ & 发射功率、接收功率、两端天线增益 & dBm；dBi\\
+$L_{\rm sys},L_{ij}(t),L^{\max}$ & 系统损耗、传播损耗、双向传播损耗上限 & dB\\
+$D_{ij}(t),b_{ij}(t),m_{ij}(t)$ & 三维斜距、地形遮挡指示、带符号链路裕量 & km；0/1；dB\\
+$\mathcal G,\mathcal S,s$ & 初始候选位置集、筛选后的站点集、站点索引 & —\\
+$z_s^{\rm dem},z_s,H_{\rm agl}$ & 站点地形高程、悬停海拔、悬停离地高度 & m\\
+$m_s^{\rm bh}$ & 站点与固定网关的双向回传裕量 & dB\\
+$t^{\rm cr}_{s,o},t^{\rm cr}_{s,b}$ & 中继去程、返程的水平巡航时间 & s\\
+$h^+_{s,o},h^+_{s,b}$ & 中继去程、返程的爬升高度 & m\\
+$P_r^{\rm cr},P_r^{\rm hov},P_r^{\rm com}$ & 中继巡航、悬停、通信功率；下标$r$指中继机 & kW\\
+$m_r,g,\eta_r^\uparrow$ & 中继起飞总质量、重力加速度、爬升效率 & kg；m/s$^2$；—\\
+$E_r^{\rm use},\rho_r$ & 中继组件满电可用能量、返航余量比例 & kWh；—\\
+$t^{\rm setup},E^{\rm setup},E_s^{\rm fly}$ & 建链时长、建链能耗、站点往返飞行能耗 & s；kWh\\
+$T_{s,\max}$ & 站点允许的最大正式服务时长 & s\\
+$\mathbf P_p(t),\mathbf Q_s,A_{ps}(t)$ & 运输机位置、固定站点位置、接入链路合格指示 & —；0/1\\
+$u_s,v_s;\alpha,\beta$ & 站点一次服务起止时刻；待认证区间端点 & s\\
+$\mathcal R_p,\alpha_{pr},\beta_{pr}$ & 中继保障相对区间集及其起止偏移；$r$标识区间关联 & —；s\\
+$\mathbf P_0,\mathbf P_1,\mathbf P_m$ & 运动区间两端及中点的空间位置 & —\\
+$\Delta\lambda,\Delta\varphi,\Delta z$ & 区间两端经度差、纬度差、海拔差 & rad；m\\
+$a_\oplus,f_\oplus,R$ & WGS84长半轴、扁率、水平度量系数上界 & m；—；m\\
+$d_3,\overline D,\varepsilon_D$ & 三维距离函数、区间距离上界、距离数值保护量 & m\\
+$\overline L_{\rm fs}$ & 由区间距离上界得到的自由空间损耗上界 & dB\\
+$\mathcal F,\mathcal C,\mathcal F_c$ & 视线扫掠扇面、投影触及的像元集、像元上方扇面 & —\\
+$\mathbf X,z(\mathbf X),\underline z_c$ & 扇面内点、点的海拔、像元上方扇面的高度下界 & —；m\\
+$z_c^{\rm dem},\varepsilon_z$ & 像元地形高程、高度数值保护量 & m\\
+$\epsilon,\gamma,\delta$ & 认证最小区间长度、二分中点、排程时间网格 & s\\
+\midrule\multicolumn{3}{l}{\textbf{问题三：运输与中继联合调度}}\\*
+$\mathcal J,h,s(h),y_h$ & 中继任务副本集、任务索引、所属站点、启用变量 & —；0/1\\
+$g_h,u_h,v_h,w_h$ & 中继准备开始、建链完成、服务结束、返航时刻 & s\\
+$x_{phr}$ & 运输$p$的区间$r$是否由中继任务$h$保障 & 0/1\\
+$t_s^{\rm out},t_s^{\rm back}$ & 中继至站点的去程、返程完整飞行时间 & s\\
+$T_{\rm joint}$ & 所有运输与中继任务的最晚返航时刻 & s\\
+$E_{\rm relay},E_{\rm total}$ & 中继总能耗、运输与中继合计能耗 & kWh\\
+\midrule\multicolumn{3}{l}{\textbf{问题四：固定任务分区与独立资源配置}}\\*
+$u,k,K,c$ & 不可拆单元索引、组索引、组数、资源类别索引 & —\\
+$x_{uk},y_{hk},U_h$ & 单元归组变量、中继任务复制变量、保障单元集合 & 0/1；—\\
+$\mathcal I_{kc},s_i,e_i$ & 组$k$资源$c$的占用区间集、区间$i$起止时刻 & —；s\\
+$n_{kc},N_c,I_c,d_c$ & 组内最低配置、分型总需求、分型库存、分型正缺口 & 架或组\\
+$D,N$ & 各型正缺口合计、独立配置总件数 & 件\\
+$q$ & 峰值充分性构造中新增加的设备编号 & —\\
+$a_u,b_h$ & 单元运输作业时长之和、中继任务完整作业时长 & s\\
+$W_k,\overline W,\mathrm{CV}$ & 各组累计工作量、组均工作量、工作量变异系数 & s；—\\
+$S(10,3)$ & 10个不可拆单元划分为3个非空无标签组的数量 & 种\\
+\midrule\multicolumn{3}{l}{\textbf{通用算子及说明}}\\*
+$\mathbf1\{\cdot\},(u)_+$ & 条件指示函数、正部函数$\max(0,u)$ & —\\
+$\min_{\rm lex},\operatorname{lexmin}$ & 按指定优先次序逐项比较的字典序最小化 & —\\
+$\lceil\cdot\rceil,\lfloor\cdot\rfloor,|\cdot|$ & 向上取整、向下取整、集合元素数 & —\\
+$\&,|,\oplus;\ O(\cdot)$ & 位掩码的交、并、异或；算法渐近复杂度 & —\\
+\end{longtable}
+\endgroup

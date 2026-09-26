@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-09-26T17:35:22.014082</dc:date>
+    <dc:date>2026-09-26T20:12:01.319147</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -40,7 +40,7 @@ Q 4.818898 10.488189 4.818898 14.456693
 L 4.818898 47.905512 
 Q 4.818898 51.874016 8.787402 51.874016 
 z
-" clip-path="url(#pc25ea4f611)" style="fill: #285880; fill-opacity: 0.070588; stroke: #285880; stroke-width: 0.8; stroke-linejoin: miter"/>
+" clip-path="url(#pcc0e538b85)" style="fill: #285880; fill-opacity: 0.070588; stroke: #285880; stroke-width: 0.8; stroke-linejoin: miter"/>
    </g>
    <g id="patch_3">
     <path d="M 161.858268 51.874016 
@@ -53,7 +53,7 @@ Q 157.889764 10.488189 157.889764 14.456693
 L 157.889764 47.905512 
 Q 157.889764 51.874016 161.858268 51.874016 
 z
-" clip-path="url(#pc25ea4f611)" style="fill: #187b80; fill-opacity: 0.070588; stroke: #187b80; stroke-width: 0.8; stroke-linejoin: miter"/>
+" clip-path="url(#pcc0e538b85)" style="fill: #187b80; fill-opacity: 0.070588; stroke: #187b80; stroke-width: 0.8; stroke-linejoin: miter"/>
    </g>
    <g id="patch_4">
     <path d="M 334.771654 46.204724 
@@ -66,27 +66,27 @@ Q 330.80315 16.15748 330.80315 20.125984
 L 330.80315 42.23622 
 Q 330.80315 46.204724 334.771654 46.204724 
 z
-" clip-path="url(#pc25ea4f611)" style="fill: #187b80; fill-opacity: 0.070588; stroke: #187b80; stroke-width: 0.8; stroke-linejoin: miter"/>
+" clip-path="url(#pcc0e538b85)" style="fill: #187b80; fill-opacity: 0.070588; stroke: #187b80; stroke-width: 0.8; stroke-linejoin: miter"/>
    </g>
    <g id="patch_5">
     <path d="M 129.555626 31.181102 
 Q 141.731833 31.181102 152.957712 31.181102 
-" clip-path="url(#pc25ea4f611)" style="fill: none; stroke: #78818a; stroke-width: 0.85; stroke-linecap: round"/>
+" clip-path="url(#pcc0e538b85)" style="fill: none; stroke: #78818a; stroke-width: 0.85; stroke-linecap: round"/>
     <path d="M 150.157712 29.781102 
 L 152.957712 31.181102 
 L 150.157712 32.581102 
 z
-" clip-path="url(#pc25ea4f611)" style="fill: #78818a; stroke: #78818a; stroke-width: 0.85; stroke-linecap: round"/>
+" clip-path="url(#pcc0e538b85)" style="fill: #78818a; stroke: #78818a; stroke-width: 0.85; stroke-linecap: round"/>
    </g>
    <g id="patch_6">
     <path d="M 293.970265 31.181102 
 Q 310.392768 31.181102 325.864943 31.181102 
-" clip-path="url(#pc25ea4f611)" style="fill: none; stroke: #187b80; stroke-width: 0.85; stroke-linecap: round"/>
+" clip-path="url(#pcc0e538b85)" style="fill: none; stroke: #187b80; stroke-width: 0.85; stroke-linecap: round"/>
     <path d="M 323.064943 29.781102 
 L 325.864943 31.181102 
 L 323.064943 32.581102 
 z
-" clip-path="url(#pc25ea4f611)" style="fill: #187b80; stroke: #187b80; stroke-width: 0.85; stroke-linecap: round"/>
+" clip-path="url(#pcc0e538b85)" style="fill: #187b80; stroke: #187b80; stroke-width: 0.85; stroke-linecap: round"/>
    </g>
    <g id="patch_7">
     <path d="M 161.858268 125.574803 
@@ -99,17 +99,17 @@ Q 157.889764 84.188976 157.889764 88.15748
 L 157.889764 121.606299 
 Q 157.889764 125.574803 161.858268 125.574803 
 z
-" clip-path="url(#pc25ea4f611)" style="fill: #187b80; fill-opacity: 0.070588; stroke: #187b80; stroke-width: 0.8; stroke-linejoin: miter"/>
+" clip-path="url(#pcc0e538b85)" style="fill: #187b80; fill-opacity: 0.070588; stroke: #187b80; stroke-width: 0.8; stroke-linejoin: miter"/>
    </g>
    <g id="patch_8">
     <path d="M 223.937008 55.854838 
 Q 223.937008 68.031046 223.937008 79.256925 
-" clip-path="url(#pc25ea4f611)" style="fill: none; stroke: #78818a; stroke-width: 0.85; stroke-linecap: round"/>
+" clip-path="url(#pcc0e538b85)" style="fill: none; stroke: #78818a; stroke-width: 0.85; stroke-linecap: round"/>
     <path d="M 225.337008 76.456925 
 L 223.937008 79.256925 
 L 222.537008 76.456925 
 z
-" clip-path="url(#pc25ea4f611)" style="fill: #78818a; stroke: #78818a; stroke-width: 0.85; stroke-linecap: round"/>
+" clip-path="url(#pcc0e538b85)" style="fill: #78818a; stroke: #78818a; stroke-width: 0.85; stroke-linecap: round"/>
    </g>
    <g id="patch_9">
     <path d="M 161.858268 193.606299 
@@ -122,17 +122,17 @@ Q 157.889764 163.559055 157.889764 167.527559
 L 157.889764 189.637795 
 Q 157.889764 193.606299 161.858268 193.606299 
 z
-" clip-path="url(#pc25ea4f611)" style="fill: #b8783c; fill-opacity: 0.070588; stroke: #b8783c; stroke-width: 0.8; stroke-linejoin: miter"/>
+" clip-path="url(#pcc0e538b85)" style="fill: #b8783c; fill-opacity: 0.070588; stroke: #b8783c; stroke-width: 0.8; stroke-linejoin: miter"/>
    </g>
    <g id="patch_10">
     <path d="M 223.937008 129.556318 
 Q 223.937008 144.566937 223.937008 158.627227 
-" clip-path="url(#pc25ea4f611)" style="fill: none; stroke: #78818a; stroke-width: 0.85; stroke-linecap: round"/>
+" clip-path="url(#pcc0e538b85)" style="fill: none; stroke: #78818a; stroke-width: 0.85; stroke-linecap: round"/>
     <path d="M 225.337008 155.827227 
 L 223.937008 158.627227 
 L 222.537008 155.827227 
 z
-" clip-path="url(#pc25ea4f611)" style="fill: #78818a; stroke: #78818a; stroke-width: 0.85; stroke-linecap: round"/>
+" clip-path="url(#pcc0e538b85)" style="fill: #78818a; stroke: #78818a; stroke-width: 0.85; stroke-linecap: round"/>
    </g>
    <g id="patch_11">
     <path d="M 334.771654 193.606299 
@@ -145,17 +145,17 @@ Q 330.80315 163.559055 330.80315 167.527559
 L 330.80315 189.637795 
 Q 330.80315 193.606299 334.771654 193.606299 
 z
-" clip-path="url(#pc25ea4f611)" style="fill: #b8783c; fill-opacity: 0.070588; stroke: #b8783c; stroke-width: 0.8; stroke-linejoin: miter"/>
+" clip-path="url(#pcc0e538b85)" style="fill: #b8783c; fill-opacity: 0.070588; stroke: #b8783c; stroke-width: 0.8; stroke-linejoin: miter"/>
    </g>
    <g id="patch_12">
     <path d="M 293.970265 178.582677 
 Q 310.392768 178.582677 325.864943 178.582677 
-" clip-path="url(#pc25ea4f611)" style="fill: none; stroke: #b8783c; stroke-width: 0.85; stroke-linecap: round"/>
+" clip-path="url(#pcc0e538b85)" style="fill: none; stroke: #b8783c; stroke-width: 0.85; stroke-linecap: round"/>
     <path d="M 323.064943 177.182677 
 L 325.864943 178.582677 
 L 323.064943 179.982677 
 z
-" clip-path="url(#pc25ea4f611)" style="fill: #b8783c; stroke: #b8783c; stroke-width: 0.85; stroke-linecap: round"/>
+" clip-path="url(#pcc0e538b85)" style="fill: #b8783c; stroke: #b8783c; stroke-width: 0.85; stroke-linecap: round"/>
    </g>
    <g id="patch_13">
     <path d="M 8.787402 199.275591 
@@ -168,35 +168,35 @@ Q 4.818898 157.889764 4.818898 161.858268
 L 4.818898 195.307087 
 Q 4.818898 199.275591 8.787402 199.275591 
 z
-" clip-path="url(#pc25ea4f611)" style="fill: #7862a3; fill-opacity: 0.070588; stroke: #7862a3; stroke-width: 0.8; stroke-linejoin: miter"/>
+" clip-path="url(#pcc0e538b85)" style="fill: #7862a3; fill-opacity: 0.070588; stroke: #7862a3; stroke-width: 0.8; stroke-linejoin: miter"/>
    </g>
    <g id="patch_14">
     <path d="M 153.908941 178.582677 
 Q 141.732734 178.582677 130.506855 178.582677 
-" clip-path="url(#pc25ea4f611)" style="fill: none; stroke: #7862a3; stroke-width: 0.85; stroke-linecap: round"/>
+" clip-path="url(#pcc0e538b85)" style="fill: none; stroke: #7862a3; stroke-width: 0.85; stroke-linecap: round"/>
     <path d="M 133.306855 179.982677 
 L 130.506855 178.582677 
 L 133.306855 177.182677 
 z
-" clip-path="url(#pc25ea4f611)" style="fill: #7862a3; stroke: #7862a3; stroke-width: 0.85; stroke-linecap: round"/>
+" clip-path="url(#pcc0e538b85)" style="fill: #7862a3; stroke: #7862a3; stroke-width: 0.85; stroke-linecap: round"/>
    </g>
    <g id="patch_15">
     <path d="M 65.19685 153.903059 
 Q 65.19685 104.880562 65.19685 56.808393 
-" clip-path="url(#pc25ea4f611)" style="fill: none; stroke: #7862a3; stroke-width: 0.85; stroke-linecap: round"/>
+" clip-path="url(#pcc0e538b85)" style="fill: none; stroke: #7862a3; stroke-width: 0.85; stroke-linecap: round"/>
     <path d="M 63.79685 59.608393 
 L 65.19685 56.808393 
 L 66.59685 59.608393 
 z
-" clip-path="url(#pc25ea4f611)" style="fill: #7862a3; stroke: #7862a3; stroke-width: 0.85; stroke-linecap: round"/>
+" clip-path="url(#pcc0e538b85)" style="fill: #7862a3; stroke: #7862a3; stroke-width: 0.85; stroke-linecap: round"/>
    </g>
    <g id="text_1">
-    <text style="font-size: 9px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; fill: #26323f" transform="translate(24.69685 26.67829)">输入站点与运动区间</text>
-    <text style="font-size: 9px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; fill: #26323f" transform="translate(20.19685 42.025399)">构造地形包络与距离界</text>
+    <text style="font-size: 9px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; fill: #26323f" transform="translate(29.19685 26.67829)">依次检查各提供者</text>
+    <text style="font-size: 9px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; fill: #26323f" transform="translate(24.69685 42.007821)">计算全区间距离上界</text>
    </g>
    <g id="text_2">
-    <text style="font-size: 9px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; fill: #26323f" transform="translate(183.437008 26.683212)">第一级：保守包络界</text>
-    <text style="font-size: 9px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; fill: #26323f" transform="translate(174.437008 41.99868)">最坏遮挡下全区间合格？</text>
+    <text style="font-size: 9px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; fill: #26323f" transform="translate(183.437008 26.669852)">第一级：最坏遮挡界</text>
+    <text style="font-size: 9px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; fill: #26323f" transform="translate(172.792398 42.01204)">距离上界 + 10 dB 合格？</text>
    </g>
    <g id="text_3">
     <text style="font-size: 9px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #26323f" x="374.173228" y="34.327587" transform="rotate(-0 374.173228 34.327587)">生成区间证书</text>
@@ -205,8 +205,8 @@ z
     <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #26323f" x="308.976378" y="22.677165" transform="rotate(-0 308.976378 22.677165)">是</text>
    </g>
    <g id="text_5">
-    <text style="font-size: 9px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; fill: #26323f" transform="translate(187.937008 100.35728)">第二级：直接判定</text>
-    <text style="font-size: 9px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; fill: #26323f" transform="translate(174.437008 115.690327)">实际遮挡下全区间合格？</text>
+    <text style="font-size: 9px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; fill: #26323f" transform="translate(183.437008 100.383999)">第二级：逐像元包络</text>
+    <text style="font-size: 9px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; fill: #26323f" transform="translate(174.437008 115.695249)">全段无遮挡且损耗合格？</text>
    </g>
    <g id="text_6">
     <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #26323f" x="232.440945" y="70.866142" transform="rotate(-0 232.440945 70.866142)">否</text>
@@ -229,7 +229,7 @@ L 375.973228 54.904179
     <text style="font-size: 9px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #26323f" x="223.937008" y="181.760099" transform="rotate(-0 223.937008 181.760099)">区间长度 ≤ 0.05 s？</text>
    </g>
    <g id="text_9">
-    <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #26323f" x="232.440945" y="147.401575" transform="rotate(-0 232.440945 147.401575)">否</text>
+    <text style="font-size: 7px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #26323f" x="232.440945" y="147.401575" transform="rotate(-0 232.440945 147.401575)">均未通过</text>
    </g>
    <g id="text_10">
     <text style="font-size: 9px; font-family: 'Microsoft YaHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #26323f" x="374.173228" y="181.729162" transform="rotate(-0 374.173228 181.729162)">拒绝该候选</text>
@@ -247,7 +247,7 @@ L 375.973228 54.904179
   </g>
  </g>
  <defs>
-  <clipPath id="pc25ea4f611">
+  <clipPath id="pcc0e538b85">
    <rect x="2.834646" y="2.834646" width="419.527559" height="204.094488"/>
   </clipPath>
  </defs>

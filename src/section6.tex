@@ -2,8 +2,9 @@
 %  第三问：通信约束下的运输与中继联合调度
 %  本文件在原稿基础上扩写：补充中继选址与覆盖关系的数学模型、连续区间认证
 %  与联合调度的算法伪代码，并基于归档的连续区间证据补充裕量分布分析。
-%  所有数值取自 Project/reports/current_release/evidence 与
-%  Project/outputs/task3_joint_results 的已验证结果，未重新求解。
+%  Q3-C1--C4保留原归档方案；及时性、能源及区间认证已由
+%  outputs/q3_validation_rerun_20260926_1915独立复核。
+%  本次修订不替换Q3-C4及第四问固定输入。
 %  行文采用论文体：正文不使用粗体强调；算法伪代码中的控制流关键字、
 %  以及 \textbf{模型的性质} 等结构化小标题除外。
 % ============================================================================
@@ -64,34 +65,43 @@ m_{ij}(t)=L^{\max}-L_{ij}(t).
 前节给出的是某一时刻链路是否合格的判定规则，而问题三的决策对象是站点与时段，而非单个时刻。本节据此建立候选站点、覆盖关系与联合调度的统一数学模型，后续认证与求解算法均在该模型上展开。
 
 \subsubsection{候选悬停站点}
-中继须悬停在DEM覆盖范围内，且离地高度不超过300 m。为避免在连续地理空间中搜索，本文在DEM栅格上按30 m间隔抽样，得到待考察网格点集$\mathcal G$。对任一被抽中的网格点$s$，记其地面高程为$z^{\rm dem}_s$，取悬停海拔
+中继须悬停在DEM覆盖范围内，且离地高度不超过300 m。候选水平位置由两部分组成：一是16个任务节点、15个调度中心与服务区连线中点及105个服务区对中点，共136个位置；二是在任务节点的经纬度包围盒内，以$0.006^\circ$为步长生成$20\times13=260$个锚点，在各锚点邻近的$13\times13$个DEM像元内选取最高有效点。包围盒为东经$109.1688578^\circ$至$109.2835966^\circ$、北纬$23.0052097^\circ$至$23.0795113^\circ$。约30 m是DEM分辨率，并非候选搜索间隔。
+
+记两类候选的合集为$\mathcal G$，位置$s$的地面高程为$z^{\rm dem}_s$。本文采用最大允许高度启发式，将悬停海拔固定为
 \begin{equation}\label{eq:site-alt}
-z_s=z^{\rm dem}_s+\min\{H_{\rm agl},\ H_{\rm cei}-z^{\rm dem}_s\},
+z_s=z^{\rm dem}_s+H_{\rm agl},\qquad H_{\rm agl}=300\ \text{m}.
 \end{equation}
-其中$H_{\rm agl}=300$ m为离地高度上限，$H_{\rm cei}$为巡航海拔上限。式\eqref{eq:site-alt}使悬停点尽可能取高以扩大视线通达范围，同时不越过离地限制。
+该规则用于生成较高的视线端点，但未搜索其他高度层，故本问给出的是固定高度启发式下的站点与排程方案，不能声称联合优化了连续飞行海拔。去返程巡航海拔另按地形净空及两端高度确定，不能与悬停离地高度混同。
 
-候选悬停点首先在DEM网格上生成，再依次经过离地高度、双向回传链路和往返能源筛选。筛选得到的站点集合只表示物理上可能作为中继的位置，是否能够覆盖某一运输架次，还需结合该架次的三维轨迹进行连续区间认证。因而，初筛站点数、与运输路线建立认证关系的站点数以及最终方案实际使用的站点数属于三个不同层次，不能混写。
-
-网格点$s$成为候选站点须同时满足三项筛选条件。其一为离地高度条件：由式\eqref{eq:site-alt}确定的$z_s$须满足$0\le z_s-z^{\rm dem}_s\le H_{\rm agl}$。其二为回传链路条件：站点与网关G01之间的双向链路须全程合格，即按式\eqref{eq:margin}计算的回传裕量满足
+位置与高度确定后，先按式\eqref{eq:margin}检查固定站点与网关的双向回传裕量：
 \begin{equation}\label{eq:backhaul}
 m^{\rm bh}_s=m_{s,\mathrm{G01}}\ge0 .
 \end{equation}
-其三为往返能源条件：中继自O01飞抵站点、悬停服务并返回O01的能耗不超过单架次可用量，
-\begin{equation}\label{eq:site-energy}
-E^{\rm fly}_s+E^{\rm setup}+1.10\,\frac{\Delta t^{\rm svc}}{3600}\le(1-\rho_r)E_r^{\rm use}=2.56\ \text{kWh},
+再检查往返飞行及建链的基础能耗。中继水平巡航使用功率模型，爬升使用计划起飞总质量，不能套用运输机的等效航程公式。设去、返程水平巡航时长为$t^{\rm cr}_{s,o},t^{\rm cr}_{s,b}$，爬升高度为$h^+_{s,o},h^+_{s,b}$，则
+\begin{equation}\label{eq:relay-fly}
+E^{\rm fly}_s=\frac{P_r^{\rm cr}(t^{\rm cr}_{s,o}+t^{\rm cr}_{s,b})}{3600}
++\frac{m_r g(h^+_{s,o}+h^+_{s,b})}{3.6\times10^6\eta_r^\uparrow},
+\qquad E^{\rm setup}=\frac{(P_r^{\rm hov}+P_r^{\rm com})t^{\rm setup}}{3600}.
 \end{equation}
-其中$E^{\rm fly}_s$为按式\eqref{eq:energy}对去返两段航段计算的飞行能耗，$E^{\rm setup}$为30 s建链能耗，$\rho_r=20\%$与$E_r^{\rm use}=3.2$ kWh分别为中继的返航余量与单组可用能量。记通过全部筛选的候选站点集为$\mathcal S\subseteq\mathcal G$，其筛选规模见表\ref{tab:q3-sites}。
+功率以kW、时间以s、能耗以kWh计；$P_r^{\rm cr}=1.15$ kW，$m_r=23.5$ kg，$\eta_r^\uparrow=0.72$。题设下降效率为0，不另计下降附加能耗。去返程均使用同一计划起飞总质量；建链30 s消耗$1.10\times30/3600$ kWh。
 
-\begin{table}[H]\centering\small\caption{候选悬停站点的三个层次与筛选规模}\label{tab:q3-sites}
+生成站点时服务窗口尚未决定，故仅要求
+\begin{equation}\label{eq:site-energy}
+E^{\rm fly}_s+E^{\rm setup}\le(1-\rho_r)E_r^{\rm use}=2.56\ \text{kWh}.
+\end{equation}
+通过初筛的站点集记为$\mathcal S$，每个站点的最大服务时长为
+\begin{equation}\label{eq:relay-service-limit}
+T_{s,\max}=\frac{3600\bigl[(1-\rho_r)E_r^{\rm use}-E^{\rm fly}_s-E^{\rm setup}\bigr]}{P_r^{\rm hov}+P_r^{\rm com}}.
+\end{equation}
+实际服务时长由联合调度决定，并须不超过$T_{s,\max}$。如此，候选能源筛选不依赖尚未确定的服务窗口。
+
+\begin{table}[H]\centering\small\caption{候选站点生成与Q3-C4筛选规模}\label{tab:q3-sites}
 \input{tables/table_q3_sites.tex}
 \end{table}
 
-表\ref{tab:q3-sites}说明：336是物理筛选后的站点总数，35是与本轮候选运输路线形成认证关系的站点数。最终代表性方案实际使用的5个中继站点，应在方案确定后由表\ref{tab:stations}给出。
+两类位置经回传筛选分别保留126和210个，按已接受坐标去重后合计336个；这些站点均通过零服务时长能源检查。后续按部署速度、覆盖共享程度等规则保留有限路线—站点关联，再逐条认证。Q3-C4保留35个关联站点与172条认证关联，最终使用5个站点；35不是全部物理可行站点数，也不表示穷尽了所有可认证关联。
 
-在全部初筛合格站点中，后续认证只保留能够覆盖候选运输轨迹的路线—站点组合；本轮候选比较涉及35个可关联站点和172条已认证关联。由于站点搜索被限制在离散DEM网格及已生成的运输候选上，所得结果说明的是该有限候选范围内的可行性与比较关系，不构成连续地理空间中的全局最优选址。
-
-\Needspace{5\baselineskip}
-\noindent\textbf{关于站点编号的说明。}站点编号\texttt{GRID-}$k$为候选点在30 m网格抽样序列中的行主序下标，并非坐标或优劣排名；形如\texttt{M-S002-S005}的编号则表示由相邻服务区连线确定的中间站点。对Q3-C4主方案，$|\mathcal G|=2110$、$|\mathcal S|=336$，即有84.1\%的网格点因高度、回传或能源条件中的至少一项不合格而被剔除。该筛选将后续认证的工作量集中于336个站点，但其代价是牺牲了选址的完备性：被剔除的点可能通过与相邻点不同的位置重新满足回传条件，本文未在连续地理空间上重新搜索，故所得站点不构成连续空间中的最优选址。
+编号\texttt{GRID-}$k$是站点进入已接受合并列表时的索引，并非DEM行主序下标；\texttt{M-S002-S005}表示两服务区的连线中点。站点搜索限于上述水平位置和离地300 m高度，不构成连续位置或高度空间的全局最优选址。
 
 \subsubsection{中继覆盖关系}
 对某一条已生成的运输候选路线，运输机的位置随时刻连续变化。设架次$p$在时刻$t$的三维位置为$\mathbf P_p(t)$，站点$s$的固定端点位于$\mathbf Q_s$。定义站点$s$对架次$p$在时刻$t$的可服务性为接入链路合格，即
@@ -111,131 +121,141 @@ A_{ps}(t)=1\ \ \forall t\in[a_p+\alpha,\ a_p+\beta].
 定义架次$p$由中继保障的相对区间集合$\mathcal R_p=\{([\alpha_{pr},\beta_{pr}])\}_{r}$，其中$r$标示提供服务的站点。该集合不是预先给定的输入，而是依据直连失效区间、接入链路判定和连续区间认证结果构造得到；构造与递归认证的具体流程见第7.4节。相对区间之外的时刻按接入判定规则由固定网关直连承担。
 
 \subsubsection{区间认证}
-对$A_{ps}(t)$仅在离散时点上检验，可能遗漏短暂盲段：运输机在下降或翻越山脊时，视线可能在两个采样点之间被切断。因此对每个相对区间$[\alpha,\beta]$，本文要求给出整段无遮挡的证明，而非若干时刻的采样结论。
+离散时点检验可能遗漏短暂盲段，故认证须对整个区间给出传播损耗上界，而非只判断采样点。先按爬升、巡航、下降、交接及中继服务边界分段，使区间内轨迹为经纬度与海拔的仿射运动，提供者在整个区间均可服务。
 
-认证采用两级判据，并遵循可证明即通过的保守策略。第一级为地形包络界：设移动端在区间两端位于$\mathbf P_0,\mathbf P_1$，固定端为$\mathbf Q_s$，全部瞬时视线构成三角形扇面$\triangle\mathbf Q_s\mathbf P_0\mathbf P_1$。对其水平投影所触及的DEM像元集合$\mathcal C$，若
-\begin{equation}\label{eq:envelope}
-\min_{\mathbf X\in\triangle\mathbf Q_s\mathbf P_0\mathbf P_1}z(\mathbf X)
-\ >\ \max_{c\in\mathcal C}z^{\rm dem}_c ,
+第一级使用三维距离上界。令$\mathbf P_m=(\mathbf P_0+\mathbf P_1)/2$，两端经纬差为弧度制$\Delta\lambda,\Delta\varphi$，海拔差为$\Delta z$，取
+\begin{equation}\label{eq:q3-distance-bound}
+\overline D=d_3(\mathbf P_m,\mathbf Q_s)
++\frac12\sqrt{R^2\bigl[(\Delta\lambda)^2+(\Delta\varphi)^2\bigr]+(\Delta z)^2}
++\varepsilon_D,\qquad R=\frac{a_\oplus}{1-f_\oplus}.
 \end{equation}
-则区间内任何时刻的视线均不被地形切断，即遮挡$b_{ps}(t)\equiv0$。此时再以三维距离上界检验自由空间损耗：若由上界距离计算的总损耗在叠加10 dB最坏遮挡后仍然合格，则该区间直接通过。
+$a_\oplus,f_\oplus$为WGS84长半轴与扁率，$R$界定水平度量系数，$d_3$由水平测地距离与海拔差合成；三角不等式保证$\overline D$覆盖整段距离，数值保护量$\varepsilon_D=0.001$ m。令$\overline L_{\rm fs}$为按该距离上界计算的自由空间损耗；若$\overline L_{\rm fs}+10\le L^{\max}$，则即使全段遮挡也合格，无须证明无遮挡。
 
-第二级用于式\eqref{eq:envelope}不成立或距离界不足以判定的区间，即直接对遮挡进行判定，并对不能认证的区间作二分细化，最小步长为0.05 s；达到步长下限仍不能认证的区间一律拒绝，不予忽略。就方向性而言，式\eqref{eq:envelope}的两项取值均为保守的：像元集合取水平投影的超集，视线最低点在整个扇面上取最小。因此该判据可能保守地拒绝本可通过的区间，但不会将被遮挡的区间判为通过。这一单向性构成连续通信结论可靠性的理论依据。
+第二级在第一级不足以通过时检查地形包络。移动端两端位置为$\mathbf P_0,\mathbf P_1$，固定端为$\mathbf Q_s$，扫掠视线构成扇面$\mathcal F=\triangle\mathbf Q_s\mathbf P_0\mathbf P_1$。设$\mathcal C$覆盖其水平投影触及的全部DEM像元，$\mathcal F_c$为像元$c$上方的扇面部分，$\underline z_c$为该部分高度的保守下界。若
+\begin{equation}\label{eq:envelope}
+\underline z_c\le\min_{\mathbf X\in\mathcal F_c}z(\mathbf X),\qquad
+\underline z_c>z_c^{\rm dem}+\varepsilon_z\ \ (\forall c\in\mathcal C),\qquad
+\overline L_{\rm fs}\le L^{\max},
+\end{equation}
+则所有瞬时视线均无遮挡，且整段自由空间损耗合格。$\varepsilon_z>0$为数值保护量，相切按遮挡处理。实现中对非退化扇面取像元范围上的仿射高度下界，对共线投影作多边形裁剪，对垂直运动取较低视线，均保留区间界的保守性。
+
+若直连与全部可用中继均不能认证，则二分区间，并对子区间仍使用上述界；区间长度不超过0.05 s时仍无法认证就拒绝。二分可收紧保守界，使原先无法判定的区间通过，但不会以采样成功替代区间证书。通信保证限于题设分片常值DEM、仿射轨迹与传播模型。
 
 \subsubsection{联合调度模型}
-在候选站点集$\mathcal S$与覆盖关系之上，联合调度须同时决定运输架次的开始时刻、中继站点的启用及其服务时段。设$\mathcal P$为固定的运输架次集合，$\mathcal T$为运输机与中继机共同的时间域。决策变量包括：架次$p$的开始时刻$a_p$；站点$s$所属中继任务的出发准备时刻$g_s$、建链完成时刻$u_s$、服务结束时刻$v_s$与返航时刻$w_s$；以及覆盖指派$x_{psr}\in\{0,1\}$，表示架次$p$的相对区间$r$是否由站点$s$服务。
+联合调度在固定运输架次集$\mathcal P$上决定开始时刻与中继服务。为允许同一站点多次出动，记$\mathcal J$为有限中继任务副本集，$s(h)$为任务$h$的站点，$y_h\in\{0,1\}$表示是否启用。启用任务的准备、建链完成、服务结束与返航时刻分别为$g_h,u_h,v_h,w_h$；运输开始时刻为$a_p$，覆盖指派$x_{phr}\in\{0,1\}$仅定义于已认证的路线—站点关系。
 
-目标函数取三阶段字典序，与问题二在保证按期的前提下再权衡时间与能耗的原则一致：
+求解以联合完工时间为首要目标；启用细化时，依次比较中继总能耗和加权逾期。相应目标次序为
 \begin{equation}\label{eq:q3-obj}
-\min^{\rm lex}\ \Bigl(\ \underbrace{\max_{p\in\mathcal P}\bigl(a_p+T_p,\ \max_s w_s\bigr)}_{T_{\rm joint}},\ \
-\underbrace{\sum_s E^{\rm svc}_s}_{E_{\rm relay}},\ \
-\underbrace{\tfrac{1}{3600}\sum_{b\in B}w_b\max(0,C_b-d_b)}_{L}\ \Bigr),
+\begin{gathered}
+T_{\rm joint}=\max\!\left\{\max_{p\in\mathcal P}(a_p+T_p),\ \max_{h:y_h=1}w_h\right\},\\
+E_{\rm relay}=\sum_{h:y_h=1}\left[E^{\rm fly}_{s(h)}+E^{\rm setup}
++\frac{1.10(v_h-u_h)}{3600}\right],\qquad
+L=\frac1{3600}\sum_{b\in B}w_b\max(0,C_b-d_b),\\
+T_{\rm joint}\ \longrightarrow\ E_{\rm relay}\ \longrightarrow\ L.
+\end{gathered}
 \end{equation}
-其中$T_{\rm joint}$为两类机体的共同完工时刻，$E^{\rm svc}_s$为中继正式服务阶段的悬停通信能耗，$L$为问题二中优先系数加权逾期。第一项取所有机体最后返航时刻，故中继机返航亦可能成为共同完工时刻，这区别于问题二仅考察运输机。
+其中$C_b,d_b,w_b$分别为货箱交付时刻、期望时限与优先权重。$E_{\rm relay}$包含飞行、建链和正式服务，并非仅服务耗电。限时求解后，以前阶段已找到的可行值作为下一阶段上限，不将未证最优的值记为最优值。Q3-C4归档仅执行时间阶段，未启用后两阶段；其能耗是可行解的核算结果，不能解释为时间最优条件下的最低能耗。
+
+全部按期时$L=0$，仍需区分交付早晚。沿用问题二的指标
+\begin{equation}\label{eq:q3-timeliness}
+H=\frac{\sum_{b\in B}w_bC_b}{\sum_{b\in B}w_b},\qquad
+D_{\max}=\max_{b\in B}C_b.
+\end{equation}
+两者分别描述加权平均等待和最后交付；本数据权重和为956。它们用于方案评价，本轮未作为新的内层优化目标。运输与中继架次同样在外层结果中报告，不声称架次已被全局最小化。
 
 约束条件共五组。第一组为覆盖衔接约束：对每个需要中继的相对区间$r$，须恰由一个已建链且尚未结束服务的站点承担，
 \begin{equation}\label{eq:q3-cover}
-\sum_{s\in\mathcal S}x_{psr}=1,\qquad
-x_{psr}=1\Rightarrow u_s\le a_p+\alpha_{pr}\ \text{且}\ v_s\ge a_p+\beta_{pr}.
+\sum_{h\in\mathcal J}x_{phr}=1,\qquad x_{phr}\le y_h,\qquad
+x_{phr}=1\Rightarrow u_h\le a_p+\alpha_{pr},\ v_h\ge a_p+\beta_{pr}.
 \end{equation}
-第二组为中继能源约束：式\eqref{eq:site-energy}须在该任务的实际服务时长下成立，
+第二组为中继能源约束，对启用任务要求
 \begin{equation}\label{eq:q3-energy}
-E^{\rm fly}_s+E^{\rm setup}+1.10\,\frac{v_s-u_s}{3600}\le(1-\rho_r)E_r^{\rm use}.
+E^{\rm fly}_{s(h)}+E^{\rm setup}+1.10\,\frac{v_h-u_h}{3600}\le(1-\rho_r)E_r^{\rm use},
+\qquad 0\le v_h-u_h\le T_{s(h),\max}.
 \end{equation}
-式中$E^{\rm setup}=1.10\times30/3600$ kWh单独计入30 s建链能耗，$v_s-u_s$仅为建链后的正式服务时长；正式服务时长即使为零，建链成本亦不免除。第三组为运输资源约束：式\eqref{eq:q2-resources}的机体与共享电池并发上限继续成立。第四组为中继机体与组件排他占用约束：机体占用区间为$[g_s,w_s+300]$，组件占用区间为$[g_s,w_s+\tau_r(s_s)]$，其中$300$ s为周转时间、$\tau_r(\cdot)$按式\eqref{eq:charge}由返航SOC决定，同一机体与同一组件各自的占用区间不得重叠。第五组为交付时限约束：式\eqref{eq:q2-deadline}的硬时限保持不变。在单次联合排程内部，货箱组批、机型与访问顺序作为给定候选不再改变；若该候选无法兼顾时限与通信，则回到外层邻域生成新的运输候选。
+其中$v_h-u_h$仅为建链后的正式服务时长；正式服务即使为零，建链成本亦不免除。启用任务还须满足$u_h=g_h+180+t^{\rm out}_{s(h)}+30$、$w_h=v_h+t^{\rm back}_{s(h)}$，其中$t^{\rm out},t^{\rm back}$按三阶段飞行计时。第三组为运输资源约束：沿用问题二的同型机体与共享电池库存及占用规则。第四组为中继资源约束：机体占用区间为$[g_h,w_h+300)$，组件占用至按式\eqref{eq:charge}由返航SOC计算的充满时刻；同类累计占用不超过库存，解码时再分配实体编号并核验排他性。第五组为交付时限约束：保持题设医疗与首批硬时限，本组候选另要求所有货箱不晚于期望时限。组批、机型和访问顺序在内层求解中固定；未找到满足通信与时限的排程时，再由外层生成其他运输候选。
 
 \Needspace{6\baselineskip}
-\noindent\textbf{模型的性质。}变量中兼含连续时间与0--1指派，故该模型属混合整数规划；$\mathcal S$为离散有限集，$x_{psr}$仅定义于已认证的覆盖关系之上，未通过认证的组合不进入模型。因此单次求解的解空间受候选路线、离散站点和时间网格限制，严格小于原题的连续决策空间。式\eqref{eq:q3-obj}的字典序还表明，本文并不声称三类指标同时最优，而是在保证80箱按期的前提下优先压缩联合完工时间。
+\noindent\textbf{模型的性质。}时间变量经保守网格化后，与任务启用、覆盖指派及累计资源约束一起交由CP-SAT求解。未认证的关联不进入模型，单次解空间受固定路线、离散站点、有限任务副本和时间网格限制；外层运输邻域搜索也未穷尽组批与访问顺序。因此只报告经独立复核的可行方案及相应有限模型的求解状态。
 
-需要区分单个运输候选内部的排程优化与不同运输候选之间的结果比较。对固定的运输路线、组批和访问顺序，运输能耗已经确定，因此式\eqref{eq:q3-obj}的第二阶段只优化中继服务相关能耗$E_{\rm relay}$；跨候选比较时，再将各候选的运输能耗与中继能耗相加得到总能耗。由此，式\eqref{eq:q3-obj}的字典序表示固定候选内的联合排程原则，而表\ref{tab:q3-compare}用于比较不同候选路线和组批的综合结果。
+对固定运输候选，运输能耗已经确定，降低中继总能耗等价于降低联合总能耗。跨候选时则统一以$E_{\rm total}=E_{\rm transport}+E_{\rm relay}$比较，配合$H,D_{\max},T_{\rm joint}$及两类架次形成结果表。
 
 \subsection{连续区间认证与联合调度算法}
-上述模型给出了问题的数学描述，但式\eqref{eq:envelope}的判定与式\eqref{eq:q3-obj}的求解仍需具体算法。本节给出三段伪代码，依次为候选站点生成与筛选、覆盖区间认证，以及联合调度的三阶段求解。
+上述模型通过候选生成、区间认证和有限任务排程实现。三段伪代码分别说明空间筛选、连续判据及可选的目标细化过程。
 
 \begin{center}
 \begin{minipage}{.945\textwidth}
 \small\rmfamily
-\noindent 算法1\ \ 候选站点生成与筛选\\[1pt]
-\ttfamily
-\hspace*{1.2em}输入：DEM 栅格 $\mathcal G$，网关 $\mathrm{G01}$，链路与中继参数\\
-\hspace*{1.2em}输出：候选站点集 $\mathcal S$\\
-\hspace*{1.2em}1\ \ $\mathcal S\leftarrow\varnothing$\\
-\hspace*{1.2em}2\ \ \textbf{for each}\ $s\in\mathcal G$ \textbf{do}\\
-\hspace*{1.2em}3\ \ \hspace*{1.5em}$z_s\leftarrow z^{\rm dem}_s+\min\{300,\ H_{\rm cei}-z^{\rm dem}_s\}$\hfill$\triangleright$ 式\eqref{eq:site-alt}\\
-\hspace*{1.2em}4\ \ \hspace*{1.5em}\textbf{if}\ $z_s-z^{\rm dem}_s>300$ \textbf{then continue}\\
-\hspace*{1.2em}5\ \ \hspace*{1.5em}\textbf{if}\ $m^{\rm bh}_s<0$ \textbf{then continue}\hfill$\triangleright$ 式\eqref{eq:backhaul}\\
-\hspace*{1.2em}6\ \ \hspace*{1.5em}按式\eqref{eq:energy}对 $\mathrm{O01}\!\to\!s\!\to\!\mathrm{O01}$ 计算 $E^{\rm fly}_s$\\
-\hspace*{1.2em}7\ \ \hspace*{1.5em}\textbf{if}\ $E^{\rm fly}_s+E^{\rm setup}+1.10\Delta t^{\rm svc}/3600>2.56$ \textbf{then continue}\\
-\hspace*{1.2em}8\ \ \hspace*{1.5em}$\mathcal S\leftarrow\mathcal S\cup\{s\}$\\
-\hspace*{1.2em}9\ \ \textbf{return}\ $\mathcal S$
+\noindent 算法1\ \ 候选站点生成与能源初筛\\[1pt]
+输入：DEM、任务节点、网关与中继参数；输出：$\mathcal S$及$T_{s,\max}$\\
+1\ \ 生成节点与中点，以及$0.006^\circ$网格锚点邻近的DEM高点\\
+2\ \ $\mathcal S\leftarrow\varnothing$；依次考察候选位置$s$\\
+3\ \ \hspace*{1em}按式\eqref{eq:site-alt}取离地300 m，检查DEM有效性及高度范围\\
+4\ \ \hspace*{1em}若与已接受坐标重复，或$m_s^{\rm bh}<0$，则跳过\\
+5\ \ \hspace*{1em}按式\eqref{eq:relay-fly}计算往返飞行与建链能耗\\
+6\ \ \hspace*{1em}若$E_s^{\rm fly}+E^{\rm setup}>2.56$ kWh，则跳过\\
+7\ \ \hspace*{1em}按式\eqref{eq:relay-service-limit}计算$T_{s,\max}$，保留站点\\
+8\ \ 返回$\mathcal S$；实际服务时长留待联合调度确定
 \end{minipage}
 \end{center}
 
-算法1中三项筛选条件互为前提：高度条件决定可达范围，回传条件决定能否接入网关，能源条件决定可服务时长，任一条件单独放宽都可能使后续认证失去意义。
+原始136个节点/中点中有126个回传合格，260个网格锚点对应的局部高点中有210个回传合格；合并后的336个站点均通过基础能源检查。随后从这些站点中保留有限的部署与共享备选，并建立路线—站点认证关系。
 
 \begin{center}
 \begin{minipage}{.945\textwidth}
 \small\rmfamily
 \noindent 算法2\ \ 覆盖区间认证\\[1pt]
-\ttfamily
-\hspace*{1.2em}输入：站点 $s$，架次 $p$ 的轨迹 $\mathbf P_p(t)$，区间 $[\alpha,\beta]$，步长下限 $\epsilon=0.05$ s\\
-\hspace*{1.2em}输出：通过 或 拒绝\\
-\hspace*{1.2em}1\ \ 构造视线扇面 $\triangle\mathbf Q_s\mathbf P_p(\alpha)\mathbf P_p(\beta)$，取水平投影触及像元集 $\mathcal C$\\
-\hspace*{1.2em}2\ \ \textbf{if}\ 式\eqref{eq:envelope} 成立 \textbf{then}\hfill$\triangleright$ 第一级：地形包络界\\
-\hspace*{1.2em}3\ \ \hspace*{1.5em}用三维距离上界算自由空间损耗，加 10 dB 最坏遮挡\\
-\hspace*{1.2em}4\ \ \hspace*{1.5em}\textbf{if}\ 仍满足 $m_{p,s}\ge0$ \textbf{then return} 通过\\
-\hspace*{1.2em}5\ \ 逐时刻判定遮挡 $b_{ps}(t)$，检验式\eqref{eq:coverage-point}\hfill$\triangleright$ 第二级：直接判定\\
-\hspace*{1.2em}6\ \ \textbf{if}\ 全区间合格 \textbf{then return} 通过\\
-\hspace*{1.2em}7\ \ \textbf{if}\ $\beta-\alpha\le\epsilon$ \textbf{then return} 拒绝\hfill$\triangleright$ 达下限仍不可认证\\
-\hspace*{1.2em}8\ \ 取中点 $\gamma\leftarrow(\alpha+\beta)/2$，对 $[\alpha,\gamma]$ 与 $[\gamma,\beta]$ 递归调用本算法\\
-\hspace*{1.2em}9\ \ \textbf{return}\ 两个子区间的合取
+输入：运动区间$[\alpha,\beta]$、网关及全段在位且回传合格的中继；$\epsilon=0.05$ s\\
+输出：通过并记录提供者，或拒绝\\
+1\ \ 对直连及各可用中继，依次计算全区间距离上界和$\overline L_{\rm fs}$\\
+2\ \ \hspace*{1em}若$\overline L_{\rm fs}+10\le L^{\max}$，则返回通过（最坏遮挡界）\\
+3\ \ \hspace*{1em}否则若逐像元地形包络满足式\eqref{eq:envelope}，则返回通过\\
+4\ \ 若全部提供者均无法认证，且$\beta-\alpha\le\epsilon$，则返回拒绝\\
+5\ \ 取$\gamma=(\alpha+\beta)/2$，分别对两个子区间递归执行步骤1--4\\
+6\ \ 仅当两子区间均通过时接受；相邻区间可选择不同提供者
 \end{minipage}
 \end{center}
 
-算法2返回的结果为区间证书：通过意味着整段通信无中断这一命题在题设DEM与传播模型下得到证明；拒绝则意味着存在无法排除的盲段。二分仅细化判决的粒度而不改变判据，故细化过程不会使不合格区间转为通过。
-
-为便于把握两级判据的执行顺序与终止条件，图\ref{fig:q3-cert}给出认证流程。整段判定通过后生成区间证书；不能认证时检查区间长度，并对尚可细分的区间二分递归，直至接受或拒绝。
+算法2只接受由整段保守界支持的证书，拒绝表示仍有无法排除的通信盲段，不等于证明存在中断。二分会收紧区间界，但不会改变通过条件；0.05 s是无法判定时的停止阈值，并非以等间隔采样替代连续验证。图\ref{fig:q3-cert}展示单个提供者的两级判据及全部提供者均未通过后的细化过程。
 
 \begin{figure}[htbp]\centering
 \includegraphics[width=0.91\linewidth]{revisionC/q3_cert.pdf}
-\caption{连续区间认证的两级判据与二分细化流程}
+\caption{连续区间认证：最坏遮挡界、逐像元地形包络与二分细化}
 \label{fig:q3-cert}
 \end{figure}
 
 \begin{center}
 \begin{minipage}{.945\textwidth}
 \small\rmfamily
-\noindent 算法3\ \ 联合调度（三阶段字典序）\\[1pt]
-\ttfamily
-\hspace*{1.2em}输入：固定运输路线 $\mathcal P$，候选站点 $\mathcal S$，已认证覆盖关系，时间网格 $\delta=0.01$ s\\
-\hspace*{1.2em}输出：联合时刻表与验证通过的方案\\
-\hspace*{1.2em}1\ \ 阶段一：在 $\delta$ 网格上最小化 $T_{\rm joint}$\hfill$\triangleright$ 目标第1项 \eqref{eq:q3-obj}\\
-\hspace*{1.2em}2\ \ \hspace*{1.5em}约束：覆盖衔接、中继能源、运输资源、机体与组件排他占用、硬时限\\
-\hspace*{1.2em}3\ \ \hspace*{1.5em}若不可行 \textbf{then} 输出该路线无解并终止\hfill$\triangleright$ 不放宽题目约束\\
-\hspace*{1.2em}4\ \ 阶段二：固定 $T^\star_{\rm joint}$，在其时间界内最小化 $E_{\rm relay}$\\
-\hspace*{1.2em}5\ \ 阶段三：固定前两项，最小化加权逾期 $L$\\
-\hspace*{1.2em}6\ \ 按原始浮点时长解码，回收全部可行候选\\[2pt]
-\hspace*{1.2em}7\ \ \textbf{for each}\ 已解码候选 \textbf{do}\hfill$\triangleright$ 网格解不等于物理可行\\
-\hspace*{1.2em}8\ \ \hspace*{1.5em}用浮点飞行时长、式\eqref{eq:charge}充电时间与真实 SOC 重算占用区间\\
-\hspace*{1.2em}9\ \ \hspace*{1.5em}if 机体/电池/组件区间重叠 then 丢弃\\
-\hspace*{1.2em}10\ \hspace*{1.5em}if 返航 SOC $<\rho$ then 丢弃\\
-\hspace*{1.2em}11\ \hspace*{1.5em}if 存在未认证的通信区间 then 丢弃\\
-\hspace*{1.2em}12\ \hspace*{1.5em}if 逐箱交付时刻超过硬时限 then 丢弃\\
-\hspace*{1.2em}13\ \textbf{return}\ 存活的候选
+\noindent 算法3\ \ 联合调度与可选目标细化\\[1pt]
+输入：固定运输路线、认证关联、站点任务副本、网格$\delta$及细化开关\\
+输出：联合时刻表、各阶段求解状态与下界\\
+1\ \ 建立覆盖、能源、飞行衔接、资源及逐箱交付约束\\
+2\ \ 在$\delta$网格上限时最小化$T_{\rm joint}$，保存可行解与下界\\
+3\ \ 若无可行解，报告本轮未获得方案；仅对被证明不可行的有限模型报告无解\\
+4\ \ 若启用细化，在已有完工上限内最小化中继总能耗$E_{\rm relay}$\\
+5\ \ \hspace*{1em}若取得新可行解，保留能耗上限再最小化$L$；否则保留上一解\\
+6\ \ 按原始浮点飞行时长和实际SOC充电时间解码，分配实体机与能源编号\\
+7\ \ 独立复核货箱、质量体积、SOC、资源占用及全程通信\\
+8\ \ 仅导出通过方案，同时核算$H,D_{\max},T_{\rm joint},E_{\rm total}$和两类架次
 \end{minipage}
 \end{center}
 
-算法3有两项实现要点须予说明。其一，0.01 s网格仅用于求解而不用于结论：其最优性仅适用于固定路线、有界候选站点、保守时间网格与既定目标次序，故第6--12步将网格解解码回连续时间后重新复核，任一项不通过即予丢弃。Q3-C4的时间阶段求解状态为可行（\textsc{feasible}）而非最优，因此103.183945 min只是已找到的可行上界，不构成原题全局时间最优证明。其二，充电时长采用保守占用口径，即组件自返航即计入充电占用、至满电前不可复用，该口径严于按实际SOC曲线插空复用，因而不会低估资源占用。
+Q3-C1使用0.001 s网格，Q3-C2至C4使用0.01 s网格；C1、C3启用能耗细化，C2、C4仅执行时间阶段。四个时间阶段均为\textsc{feasible}。Q3-C4的时间阶段网格可行值为103.184000 min，下界为96.535000 min，按两者差值除以可行值计算的间隙为6.4438\%；浮点解码后完工为103.183945 min。该下界仅针对固定路线、有限关联和保守资源模型，不能用作原题连续空间的全局下界。
+
+组件在求解模型中按返航后占用完整1800 s充电时长处理，解码后再以实际SOC计算充满时刻并检查编号冲突；机体仍须完成300 s周转。充电结束前均禁止再次使用，完整充电时长的保守化不表示允许按未充满SOC投入任务。
 
 据此，算法的正确性主张可精确表述为：所得方案满足题目全部硬约束，包括逐箱交付、硬时限、质量体积、返航余量、资源排他与连续通信；但算法并不保证该方案在全部路线与连续地理站点空间中全局最优。
 
 \subsection{联合方案结果与验证}
 \subsubsection{候选方案比较与代表性方案确定}
-为比较运输路线调整和中继安排的综合效果，本文保留四套均通过货箱交付、资源占用、能量余量和连续通信核验的候选方案。方案编号Q3-C$i$中，Q3表示问题三，C$i$表示第$i$个候选方案，编号不表示优劣排名。Q3-C1固定Q2-C1的运输路线后接入中继，作为基准；Q3-C2为时间优先的邻域候选；Q3-C3为减少运输架次的折中候选；Q3-C4为在运输路线和中继任务上进一步联合调整得到的候选。四套方案均完成80箱物资的按期配送，因而可以在同一可行条件下比较联合完工时间、总能耗和运输架次。
+为比较运输路线调整和中继安排的综合效果，本文保留四套均通过货箱交付、资源占用、能量余量和连续通信核验的候选方案。Q3-C$i$表示第$i$个候选，编号不表示优劣排名。Q3-C1固定Q2-C1的运输组批与访问顺序，重新安排运输时刻并接入中继；Q3-C2为23架次邻域候选；Q3-C3、C4均为同一套22架次运输组批与路线，但中继关联范围和排程不同。四套均完成80箱按期配送。
 
-\begin{table}[H]\centering\small\caption{第三问已验证候选方案的比较}\label{tab:q3-compare}\input{tables/table_q3_compare.tex}\end{table}
+物理站点池均为336个，保留的认证关联数却分别为35、86、86和172；时间网格、任务副本上限和细化设置也不完全相同。因此表中差异包含路线、候选搜索范围与限时求解的共同影响，不能解释为同一可行域下仅改变目标偏好的Pareto比较。
 
-表\ref{tab:q3-compare}说明：四套候选均为全部按期方案。Q3-C1的联合完工时间最长且总能耗较高；Q3-C2缩短完工时间并降低少量能耗；Q3-C3进一步减少运输架次和总能耗，但完工时间有所增加；Q3-C4在这四套已验证候选中同时取得最短联合完工时间和最低总能耗，且运输架次与Q3-C3相同。因此，本文根据候选结果的代表性和综合指标确定Q3-C4为问题三的代表性方案，而不是在比较之前预先指定它为最终方案。
+\begin{table}[H]\centering\small\caption{第三问已验证候选的交付与执行指标；运输/中继列为架次数}\label{tab:q3-compare}\input{tables/table_q3_compare.tex}\end{table}
+
+表\ref{tab:q3-compare}补充了逐箱记录计算的$H$与$D_{\max}$，从而区分零逾期方案的实际交付早晚。Q3-C4在这四套候选中的加权平均交付、最后交付、联合完工和总能耗均较低，运输架次与C3相同，故选作代表方案。其$H=48.771108$ min、$D_{\max}=91.066004$ min；16箱医疗物资的平均交付为48.783381 min。作为对照，C1至C3的医疗平均交付分别为54.103230、51.029448和51.062099 min。
 
 候选方案之间的比较仅适用于本次生成并通过核验的有限候选集合。Q3-C4的103.183945 min是该候选集合中已找到的可行结果；它说明在当前候选范围内的时间与能耗折中较好，不表述为原问题连续路线、连续站点空间上的全局最优。
 
@@ -253,7 +273,7 @@ E^{\rm fly}_s+E^{\rm setup}+1.10\,\frac{v_s-u_s}{3600}\le(1-\rho_r)E_r^{\rm use}
 Q3-C4求解使用336个有限候选站点，在35个备选站点与172条经认证的“路线—站点”边中选出GRID-293、GRID-196、M-S002-S005、GRID-244与GRID-161五个悬停点。表\ref{tab:stations}所列高度为海拔，离地高度须减去对应DEM高程核验；这五个离散位置的可行性不等于在连续地理空间中证明了选址最优。
 \begin{table}[H]\centering\small\caption{中继悬停位置及高度}\label{tab:stations}\input{tables/table_stations.tex}\end{table}
 
-表\ref{tab:q3-geometry}给出五个站点的航段几何量。该代表性方案的五个站点均落在离地300 m边界，说明在本候选集合中离地上限对覆盖能力具有约束作用：若题设放宽离地上限，中继站选址尚有改善余地；反之收紧该上限将直接削弱覆盖能力。五个站点的水平距离介于1.02--6.20 km之间，去程耗时185--524 s，返程225--561 s。返程耗时略长，其原因在于去程的爬升已在高海拔完成；这也与表\ref{tab:relays}中最早出发的中继架次在0.003 s即开始准备相互印证。
+表\ref{tab:q3-geometry}给出五个站点的航段几何量。五处离地高度均为300 m，是候选生成规则的直接结果，并非高度搜索得到的边界最优解；改变高度上限后的覆盖、飞行时间与能耗均需重新计算。五个站点的水平距离介于1.02--6.20 km之间，去程耗时185--524 s，返程225--561 s。去返程的端点高度与爬降速度不同，因此飞行时长不必相等。
 \begin{table}[H]\centering\small\caption{Q3-C4五个中继站点的航段几何量}\label{tab:q3-geometry}
 \input{tables/table_q3_site_geometry.tex}
 \end{table}
@@ -280,7 +300,7 @@ Q3-C4实际使用8架运输机与2架中继机；中继执行5架次、占用5�
 
 为直观说明上述规则下通信提供者的实际切换过程，图\ref{fig:q3-switch}给出中继依赖度最高的架次CP-017（91个采样点中有55个由中继保障，占60.4\%）的链路裕量时间线，横轴为相对该架次起飞（开始爬升）时刻的秒数。该架次依次经历三个阶段：起飞后直连裕量由55.925 dB单调衰减，于428.5 s降至$-0.391$ dB而不再合格，此时由JF-R003接入，接入裕量仅0.036 dB；随后在456.0 s改由JF-R005保障，接入裕量跃升至15.725 dB，并在1681.7 s前始终维持正值；至1710.2 s直连裕量回升至0.197 dB，随即恢复由网关直连，裕量在降段末端回升至55.925 dB。
 
-该过程说明三点。其一，切换判据为裕量过零。由于两个中继站在接管时刻的接入裕量均为正，切换不产生通信中断；其中JF-R003提供的0.036 dB已接近门限，说明该时段的链路预算几乎没有余量。其二，中继的实际作用区间由直连不合格时段决定，而非由中继机在位时长决定——JF-R005悬停服务至5681.490 s，但对CP-017的实际转发仅覆盖其三个阶段中的第二个。其三，直连在中继阶段持续为负、最深达$-5.291$ dB，说明该时段的遮挡或距离损耗已超出122 dB预算，若强行以直连承担将形成盲段，这正是本问须引入中继的直接原因。
+该过程说明三点。其一，提供者选择遵循直连优先和非负裕量判据；图中时刻来自离散记录，只用于展示切换过程，切换邻域的连续性由相邻区间证书及服务窗口衔接保证。JF-R003在该记录点的0.036 dB裕量已接近门限。其二，实际转发区间由直连不合格时段决定，并不等于中继在位时长；JF-R005虽服务至5681.490 s，对CP-017的转发只占其中一部分。其三，中继阶段的直连记录最低为$-5.291$ dB，说明仅靠网关无法承担该段通信，需要中继补充。
 
 \begin{figure}[htbp]\centering
 \includegraphics[width=\linewidth]{revisionC/q3_switch.pdf}
@@ -309,4 +329,4 @@ Q3-C4实际使用8架运输机与2架中继机；中继执行5架次、占用5�
 从提供者角度考察，最紧的区间由JF-R001即GRID-293支撑，其89个区间的最小裕量为全局最小值0.001456 dB；JF-R003承担251个区间，最小裕量为0.093480 dB；JF-R005承担153个区间，最小裕量为0.063306 dB；JF-R002与JF-R004分别承担33个与11个区间，最小裕量为1.473209 dB与3.540868 dB，为五者中相对宽松者。另有750个区间由直连支撑，最小裕量为0.026566 dB。可见中继的紧张程度与其服务时长并不同向：JF-R003服务最久（2551.710 s）却非最紧，而JF-R001服务较短（956.500 s）却最为紧张，原因在于后者覆盖的正是若干起降端盲段。
 
 \subsubsection{通信结论的适用边界}
-上述裕量均为名义裕量，其成立范围限于题设DEM、轨迹与式\eqref{eq:comm-loss}所描述的传播模型。由于存在0.001456 dB这样的极小值，结论对模型误差与未建模损耗高度敏感。为提供可比的量化尺度，本文按裕量阈值统计了将先行失效的区间数：若额外损耗超过0.01 dB，则8个区间（占0.62\%）首先不合格；超过0.1 dB为47个（占3.65\%）；超过1 dB为139个（占10.80\%）；超过5 dB则达636个（占49.42\%）。由此可知，任何未建模的传播不确定性均可能使部分区间的结论发生翻转。因此本文不将1287个区间的通过解释为实际环境中必然连通，而仅主张在题设模型内方案的连续性已获证明。
+上述裕量为题设DEM、轨迹和式\eqref{eq:comm-loss}下的区间保守下界。若增加0.01、0.1、1、5 dB损耗，分别有8、47、139、636个区间的现有证书下界变为负值，占0.62\%、3.65\%、10.80\%、49.42\%。这表示原证书不足以继续保证这些区间，并不等于相同数量的区间必然发生实际中断；是否仍可通信须重新认证。因此1287个区间通过仅说明题设模型内的连续性，极小名义裕量不能视为现场抗扰能力。

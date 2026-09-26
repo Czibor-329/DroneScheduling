@@ -28,7 +28,7 @@ def concepts():
         f=plt.figure(figsize=(w/25.4,h/25.4));a=axmm(f,1,1,w-2,h-2)
         a.set(xlim=(0,w-2),ylim=(0,h-2));a.axis('off');return f,a
     f,a=panel(140,49)
-    labels=['Q2-C1运输方案\n运输邻域候选','站点筛选\n高度 · 回传 · 能量','连续覆盖认证\n逐段区间证明','联合调度\n时刻 · 站点 · 服务','方案可行性检验\n时限 · 资源 · 通信']
+    labels=['Q2-C1运输方案\n运输邻域候选','固定离地300 m\n回传 · 基础能耗','连续覆盖认证\n逐段区间证明','联合调度\n时刻 · 站点 · 服务','方案可行性检验\n时限 · 资源 · 通信']
     coords=[(2,30),(51,30),(100,30),(76,2),(27,2)]
     for i,((x,y),s) in enumerate(zip(coords,labels)):
         card(a,x,y,36,15,s,[BLUE,TEAL,TEAL,PURPLE,COPPER][i])
@@ -49,16 +49,16 @@ def concepts():
     a.text(50,13,'接入',ha='center',fontsize=8);a.text(87,13,'回传',ha='center',fontsize=8)
     save(f,'q3_links')
     f,a=panel(150,74)
-    card(a,1,55,42,14,'输入站点与运动区间\n构造地形包络与距离界',BLUE)
-    card(a,55,55,46,14,'第一级：保守包络界\n最坏遮挡下全区间合格？',TEAL)
+    card(a,1,55,42,14,'依次检查各提供者\n计算全区间距离上界',BLUE)
+    card(a,55,55,46,14,'第一级：最坏遮挡界\n距离上界 + 10 dB 合格？',TEAL)
     card(a,116,57,30,10,'生成区间证书',TEAL)
     arrow(a,(44,62),(54,62));arrow(a,(102,62),(115,62),TEAL);a.text(108,65,'是',fontsize=8)
-    card(a,55,29,46,14,'第二级：直接判定\n实际遮挡下全区间合格？',TEAL)
+    card(a,55,29,46,14,'第二级：逐像元包络\n全段无遮挡且损耗合格？',TEAL)
     arrow(a,(78,54),(78,44));a.text(81,48,'否',fontsize=8)
     a.annotate('',xy=(131,56),xytext=(102,36),arrowprops=dict(arrowstyle='->',color=TEAL,connectionstyle='angle,angleA=0,angleB=90,rad=5'))
     a.text(115,39,'是',fontsize=8)
     card(a,55,5,46,10,'区间长度 ≤ 0.05 s？',COPPER)
-    arrow(a,(78,28),(78,16));a.text(81,21,'否',fontsize=8)
+    arrow(a,(78,28),(78,16));a.text(81,21,'均未通过',fontsize=7)
     card(a,116,5,30,10,'拒绝该候选',COPPER);arrow(a,(102,10),(115,10),COPPER);a.text(108,13,'是',fontsize=8)
     card(a,1,3,42,14,'二分并递归认证\n两子区间均通过才接受',PURPLE)
     arrow(a,(54,10),(44,10),PURPLE);a.text(48,13,'否',fontsize=8)
