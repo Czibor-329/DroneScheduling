@@ -1,0 +1,37 @@
+{
+  "sites": 336,
+  "targets": [
+    "S002",
+    "S003",
+    "S004",
+    "S005",
+    "S007",
+    "S008",
+    "S009",
+    "S010",
+    "S012",
+    "S013",
+    "S014",
+    "S015"
+  ],
+  "unique_patterns": 66,
+  "top_two": [
+    {
+      "site_id": "GRID-175",
+      "covered_count": "7",
+      "covered_service_ids": "S002,S003,S005,S007,S008,S009,S015",
+      "max_service_min": "122.64262989273173",
+      "ready_min": "12.761618332634932",
+      "return_flight_min": "10.29416195581744"
+    },
+    {
+      "site_id": "GRID-164",
+      "covered_count": "7",
+      "covered_service_ids": "S002,S003,S005,S007,S008,S009,S015",
+      "max_service_min": "121.51797618926156",
+      "ready_min": "13.386188526569295",
+      "return_flight_min": "10.983913034219032"
+    }
+  ],
+  "top_two_union": 7
+}

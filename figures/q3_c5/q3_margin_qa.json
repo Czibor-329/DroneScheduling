@@ -1,0 +1,13 @@
+{
+  "name": "q3_margin",
+  "size_mm": [
+    165.0,
+    80.0
+  ],
+  "removed_redundant_headers_and_footnotes": [],
+  "text_outside_canvas": [],
+  "missing_glyphs": [],
+  "forbidden_visible_terms": [],
+  "svg_editable_text": true,
+  "pdf_sha256": "2f69b43bbde7a2ab889b8cf678b4e47be23d6b2cdc69c37a0dccc70dc80e884d"
+}

@@ -1,0 +1,166 @@
+{
+  "source": "outputs/q3_97_search/preselected_schedule/best_continuous_intervals.csv",
+  "n_rows": 1259,
+  "n_cols": 7,
+  "columns": {
+    "sortie_id": {
+      "type": "unknown",
+      "n_total": 1259,
+      "n_null": 0,
+      "missing_rate": 0.0
+    },
+    "phase_type": {
+      "type": "unknown",
+      "n_total": 1259,
+      "n_null": 0,
+      "missing_rate": 0.0
+    },
+    "start_s": {
+      "type": "continuous",
+      "n_total": 1259,
+      "n_null": 0,
+      "missing_rate": 0.0,
+      "n": 1259,
+      "mean": 3075.915292396671,
+      "median": 3071.494491747289,
+      "sd": 1673.8029466961214,
+      "min": 360.0,
+      "max": 5812.046268739882,
+      "skewness": -0.03787324527722211,
+      "skew_label": "approximately symmetric",
+      "n_outliers_iqr": 0,
+      "outlier_lo": -3397.2314746441193,
+      "outlier_hi": 9535.961032212657,
+      "needs_log_axis": "False"
+    },
+    "end_s": {
+      "type": "continuous",
+      "n_total": 1259,
+      "n_null": 0,
+      "missing_rate": 0.0,
+      "n": 1259,
+      "mean": 3102.6703988909753,
+      "median": 3099.0263820853447,
+      "sd": 1673.436465314846,
+      "min": 387.58815205891926,
+      "max": 5839.100185365859,
+      "skewness": -0.03887025816253038,
+      "skew_label": "approximately symmetric",
+      "n_outliers_iqr": 0,
+      "outlier_lo": -3371.220969538328,
+      "outlier_hi": 9561.667587963653,
+      "needs_log_axis": "False"
+    },
+    "relay_sortie_id": {
+      "type": "unknown",
+      "n_total": 1259,
+      "n_null": 729,
+      "missing_rate": 0.5790309769658459
+    },
+    "margin_lower_db": {
+      "type": "continuous",
+      "n_total": 1259,
+      "n_null": 0,
+      "missing_rate": 0.0,
+      "n": 1259,
+      "mean": 8.204604154178375,
+      "median": 4.230928952555047,
+      "sd": 9.972437312018366,
+      "min": 0.0030960868878082,
+      "max": 43.8783662882509,
+      "skewness": 1.699815069190278,
+      "skew_label": "highly skewed",
+      "n_outliers_iqr": 168,
+      "outlier_lo": -9.675205906333254,
+      "outlier_hi": 20.91682555154886,
+      "needs_log_axis": "True"
+    },
+    "method": {
+      "type": "unknown",
+      "n_total": 1259,
+      "n_null": 0,
+      "missing_rate": 0.0
+    }
+  },
+  "correlation": {
+    "columns": [
+      "start_s",
+      "end_s",
+      "margin_lower_db"
+    ],
+    "matrix": {
+      "start_s": {
+        "start_s": 1.0,
+        "end_s": 1.0,
+        "margin_lower_db": 0.031
+      },
+      "end_s": {
+        "start_s": 1.0,
+        "end_s": 1.0,
+        "margin_lower_db": 0.031
+      },
+      "margin_lower_db": {
+        "start_s": 0.031,
+        "end_s": 0.031,
+        "margin_lower_db": 1.0
+      }
+    },
+    "pairs_sorted": [
+      {
+        "a": "start_s",
+        "b": "end_s",
+        "r": 0.9999946355133034,
+        "magnitude": "very strong"
+      },
+      {
+        "a": "start_s",
+        "b": "margin_lower_db",
+        "r": 0.030782288807739974,
+        "magnitude": "negligible"
+      },
+      {
+        "a": "end_s",
+        "b": "margin_lower_db",
+        "r": 0.030570443116633775,
+        "magnitude": "negligible"
+      }
+    ]
+  },
+  "group_summary": {
+    "by": [
+      "phase_type"
+    ],
+    "n_groups": 4,
+    "min_n_per_group": 135,
+    "max_n_per_group": 717,
+    "median_n_per_group": 203,
+    "small_groups_flag": false,
+    "tiny_groups_flag": false,
+    "per_group_counts": [
+      [
+        "climb",
+        135
+      ],
+      [
+        "cruise",
+        717
+      ],
+      [
+        "delivery",
+        238
+      ],
+      [
+        "descent",
+        169
+      ]
+    ]
+  },
+  "warnings": [
+    "列 'relay_sortie_id' 缺失率 58% — 画图前考虑是否填补、剔除、或在图注中交代。"
+  ],
+  "suggestions": [
+    "≥3 个连续变量 → 相关性热力图（['start_s', 'end_s', 'margin_lower_db']）或 pairplot 散点矩阵",
+    "单个连续变量 start_s → 直方图 / KDE / 箱线图看分布",
+    "margin_lower_db 跨数个量级（0.0031 ~ 43.9）→ 用对数 y 轴"
+  ]
+}

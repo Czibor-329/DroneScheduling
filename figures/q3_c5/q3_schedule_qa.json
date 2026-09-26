@@ -1,0 +1,13 @@
+{
+  "name": "q3_schedule",
+  "size_mm": [
+    165.0,
+    105.00000000000001
+  ],
+  "removed_redundant_headers_and_footnotes": [],
+  "text_outside_canvas": [],
+  "missing_glyphs": [],
+  "forbidden_visible_terms": [],
+  "svg_editable_text": true,
+  "pdf_sha256": "04fceb67376f0b641e9c5ec75d9a260370e8e75b6b70cf05b5fba737fe33da7b"
+}
