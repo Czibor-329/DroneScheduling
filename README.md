@@ -1,23 +1,21 @@
-# 论文 LaTeX 源码
+# 数模论文
+
+本目录在原仓库 [26年华为杯数学建模Latex模板](https://github.com/1SPECOO/Huawei_Cup_2026_Mathematical_Modeling_latex) 的基础上整理，用于编译《山区无人机运输与通信协同优化》论文。
 
 ## 编译
 
-在项目根目录运行：
+在 `paper/` 目录运行：
 
 ```powershell
 .\makefiles.bat --version 1.N
 ```
 
-脚本使用 XeLaTeX 编译 `src/main.tex`，并将 `.aux`、`.log`、`.xdv` 等缓存写入 `build/`。已有版本不会被覆盖。只运行 `.\makefiles.bat` 时生成 `output/flood_solution.pdf`，用于日常预览。
-
 ## 文件结构
-
-`src/main.tex` 是唯一编译入口，只负责模板设置和按顺序引入内容。正文按论文的 `\section` 编号拆分，表格内容集中放在 `src/tables/`。
 
 ```text
 paper/
 ├─ src/
-│  ├─ main.tex           # 编译入口：模板、版式设置与各文件的引用顺序
+│  ├─ main.tex           # 唯一编译入口
 │  ├─ abstract.tex       # 摘要与关键词
 │  ├─ section1.tex       # 问题重述与总体思路
 │  ├─ section2.tex       # 模型假设与主要符号
@@ -26,20 +24,17 @@ paper/
 │  ├─ section5.tex       # 问题二：多点运输与共享电池调度
 │  ├─ section6.tex       # 问题三：连续通信与中继联合调度
 │  ├─ section7.tex       # 问题四：固定任务分区与资源配置
-│  ├─ section8.tex       # 原第九章存档，不再编入正文
-│  ├─ section9.tex       # 模型评价与结论（现第九章，一页）
-│  ├─ reference.tex      # 参考文献条目
-│  ├─ appendix.tex       # 完整执行表与复现说明
-│  └─ tables/            # 各张独立表格的 tabular 内容
-│     └─ table_*.tex
-├─ figures/              # 正文引用的 PDF/PNG 图
-├─ template/             # 论文类文件和模板资源
-├─ build/                # 编译缓存，自动生成并被 Git 忽略
-├─ output/               # 版本化 PDF；flood_solution.pdf 为日常预览
-└─ makefiles.bat         # Windows 编译脚本
+│  ├─ section9.tex       # 模型评价与结论
+│  ├─ reference.tex      # 参考文献
+│  ├─ appendix.tex       # 关键程序与复现说明
+│  ├─ figures/           # 论文内嵌流程图样式
+│  └─ tables/            # 独立表格内容
+├─ figures/              # 正文引用的中文命名 PDF 图件
+├─ template/             # 论文类文件与官方模板资源
+├─ build/                # 编译缓存
+├─ output/               # 版本化 PDF 与日常预览
+├─ makefiles.bat         # Windows 编译脚本
+└─ README.md
 ```
 
-表格标题、编号及引用保留在相应的 `section*.tex` 或 `appendix.tex` 中，`tables/table_*.tex` 只保存表体。
-
-
-
+`src/main.tex` 负责模板设置并按顺序引入各章节。表格标题、编号和引用保留在相应章节或附录中，`src/tables/` 仅保存表体。正文图件统一直接存放在 `figures/` 下，并使用中文文件名。

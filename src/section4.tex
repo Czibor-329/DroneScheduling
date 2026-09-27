@@ -56,7 +56,7 @@ F_{gi}\!\left(\sum_{b\in S_p}m_b\right)\le(1-\rho)E_g^{\rm use}.
 其中$m_b$、$v_b$沿用货箱质量与体积符号。前两项检查安全载荷和货舱容量，第三项直接复核往返电量；安全载荷已包含电量限制，因此第三项是数值复核，并非另一项独立约束。不可达的机型与航线组合不生成候选。每区$n_i$箱共有$2^{n_i}-1$个非空箱组，逐一与三种机型配对；保留候选的机型、真实箱号集合、总质量、总体积、往返能耗$E_p$及单架次作业时间$T_p$，作为动态规划的基本决策单元。程序直接用额定载荷与完整往返能耗筛选，等价于安全载荷判定，避免用表中三位小数截断可行边界。单批装载具有背包问题的特点\cite{martello}；国内极端环境无人机配送研究也将载重与补能纳入路径约束\cite{guo2024}，但本题完整运输还需协调不同批次的货箱分配。图\ref{fig:q1-batch-selection}将两者区分开：候选箱组可以重叠，最终选出的各批必须恰好覆盖全部货箱。
 
 \begin{figure}[htbp]\centering
-\includegraphics[width=\textwidth]{revisionC/q1_batch_selection.pdf}
+\includegraphics[width=\textwidth]{问题一组批选择.pdf}
 \caption{从可行箱组到完整运输方案（$b_1$--$b_5$为示意货箱，所列候选批次均假定可行）}\label{fig:q1-batch-selection}
 \end{figure}
 \FloatBarrier
@@ -94,7 +94,7 @@ F_{gi}\!\left(\sum_{b\in S_p}m_b\right)\le(1-\rho)E_g^{\rm use}.
 实现采用等价的剩余集合递归：$U=\mathtt{full}\mathbin{\oplus}\mathtt{mask}$，其中$\oplus$为按位异或，$\mathtt{full}=2^{n_i}-1$。每次枚举包含最小未送箱号的批次，递归求解剩余任务并缓存。任一完整分法必有且仅有一批包含该箱，规定先选这批只消除架次排列重复，不遗漏组批方案。图\ref{fig:q1-dp-reuse}展示等价的剩余集合视角。图中的两条路径汇入同一剩余任务后，只需计算一次后续候选；比较架次、能耗与时间三项指标，互不支配的后续结果同时缓存。复用时再分别加上两条路径此前的累计代价，因此同一剩余任务可以保留多个后续答案，而完整方案的总代价仍可不同。
 
 \begin{figure}[htbp]\centering
-\includegraphics[width=\textwidth]{revisionC/q1_dp_reuse.pdf}
+\includegraphics[width=\textwidth]{问题一剩余集合动态规划.pdf}
 \caption{动态规划对相同剩余箱组的结果复用（示意批次均假定可行）}\label{fig:q1-dp-reuse}
 \end{figure}
 \FloatBarrier
@@ -170,7 +170,7 @@ N\ge\sum_{i=1}^{15}\max\left\{\left\lceil\frac{M_i}{Q_i^*}\right\rceil,
 大机型能用一次往返运走更多货物，却未必更省电；小机型分批可减少水平巡航耗电，又会重复产生准备、爬升和交付代价。机型飞行速度及作业参数不同，也使最短累计时间不能直接由架次数推断。本题三个指标无法同时达到各自最优：Q1-C2节约0.097381 kWh（相对Q1-C1下降0.1647\%），同时增加1架次和27.7327 min累计作业时间。其余服务区的组批指标相同，故这一局部替换完全解释全任务差值。Q1-C1在架次和累计时间上占优，Q1-C2在能耗上占优，两者互不支配。
 
 \begin{figure}[H]\centering
-\includegraphics[width=\textwidth]{revisionC/q1_components.pdf}
+\includegraphics[width=\textwidth]{问题一组件需求.pdf}
 \caption{Q1-C1与Q1-C2的能耗、时间分项差值与总量对照；差值取Q1-C2减Q1-C1}\label{fig:q1-components}
 \end{figure}
 
@@ -184,7 +184,7 @@ N\ge\sum_{i=1}^{15}\max\left\{\left\lceil\frac{M_i}{Q_i^*}\right\rceil,
 保留更多返航电量会压缩单次载荷，需要判断多飞多少次，以及何时仍无法送完。将共同余量$\rho$从0\%至60\%按2.5个百分点扫描，每档包含45种机型—航线组合，共涉及1125种载荷条件。重点比较10\%、15\%、20\%、25\%、30\%五档余量，各档均按对应能源预算求安全载荷和三目标组批，不能只检查原方案是否可行。图\ref{fig:q1-reserve}展示架次数的变化，表\ref{tab:q1-payload-reserve}与表\ref{tab:reserve}分别给出载荷收缩和重新优化后的三项目标值。
 
 \begin{figure}[htbp]\centering
-\includegraphics[width=\textwidth]{revisionC/q1_reserve_boundaries.pdf}
+\includegraphics[width=\textwidth]{问题一安全余量边界.pdf}
 \caption{共同返航余量与运输架次数：标记对应间隔2.5个百分点的余量取值，不连接离散样本；两条边界分别由固定架次与单箱可行性条件确定，不可行区不赋架次数}\label{fig:q1-reserve}
 \end{figure}
 \FloatBarrier

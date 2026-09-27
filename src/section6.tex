@@ -16,7 +16,7 @@
 通信网络由运输机、O01处离地20 m的固定网关G01及悬停中继构成。直连链路连接运输机与G01；直连不可用时，接入链路连接运输机与中继，回传链路连接该中继与G01，由中继转发数据。接入与回传须由同一架已完成建链、正在服务的中继同时提供，不允许中继之间再转发。三类链路均须分别检查两个传输方向。
 图\ref{fig:comm-links}用两条可选通信路径标出三种链路的端点。
 \begin{figure}[htbp]\centering
-\includegraphics[width=0.73\linewidth]{revisionC/q3_links.pdf}
+\includegraphics[width=0.73\linewidth]{问题三通信链路.pdf}
 \caption{直连、接入和回传三类双向链路}
 \label{fig:comm-links}
 \end{figure}
@@ -43,7 +43,7 @@ m_{ij}(t)=L^{\max}-L_{ij}(t).
 
 图\ref{fig:comm-blind-map}给出未启用中继时网关直连的盲区分布。在约120 m间隔的地图网格上，取当地DEM高程以上30 m作为测试端高度，按式\eqref{eq:link-budget}与式\eqref{eq:comm-loss}逐点判定；服务区则按附件给定的节点作业海拔单独判定。在15个服务区中，S001、S006与S011的交接点可直连，其余12个交接点直连失败，中继用以弥补这些位置以及运输航迹上的盲段。该静态高度切片不代表运输机在爬升、巡航与下降全过程的连接状态，实际连通性仍须按三维轨迹逐时检验。
 \begin{figure}[htbp]\centering
-\includegraphics[width=\linewidth]{revisionC/q3_blind_map.pdf}
+\includegraphics[width=\linewidth]{问题三直连盲区.pdf}
 \caption{网关直连盲区及受影响服务区}
 \label{fig:comm-blind-map}
 \end{figure}
@@ -132,7 +132,7 @@ $a_\oplus,f_\oplus$为WGS84长半轴与扁率，$R$界定水平度量系数，$d
 算法1只接受由整段保守界支持的证书，拒绝表示仍有无法排除的通信盲段，不等于证明存在中断。二分会收紧区间界，但不会改变通过条件；0.05 s是无法判定时的停止阈值，并非以等间隔采样替代连续验证。图\ref{fig:q3-cert}展示单个提供者的两级判据及全部提供者均未通过后的细化过程。
 
 \begin{figure}[htbp]\centering
-\includegraphics[width=0.91\linewidth]{revisionC/q3_cert.pdf}
+\includegraphics[width=0.91\linewidth]{问题三连续覆盖认证.pdf}
 \caption{连续区间认证：最坏遮挡界、逐像元地形包络与二分细化}
 \label{fig:q3-cert}
 \end{figure}
@@ -240,7 +240,7 @@ Q3-C1使用0.001 s网格，Q3-C2至C4使用0.01 s网格；C1、C3启用能耗细
 据此，算法的正确性主张可精确表述为：所得方案满足题目全部硬约束，包括逐箱交付、硬时限、质量体积、返航余量、资源排他与连续通信；但算法并不保证该方案在全部路线与连续地理站点空间中全局最优。
 
 \begin{figure}[htbp]\centering
-\includegraphics[width=0.85\linewidth]{revisionC/q3_flow.pdf}
+\includegraphics[width=0.85\linewidth]{问题三联合求解流程.pdf}
 \caption{问题三联合调度求解流程}
 \label{fig:q3-flow}
 \end{figure}
@@ -298,7 +298,7 @@ Q3-C5沿用Q3-C4的22条运输路线、箱组和机型，运输能耗仍为66.15
 
 图\ref{fig:q3-two-stage}将两阶段方法分为位置选择与时间协调：先用覆盖并集避免重复保障，再将连续认证得到的窗口交给联合排程。三处位置由两架中继先后服务，空间选点本身不等于已经获得可执行的通信保障。
 \begin{figure}[htbp]\centering
-\includegraphics[width=\linewidth]{revisionC/q3_two_stage_explained.pdf}
+\includegraphics[width=\linewidth]{问题三两阶段求解.pdf}
 \caption{两阶段方法的空间筛选与时间协调；轮换关系为结构示意，时间不按比例，抽样覆盖须经连续认证后才能进入排程}\label{fig:q3-two-stage}
 \end{figure}
 
@@ -349,7 +349,7 @@ Q3-C1至C4的物理站点池均为336个，认证关联数分别为35、86、86�
 Q3-C5的加权平均交付、最后交付与联合完工均为五套候选中最短，故选为本问重点分析的方案。相较Q3-C4，其联合完工提前5.865609 min（5.68\%），加权平均交付提前3.554876 min，最后交付提前4.843833 min；中继架次由5次降为3次，总能耗增加0.284362 kWh（0.41\%）。因此时效改进伴随小幅能源代价，不能称为对全部指标的同时改进。图\ref{fig:q3-tradeoff}展示五套候选的时间与能源位置。
 
 \begin{figure}[htbp]\centering
-\includegraphics[width=\linewidth]{q3_c5/q3_tradeoff.pdf}
+\includegraphics[width=\linewidth]{问题三候选方案权衡.pdf}
 \caption{五套已验证方案的联合完工时间与总能耗；星号表示重点分析的Q3-C5}
 \label{fig:q3-tradeoff}
 \end{figure}
@@ -377,7 +377,7 @@ S004补盲点 & LOCAL-8289 & 109.235556 & 23.060278 & 388.05\\
 
 图\ref{fig:map}叠加22条运输航线与三个中继悬停点。同型重复航段合并绘制，不同机型以颜色和线型区分；紫色三角形标记中继任务位置，不表示三处同时在线。航线沿用C4的组批与访问顺序，中继点及其服务时段按C5重新安排，连续可达性由后续区间证书保证。
 \begin{figure}[htbp]\centering
-\includegraphics[width=\linewidth]{q3_c5/q3_routes.pdf}
+\includegraphics[width=\linewidth]{问题三中继路线.pdf}
 \caption{Q3-C5运输航线、DEM地形与三处中继悬停点；WGS84经纬度，PS-R001至R003依次对应西侧、东侧与补盲任务}\label{fig:map}
 \end{figure}
 
@@ -397,7 +397,7 @@ PS-R003/R02 & 79.98--89.06 & 96.89 & 9.08 & 0.443798 & 86.1313\\
 图\ref{fig:gantt}按实体机展示联合执行过程。Q3-C5使用8架运输机和2架中继机，运输机型A/B/C分别执行10/6/6架次，其中5个架次顺次访问两个服务区；对应运输电池分别使用6/4/4组，中继使用3套组件，均在原库存之内。机体、电池与组件占用及充电周转检查均未发现冲突。
 
 \begin{figure}[htbp]\centering
-\includegraphics[width=\linewidth]{q3_c5/q3_schedule.pdf}
+\includegraphics[width=\linewidth]{问题三任务时序.pdf}
 \caption{Q3-C5联合任务甘特图；运输条从准备开始至返航，中继深色段为服务、浅色段为准备与往返，竖虚线为联合最后返航}\label{fig:gantt}
 \end{figure}
 
@@ -415,7 +415,7 @@ PS-R003/R02 & 79.98--89.06 & 96.89 & 9.08 & 0.443798 & 86.1313\\
 在462.27 s的记录点，直连裕量为$-1.256$ dB，改由PS-R001保障，接入裕量为8.096 dB；1295.48 s的记录点使用PS-R003，接入裕量仅0.056656 dB；1533.81 s又由PS-R001提供接入，裕量为0.408468 dB；1766.69 s的记录点恢复直连，裕量为7.516 dB。上述时刻是首次观测到各提供者的采样时刻，并非精确切换边界。补盲任务虽只提供约9 min服务，却承担主点不能独立覆盖的关键区段。
 
 \begin{figure}[htbp]\centering
-\includegraphics[width=\linewidth]{q3_c5/q3_switch.pdf}
+\includegraphics[width=\linewidth]{问题三切换过程.pdf}
 \caption{Q3-C5架次CP-015的网关与中继接入裕量；缺失的接入折线表示该提供者未被采用，零线为链路门限}\label{fig:q3-switch}
 \end{figure}
 
@@ -430,7 +430,7 @@ PS-R003/R02 & 79.98--89.06 & 96.89 & 9.08 & 0.443798 & 86.1313\\
 Q3-C5区间裕量的最小值为0.003096 dB，中位数4.231 dB、均值8.205 dB、最大值43.878 dB。图\ref{fig:q3-margin}显示裕量低于0.1 dB的区间有50个（3.97\%），低于1 dB的有152个（12.07\%）。因此平均裕量不能代替薄弱区间的检查；证书裕量是对应整个区间的保守下界，并非等时间权重的现场信号统计。
 
 \begin{figure}[htbp]\centering
-\includegraphics[width=\linewidth]{q3_c5/q3_margin.pdf}
+\includegraphics[width=\linewidth]{问题三裕量分布.pdf}
 \caption{Q3-C5的1259个连续证明区间的裕量分布；按左闭右开区间计数，末档为不小于20 dB}\label{fig:q3-margin}
 \end{figure}
 

@@ -47,7 +47,7 @@
 \end{equation}
 充电和周转影响设备可用时刻，但不计入作业工作量。$W_k$是多架设备的累计作业时长，不能替代该组的最后返航时刻。两组运输任务先后使用同一架机，拆组后会多配设备，但不增加运输飞行；复制跨组中继则同时增加配置、工作量和能耗。图\ref{fig:q4-flow}说明两种代价的来源。
 \begin{figure}[H]\centering
-\includegraphics[width=\textwidth]{revisionC/q4_mechanism.pdf}
+\includegraphics[width=\textwidth]{问题四分区机制.pdf}
 \caption{固定任务分组：不可拆分单元、占用峰值与中继复制。设备峰值按每组独立计算，再按设备类型求和。}\label{fig:q4-flow}\label{fig:q4-purpose}\label{fig:q4-copy}\label{fig:q4-units}
 \end{figure}
 
@@ -151,7 +151,7 @@ C型共享电池 &4&4&4&0&4&0\\
 \input{tables/table_q4_two_cases.tex}
 \end{table}
 \begin{figure}[H]\centering
-\includegraphics[width=\textwidth]{q4_two_cases/q4_two_cases.pdf}
+\includegraphics[width=\textwidth]{问题四两种方案对比.pdf}
 \caption{固定C4与C5任务时，分组规则对分型缺口、工作量CV和总能耗的影响。蓝色圆点为C4，棕色菱形为C5；横向连线仅连接同一组数、同一均衡要求下的两种情形。}\label{fig:partition}
 \end{figure}
 C5把条件性完工时间缩短5.865609~min，但无CV上限时，两组、三组最小缺口均比C4多1件，来源均为C型电池。运输任务提前和资源接续变化，使统一调度中的时效收益不必然转化为独立分组中的配置收益。要求CV$\le0.35$时，比较方向发生变化：C5的两组、三组缺口为3件、7件，较C4分别少3件，但能耗分别高0.196923~kWh、1.350453~kWh。这里仅比较满足同一CV上限的最小缺口方案，不意味着实际CV完全相同，也不能将收益全部归因于中继架次数减少，因为运输时刻与保障关联同时改变。

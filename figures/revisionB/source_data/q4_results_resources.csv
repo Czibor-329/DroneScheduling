@@ -1,9 +1,0 @@
-﻿resource,stock,K2_demand,K3_demand
-air_A,4,4,4
-air_B,2,2,3
-air_C,2,3,3
-battery_A,6,6,6
-battery_B,4,4,4
-battery_C,4,4,4
-relay_air,2,2,3
-relay_energy,6,4,5
