@@ -1,0 +1,32 @@
+"""Conceptual diagram: complementary locations become certified time windows."""
+from style_b import *
+fig=canvas(139);ax=axmm(fig,0,0,165,139)
+ax.set(xlim=(0,165),ylim=(0,139));ax.axis('off')
+def box(x,y,w,h,head,body,color):
+    ax.add_patch(Rectangle((x,y),w,h,fc='white',ec=color,lw=.85))
+    ax.text(x+3,y+h-5,head,fontsize=9,weight='bold',color=color,va='center')
+    ax.text(x+3,y+h-13,body,fontsize=8,va='top',linespacing=1.5)
+def text(x,y,s,size=8,color=INK,weight='normal'):
+    ax.text(x,y,s,fontsize=size,color=color,weight=weight,va='center')
+text(2,135,'阶段一  固定少量互补位置',10,BLUE,'bold')
+box(2,96,48,31,'候选扩展','10517条归档记录\n10488个不同组合\n回传与基础能源检查',BLUE)
+box(59,96,48,31,'按覆盖并集选点','12个直连失效交接点\n两主点最多覆盖11个\n加入S004补盲位置',BLUE)
+box(116,96,47,31,'从抽样到完整航迹','主点抽样：130/133\n加补盲点：133/133\n再认证22条完整路线',BLUE)
+arrow(ax,(50,111),(59,111),BLUE);arrow(ax,(107,111),(116,111),BLUE)
+ax.add_patch(Rectangle((2,78),105,12,fc='#F0F3F5',ec='none'))
+text(5,84,'选互补而非重复：原池最高覆盖两点各覆盖7处，并集仍为7处',7.7)
+arrow(ax,(139.5,96),(139.5,78),BLUE)
+text(116,74,'116个认证需求窗口',8,BLUE,'bold')
+text(2,65,'阶段二  固定位置后联合安排服务与运输时刻',10,TEAL,'bold')
+box(2,27,71,31,'三处位置，两架中继','窗口指派＋运输开始时刻\n到位建链、续航、返航与周转\n两机及6套组件累计资源约束',TEAL)
+box(90,27,73,31,'输出可执行方案','R01：西侧主点\nR02：东侧主点 → 返航周转 → 补盲\n实际时刻解码＋全程独立核验',TEAL)
+arrow(ax,(139.5,70),(139.5,64),BLUE)
+# Connect the certified windows to the scheduler through a clear inter-stage rail.
+ax.plot([139.5,139.5,38,38],[64,61,61,58],color=TEAL,lw=.85)
+arrow(ax,(38,61),(38,58),TEAL)
+arrow(ax,(73,43),(90,43),TEAL)
+text(77,48,'排程',7.5,TEAL)
+ax.add_patch(Rectangle((2,3),161,17,fc='#F0F3F5',ec='none'))
+text(5,14,'空间层：少量位置覆盖通信缺口；时间层：让这些位置在需要时真正提供服务。',8)
+text(5,7,'三处站点不代表三架中继同时在线；抽样覆盖不替代连续认证。',8,GRAY)
+export(fig,'q3_two_stage_explained')

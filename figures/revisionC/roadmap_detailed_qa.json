@@ -2,12 +2,12 @@
   "name": "roadmap_detailed",
   "size_mm": [
     165.0,
-    231.99999999999997
+    216.0
   ],
   "removed_redundant_headers_and_footnotes": [],
   "text_outside_canvas": [],
   "missing_glyphs": [],
   "forbidden_visible_terms": [],
   "svg_editable_text": true,
-  "pdf_sha256": "55db9631b11e4e97da6b088c8d4c02147b55f45130a85480abeb84103a6dff67"
+  "pdf_sha256": "47deb480f53491a1d0f30c90ace5d3d2398afebd65b57003d9b99a75e327af41"
 }

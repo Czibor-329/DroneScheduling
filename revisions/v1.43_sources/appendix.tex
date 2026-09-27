@@ -1,0 +1,358 @@
+\clearpage
+\appendix
+\renewcommand{\theHsection}{appendix.\arabic{section}}
+\renewcommand{\theHsubsection}{appendix.\arabic{section}.\arabic{subsection}}
+\renewcommand{\thesubsection}{\Alph{section}.\arabic{subsection}}
+
+\renewcommand{\lstlistingname}{代码}
+\lstset{language=Python,basicstyle=\small\ttfamily,breaklines=true,breakindent=1em,frame=none,columns=flexible,keepspaces=true,showspaces=false,showstringspaces=false,showtabs=false,tabsize=4,xleftmargin=1em}
+
+\clearpage
+\section{问题一组批求解关键程序}\label{app:q1-code}
+
+\begin{lstlisting}[caption={问题一剩余集合动态规划},label={lst:q1-dp}]
+PRIORITIES = {
+    'sorties': (0, 1, 2),
+    'energy': (1, 0, 2),
+    'time': (2, 0, 1),
+}
+
+def solve_catalog(catalog, count, objective=None):
+    if (objective is not None
+            and objective not in PRIORITIES):
+        raise ValueError('Unknown objective')
+
+    def reduce(plans):
+        if objective is None:
+            return pareto_prune(plans)
+        return (min(
+            plans,
+            key=lambda p: tuple(
+                p.values[i] for i in PRIORITIES[objective]
+            ),
+        ),)
+
+    @lru_cache(None)
+    def solve(mask):
+        if not mask:
+            return (Plan(),)
+        anchor, subset = mask & -mask, mask
+        candidates = []
+        while subset:
+            if subset & anchor and subset in catalog:
+                candidates.extend(
+                    a.plus(b)
+                    for a in catalog[subset]
+                    for b in solve(mask ^ subset)
+                )
+            subset = (subset - 1) & mask
+        if not candidates:
+            raise ValueError('No complete batching plan')
+        return reduce(candidates)
+
+    return solve((1 << count) - 1)
+\end{lstlisting}
+
+\clearpage
+\section{问题二联合求解关键程序}\label{app:q2-code}
+
+\begin{lstlisting}[caption={问题二机体与电池资源链},label={lst:q2-resources}]
+sources, sinks, edges = {}, {}, {}
+for family in ('air', 'battery'):
+    sources[family] = model.addVars(
+        n, vtype=GRB.BINARY, name=family + '_source'
+    )
+    sinks[family] = model.addVars(
+        n, vtype=GRB.BINARY, name=family + '_sink'
+    )
+    arc = {}
+    incoming = defaultdict(list)
+    outgoing = defaultdict(list)
+    for g, ids in groups.items():
+        for i in ids:
+            busy = routes[i].duration
+            if family == 'battery':
+                busy += routes[i].charge
+            for j in ids:
+                if i == j or busy > upper[j] + 1e-7:
+                    continue
+                v = model.addVar(vtype=GRB.BINARY,
+                                 name=f'{family}_{i}_{j}')
+                arc[i, j] = v
+                incoming[j].append(v)
+                outgoing[i].append(v)
+                model.addConstr(
+                    start[j] >= start[i] + busy
+                    - (upper[i] + busy) * (1 - v)
+                )
+        inventory = int(data.m[g])
+        if family == 'battery':
+            drone_id = data.types[g]['id']
+            inventory = data.pools[drone_id][0]
+        model.addConstr(
+            gp.quicksum(sources[family][i] for i in ids)
+            <= inventory
+        )
+    for i in range(n):
+        model.addConstr(
+            gp.quicksum(incoming[i]) + sources[family][i]
+            == on[i]
+        )
+        model.addConstr(
+            gp.quicksum(outgoing[i]) + sinks[family][i]
+            == on[i]
+        )
+    edges[family] = arc
+\end{lstlisting}
+
+\begin{lstlisting}[caption={问题二逐阶段优化与目标冻结},label={lst:q2-stages}]
+inject(best)
+for position, key in enumerate(policy['order']):
+    if key == 'L' and policy.get('all_on_time'):
+        continue
+    model.Params.TimeLimit = (
+        primary_seconds if position == 0
+        else secondary_seconds
+    )
+    model.setObjective(obj[key], GRB.MINIMIZE)
+    model.optimize(callback)
+    if model.SolCount:
+        result = decode()
+        current = metrics(data, result)
+        assert current[key] <= model.ObjVal + 2e-5
+        if current[key] <= metrics(data, best)[key] + 1e-5:
+            best = result
+    value = metrics(data, best)[key]
+    tol = 0 if key == 'N' else 1e-6
+    model.addConstr(
+        obj[key] <= value + tol,
+        name='lex_freeze_' + key
+    )
+    inject(best)
+\end{lstlisting}
+
+\clearpage
+\section{问题三连续通信与联合调度关键程序}\label{app:q3-code}
+
+\begin{lstlisting}[caption={问题三中继站点的连续区间认证},label={lst:q3-cert-code}]
+def certify_edge(i, j):
+    a = relative[i]
+    p = sites[j]
+    proof, failed = certify_phases(
+        phases[i], a.sortie_id,
+        [(p.site_id, endpoints[j], -math.inf, math.inf,
+          p.backhaul_margin_db)],
+        scenario, network, min_step_s=min_step_s,
+        stop_on_failure=True,
+    )
+    windows = [c for c in proof
+               if c.relay_sortie_id is not None]
+    if failed or not windows:
+        return False
+    begin = min(c.start_s for c in windows)
+    finish = max(c.end_s for c in windows)
+    ready = (relay.preparation_s
+             + bases[j].outbound_flight_time_s
+             + relay.link_setup_s)
+    limit = ((1 - relay.reserve_ratio)
+             * relay.usable_energy_kwh
+             - bases[j].total_energy_kwh) * 3600 / (
+                 relay.hover_power_kw
+                 + relay.communication_power_kw)
+    if not split_phases and (
+        ready - begin > latest_starts[i] + 1e-8
+        or finish - begin > limit + 1e-8
+    ):
+        return False
+    certified[i, j] = (begin, finish)
+    certificates[i, j] = proof
+    return True
+\end{lstlisting}
+
+\begin{lstlisting}[caption={问题三共享候选与联合完工目标},label={lst:q3-stages-code}]
+if propagate_fastest_sites:
+    for i in needs:
+        for j in sorted(
+            fastest_sites,
+            key=lambda j: (
+                bases[j].return_flight_time_s, j
+            ),
+        ):
+            if (i, j) not in certified and j in sampled[i]:
+                certify_edge(i, j)
+
+m.add_cumulative(components, [1] * len(components),
+                 pool.total_count)
+span_var = m.new_int_var(0, model.horizon,
+                         'joint_makespan')
+m.add_max_equality(span_var, model.ends + ends)
+solver, time_meta = _solve(
+    model, span_var, seconds, objective='time'
+)
+if solver is None:
+    raise ValueError(
+        f'Flexible joint model {time_meta["status"]}; '
+        'global infeasibility not proven'
+    )
+if refine_energy:
+    bound = max(solver.value(v)
+                for v in model.ends + ends)
+    for v in model.ends + ends:
+        m.add(v <= bound)
+    energy = sum(energy_terms)
+    m.add(energy <= solver.value(energy))
+    _hint(model, solver)
+    refined, energy_meta = _solve(
+        model, energy, seconds, objective='relay_energy'
+    )
+    if refined is not None:
+        solver = refined
+        m.add(energy <= solver.value(energy))
+        _hint(model, solver)
+        late, late_meta = _solve(
+            model, sum(model.late), seconds,
+            objective='tardiness'
+        )
+        if late is not None:
+            solver = late
+\end{lstlisting}
+
+
+\clearpage
+\subsection{两阶段方法的候选生成与计数核查}
+以下代码依据归档程序节选并整理换行、局部变量及缩进，省略文件读写；运行依赖原项目的地形、通信与能耗函数。第一层扩展入口为\path{scripts/search_q3_sites.py}，下列局部加密对应\path{scripts/refine_q3_window_sites.py}。其中\texttt{sites}载入第一层2088条记录，\texttt{q}为\path{outputs/q3_97_search/refined_window2/best.json}中的已有方案。追加时未作跨层去重，计数核查不修改历史候选。
+\begin{lstlisting}[basicstyle=\footnotesize\ttfamily,caption={局部空间与高度加密（关键逻辑）},label={lst:q3-local}]
+gateway = gateway_endpoint(scenario.dispatch_center, params)
+coords = set()
+selected_ids = ('JF-R002', 'JF-R003', 'JF-R005')
+for r in q.relay_sorties:
+    if r.sortie_id not in selected_ids:
+        continue
+    for dx in range(-16, 17):
+        for dy in range(-16, 17):
+            lon = r.site.lon + dx * .0005
+            lat = r.site.lat + dy * .0005
+            row, col = net.dem._row_col(lon, lat)
+            lon = net.dem.tie_lon + col * net.dem.pixel_width_deg
+            lat = net.dem.tie_lat - row * net.dem.pixel_height_deg
+            coords.add((lon, lat))
+
+for lon, lat in sorted(coords):
+    ground = net.dem.elevation_at(lon, lat)
+    for agl in (100, 200, 300):
+        ep = SpatialEndpoint(
+            'local', lon, lat, ground + agl,
+            params.radios['中继回传端'])
+        link = evaluate_bidirectional_link(
+            ep, gateway, params, net.dem, net.projector)
+        if link.available:
+            sites.append(HoverSite(
+                f'LOCAL-{len(sites)}', lon, lat, ground + agl,
+                link.allowed_loss_db - link.path_loss_db))
+\end{lstlisting}
+\begin{lstlisting}[basicstyle=\footnotesize\ttfamily,caption={归档候选的数量口径核查},label={lst:q3-count}]
+from collections import Counter
+keys = Counter((round(s.lon, 10), round(s.lat, 10),
+                round(s.altitude_m, 5)) for s in sites)
+assert len(sites) == 10517
+assert len(keys) == 10488
+assert sum(n - 1 for n in keys.values()) == 29
+\end{lstlisting}
+\noindent 上述8429条局部新增记录本层互不重复，但与第一层重合29条。回传筛选后，再以零服务时长调用\texttt{relay\_mission\_metric}检查往返飞行、建链与返航余量；归档10517条记录均通过该能源初筛，实际可服务时长仍由排程限制。
+
+\clearpage
+\subsection{互补选点与固定站点的联合排程}
+选点入口为\path{scripts/search_q3_two_fixed_sites.py}，位掩码的按位或表示覆盖并集；\texttt{group\_pairs}已记录模式对及覆盖数。每种模式保留前5处位置，再按覆盖数、较晚到位时刻与往返总代价排序。前100组点对经航迹抽样筛选，补盲组合再由\path{scripts/certify_q3_preselected_sites.py}认证完整路线。
+\begin{lstlisting}[basicstyle=\footnotesize\ttfamily,caption={覆盖模式保留与点对排序（关键逻辑）},label={lst:q3-pair}]
+shortlist = {}
+for mask, indices in groups.items():
+    shortlist[mask] = sorted(indices, key=lambda j: (
+        rows[j]['ready_s'], rows[j]['roundtrip_flight_s']))[:5]
+candidates = []
+for covered, ma, mb in group_pairs:
+    if covered < max_cover:
+        continue
+    for a in shortlist[ma]:
+        for b in shortlist[mb]:
+            if ma == mb and a >= b:
+                continue
+            candidates.append((covered, a, b, ma | mb))
+candidates.sort(key=lambda p: (
+    -p[0], max(rows[p[1]]['ready_s'], rows[p[2]]['ready_s']),
+    rows[p[1]]['roundtrip_flight_s']
+    + rows[p[2]]['roundtrip_flight_s']))
+\end{lstlisting}
+\noindent \path{scripts/schedule_q3_preselected_sites.py}将合并后116个窗口分别对三处站点重新认证，以下\texttt{edges[j]}给出站点$j$的认证相对边界。每站最多3个任务副本；\texttt{air}与\texttt{components}为含返航周转、充电占用的可选区间，运输约束由\texttt{TransportScheduleModel}建立。此处节选窗口指派与共同目标，解码后仍独立核验。
+\begin{lstlisting}[basicstyle=\footnotesize\ttfamily,caption={窗口覆盖指派与联合完工目标（关键逻辑）},label={lst:q3-window}]
+# Inside each optional mission at site j:
+flags = []
+for d in related:
+    i, edges = demands[d]
+    begin, last = edges[j]
+    flag = m.new_bool_var(f'assign_{d}_{ident}')
+    m.add(flag <= present)
+    m.add(ready <= model.starts[i] + model.down(begin)
+          ).only_enforce_if(flag)
+    m.add(fin >= model.starts[i] + model.up(last)
+          ).only_enforce_if(flag)
+    flags.append(flag)
+    assignments[d].append(flag)
+m.add(sum(flags) >= present)
+
+# After all optional mission intervals have been constructed:
+for flags in assignments:
+    m.add(sum(flags) == 1)
+m.add_cumulative(air, [1] * len(air), 2)
+m.add_cumulative(components, [1] * len(components), 6)
+span = m.new_int_var(0, model.horizon, 'joint_span')
+m.add_max_equality(span, model.ends + ends)
+m.minimize(span)
+\end{lstlisting}
+
+\clearpage
+\section{问题四固定任务分区关键程序}\label{app:q4-code}
+
+\begin{lstlisting}[caption={固定区间的峰值与见证},label={lst:q4-resource-code}]
+def peak(intervals):
+    events=sorted((t,d,i) for i,s,e in intervals
+                  for t,d in ((s,1),(e,-1)))
+    active=set(); maximum=0; witness=None
+    for t,d,i in events:
+        if d<0:active.remove(i)
+        else:active.add(i)
+        if len(active)>maximum:
+            maximum=len(active)
+            witness={'time_s':t,'tasks':sorted(active)}
+    return maximum,witness
+\end{lstlisting}
+
+\begin{lstlisting}[caption={达到峰值下界的设备编号构造},label={lst:q4-color}]
+def color_intervals(intervals):
+    """Earliest finishing resource greedy; returns a constructive peak certificate."""
+    busy=[];free=[];count=0;assignment=[]
+    for ident,start,end in sorted(intervals,
+            key=lambda row:(row[1],row[2],row[0])):
+        while busy and busy[0][0]<=start:
+            _,number=heapq.heappop(busy);heapq.heappush(free,number)
+        if free:number=heapq.heappop(free)
+        else:count+=1;number=count
+        heapq.heappush(busy,(end,number))
+        assignment.append(dict(task=ident,local_resource=number,
+                               start_s=start,end_s=end))
+    assert count==peak(intervals)[0]
+    return assignment
+\end{lstlisting}
+
+\begin{lstlisting}[caption={不重复的完整分区枚举},label={lst:q4-rank-code}]
+def partitions(n,k):
+    """Restricted growth strings enumerate each unlabelled nonempty partition once."""
+    labels=[0]*n
+    def visit(i,maximum):
+        if i==n:
+            if maximum==k-1:yield tuple(labels)
+            return
+        for label in range(min(maximum+1,k-1)+1):
+            labels[i]=label
+            yield from visit(i+1,max(maximum,label))
+    yield from visit(1,0)
+\end{lstlisting}

@@ -1,0 +1,42 @@
+{
+  "base_records": 2088,
+  "local_added": 8429,
+  "total_records": 10517,
+  "unique_combinations": 10488,
+  "duplicate_records": 29,
+  "duplicate_groups": 29,
+  "base_prefix_matches": true,
+  "outside_coarse_and_offsets": 0,
+  "outside_dense_coarse_and_offsets": 0,
+  "local_centers": [
+    {
+      "site_id": "NEW-0780",
+      "lon": 109.21155555555555,
+      "lat": 23.02605555555556,
+      "altitude_m": 373.7710266113281,
+      "backhaul_margin_db": 7.058660067954037
+    },
+    {
+      "site_id": "M-S002-S005",
+      "lon": 109.2434261,
+      "lat": 23.06323045,
+      "altitude_m": 571.8819885253906,
+      "backhaul_margin_db": 10.083827546889253
+    },
+    {
+      "site_id": "GRID-158",
+      "lon": 109.20055555555555,
+      "lat": 23.016111111111112,
+      "altitude_m": 789.9166259765625,
+      "backhaul_margin_db": 15.624890088338859
+    }
+  ],
+  "local_xy_after_snap": 3146,
+  "local_raw_height_combinations": 9438,
+  "backhaul_rejected_local": 1009,
+  "energy_accepted": 10517,
+  "energy_rejected": 0,
+  "backhaul_nonnegative": true,
+  "unique_base": 2088,
+  "local_xy_match": true
+}

@@ -1,3 +1,18 @@
+\clearpage
 \section*{人工智能工具使用说明}
 \addcontentsline{toc}{section}{人工智能工具使用说明}
-本文使用 ChatGPT 和 DeepSeek 辅助完成部分程序实现、图表制作、数据处理与论文审查工作。其中，ChatGPT主要用于辅助编写和调试模型求解及结果可视化代码，生成展示算法流程与计算结果的图表，并调整图表的标注和版式。DeepSeek主要用于辅助整理输入数据与计算结果，检查数据格式、单位和统计口径的一致性；同时用于论文审查，对模型表述、推导衔接、结果解释及前后内容的一致性提出修改建议。
+本文使用ChatGPT与DeepSeek完成下列辅助工作。方案设计、模型建模思路、假设及适用边界的确定由团队成员负责；AI生成的代码由人工审查，AI提出的论文修改建议经人工复核后再决定是否采纳。
+
+\noindent\textbf{（一）ChatGPT}
+\begin{enumerate}
+\item \textbf{代码实现。}团队成员负责方案设计、建模思路与边界条件的确定，将明确的计算步骤、目标函数和约束要求交由ChatGPT完成具体代码编写与调试。代码审查由人工完成，检查实现是否符合既定模型、边界处理是否正确以及结果是否满足约束，再据此确认或修正实现。相关关键程序见\ref{app:q1-code}、\ref{app:q2-code}、\ref{app:q3-code}和\ref{app:q4-code}。关键思考、模型决策与代码审查均由人工参与并负责，具体代码实现由AI完成。
+\item \textbf{图片生成。}生成算法流程图、原理示意图、地图、甘特图及计算结果图，并调整图中标注与版式。图片生成与制作范围包括总体技术路线图（图\ref{fig:roadmap}）、公共计算示意图（图\ref{fig:arc-geometry}、\ref{fig:common-model-uses}），问题一的组批、动态规划与结果图（图\ref{fig:q1-batch-selection}、\ref{fig:q1-dp-reuse}、\ref{fig:q1-components}、\ref{fig:q1-reserve}），问题二的资源接续、求解流程、路线及调度结果图（图\ref{fig:q2-resource-chain}、\ref{fig:q2-flow}、\ref{fig:q2-R1-routes}、\ref{fig:q2-R1-drone-gantt}、\ref{fig:q2-R1-battery-gantt}、\ref{fig:q2-robustness}），问题三的通信原理、求解方法与验证图（图\ref{fig:comm-links}、\ref{fig:comm-blind-map}、\ref{fig:q3-cert}、\ref{fig:q3-flow}、\ref{fig:q3-two-stage}、\ref{fig:q3-tradeoff}、\ref{fig:map}、\ref{fig:gantt}、\ref{fig:q3-switch}、\ref{fig:q3-margin}），以及问题四的分组机制与结果比较图（图\ref{fig:q4-flow}、\ref{fig:partition}）。
+\end{enumerate}
+
+\noindent\textbf{（二）DeepSeek}
+\begin{enumerate}
+\item \textbf{提交附件的数据整理。}辅助整理随论文提交的附件，对输入数据、计算结果和明细表进行归类与格式统一，检查单位、字段和统计口径；整理结果经人工复核后用于提交。
+\item \textbf{文章内容表述初审。}初步检查术语使用、语句表达和结果说明是否清晰、准确，提出表述修改建议；人工结合题意、模型与计算结果复核后，再进行修改。
+\item \textbf{逻辑通顺初审。}初步检查段落衔接、推导顺序和论证过程是否连贯，提出可能存在的跳步或衔接问题；人工判断建议是否成立，复核后再调整正文。
+\item \textbf{一致性初审。}初步检查符号、单位、数字、图表与正文以及前后结论的一致性；人工对照原始数据、程序输出和模型设定复核，确认问题后再修改。
+\end{enumerate}
